@@ -1078,7 +1078,7 @@ function renderPinResets(resets) {
       ? `<span style="font-family:'Cinzel',serif;font-size:18px;letter-spacing:4px;color:#f5f5f5;font-weight:600;">${code}</span>`
       : `<span style="font-family:'Cinzel',serif;font-size:15px;letter-spacing:3px;color:var(--silver-dim);">${code}</span>`;
     const waMsg = encodeURIComponent('Hi ' + (r.name||'there') + ', your House of Ansh PIN reset code is: *' + code + '*. Go to houseofansh.in, click Sign In → Forgot PIN? → I have my code, and enter this code. It expires in 15 minutes.');
-    const waBtn = waNum ? `<a href="https://wa.me/${waNum}?text=${waMsg}" target="_blank" class="btn-icon" style="color:#25d366;border-color:#25d36644;" onclick="markResetSent('${r.id}')">&#128232; WhatsApp Code</a>` : '<span style="font-size:11px;color:var(--silver-dim);">No phone on file</span>';
+    const waBtn = waNum ? `<a href="https://wa.me/${waNum}?text=${waMsg}" target="_blank" class="btn-icon" style="color:#25d366;border-color:#25d36644;" onclick="markResetSent('${r.id}')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px;flex-shrink:0;"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z"/></svg>WhatsApp Code</a>` : '<span style="font-size:11px;color:var(--silver-dim);">No phone on file</span>';
     const statusBadge = r.status === 'pending'
       ? '<span class="badge badge-pending">Pending</span>'
       : r.status === 'sent' ? '<span class="badge badge-confirmed">Sent</span>'
@@ -1118,7 +1118,7 @@ function renderReturnRequests(requests) {
       ' (' + (r.item||'') + '). Our team will get back to you shortly with the next steps.'
     );
     const waBtn = waNum
-      ? `<a href="https://wa.me/${waNum}?text=${waMsg}" target="_blank" class="btn-icon" style="color:#25d366;border-color:#25d36644;">&#128232; WhatsApp</a>`
+      ? `<a href="https://wa.me/${waNum}?text=${waMsg}" target="_blank" class="btn-icon" style="color:#25d366;border-color:#25d36644;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px;flex-shrink:0;"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z"/></svg>WhatsApp</a>`
       : '<span style="font-size:11px;color:var(--silver-dim);">No phone</span>';
     const statusBadge = {
       pending:   '<span class="badge badge-pending">Pending</span>',
@@ -1192,7 +1192,7 @@ function updateDashboardStats() {
       <td>${o.customerName||'—'}<br/><span style="font-size:10px;color:var(--text-dim)">${o.phone||''}</span></td>
       <td>${o.item||'—'}${isFounder?'<br/><span style="font-size:9px;color:#c9a84c;letter-spacing:1px;">★ Founder Delivery</span>':''}</td>
       <td>₹${(o.totalAmount||o.amount||0).toLocaleString('en-IN')}</td>
-      <td>${isPaid?'<span style="color:var(--green);font-size:10px;">✓ Paid</span>':'<span style="color:var(--red);font-size:10px;">Unpaid</span>'}</td>
+      <td>${isPaid?'<span style="color:var(--green);font-size:10px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-1px;margin-right:3px;"><path d="M20 6L9 17l-5-5"/></svg>Paid</span>':'<span style="color:var(--red);font-size:10px;">Unpaid</span>'}</td>
       <td>${fmtStatus(o.status)}</td>
       <td style="font-size:11px;color:var(--silver-dim)">${fmtDate(o.createdAt)}</td>
     </tr>`;
@@ -1224,7 +1224,7 @@ function renderOrders(orders) {
     const addrCell    = o.address ? `<br/><span style="font-size:10px;color:var(--text-dim);line-height:1.5;">${o.address.replace(/\n/g,', ')}</span>` : '';
     const founderBadge = isFounder ? `<br/><span style="font-size:9px;color:#c9a84c;letter-spacing:1px;font-family:var(--fh);">★ FOUNDER DELIVERY · ₹${(o.founderDeliveryCharge||1499).toLocaleString('en-IN')}</span>` : '';
     const payStatus   = isPaid
-      ? `<span style="color:var(--green);font-size:10px;display:block;margin-top:4px;">✓ Paid</span>`
+      ? `<span style="color:var(--green);font-size:10px;display:block;margin-top:4px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-1px;margin-right:3px;"><path d="M20 6L9 17l-5-5"/></svg>Paid</span>`
       : `<span style="color:var(--red);font-size:10px;display:block;margin-top:4px;">Unpaid</span>`;
     const markPaidBtn = !isPaid
       ? `<button class="btn-outline btn-sm" onclick="markPaid('${o.id}')" style="color:var(--green);border-color:var(--green)">Mark Paid</button>`

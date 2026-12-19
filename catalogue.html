@@ -12,6 +12,9 @@
 <meta property="og:image" content="https://houseofansh.in/images/logo.png"/>
 <meta property="og:site_name" content="House of Ansh"/>
 <meta name="twitter:card" content="summary_large_image"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Cinzel:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet"/>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -290,7 +293,7 @@ function openProductModal(p){
   }
   if(imgs.length){
     showImg(0);
-    thumbsEl.innerHTML=imgs.length>1?imgs.map((u,i)=>`<img class="pm-thumb${i===0?' active':''}" src="${u}" data-i="${i}">`).join(''):'';
+    thumbsEl.innerHTML=imgs.length>1?imgs.map((u,i)=>`<img class="pm-thumb${i===0?' active':''}" src="${u}" data-i="${i}" loading="lazy" decoding="async">`).join(''):'';
     thumbsEl.querySelectorAll('.pm-thumb').forEach(t=>t.addEventListener('click',()=>showImg(+t.dataset.i)));
   }else{
     mainImgEl.innerHTML='<span class="c-ph">Coming Soon</span>';
@@ -316,11 +319,16 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProductModal();
   const loadingMsg=document.getElementById('loadingMsg');
   const heroCount=document.getElementById('heroCount');
   let products=[];
-  try{
-    const snap=await getDocs(collection(db,'products'));
-    products=snap.docs.map(d=>({id:d.id,...d.data()}));
-  }catch(e){
-    products=[];
+  const catCacheKey='hoa_catalogue_v1';
+  try{const raw=sessionStorage.getItem(catCacheKey);if(raw){const c=JSON.parse(raw);if(c&&Date.now()-c.t<300000&&Array.isArray(c.v))products=c.v;}}catch(_){}
+  if(!products.length){
+    try{
+      const snap=await getDocs(collection(db,'products'));
+      products=snap.docs.map(d=>({id:d.id,...d.data()}));
+      try{sessionStorage.setItem(catCacheKey,JSON.stringify({t:Date.now(),v:products}));}catch(_){}
+    }catch(e){
+      products=[];
+    }
   }
   loadingMsg.remove();
   if(!products.length){

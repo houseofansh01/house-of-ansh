@@ -174,6 +174,7 @@ select.form-input option{background:var(--surface2);}
   .stats-row{grid-template-columns:1fr 1fr;}
 }
 </style>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin/>
 </head>
 <body>
 
@@ -2265,6 +2266,7 @@ window.runExport = function() {
   var CUST_TPL_ID = 'template_zd2d40j';
   var PUB_KEY     = '8Af9pzk5m72Z3_OxN';
   if(SVC_ID.indexOf('YOUR_')===0) return;
+  if(typeof emailjs==='undefined')return;
   emailjs.init(PUB_KEY);
   window._ejsSvc=SVC_ID; window._ejsTpl=TPL_ID; window._ejsCustTpl=CUST_TPL_ID; window._ejsKey=PUB_KEY; window._ejsReady=true;
 })();

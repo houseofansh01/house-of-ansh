@@ -61,18 +61,18 @@
   /* ── CACHE HELPERS ── */
   function readCache() {
     try {
-      var raw = sessionStorage.getItem(CACHE_KEY);
+      var raw = localStorage.getItem(CACHE_KEY);
       if (!raw) return null;
       var parsed = JSON.parse(raw);
       if (!parsed || !Array.isArray(parsed.v) || Date.now() - parsed.t > CACHE_TTL_MS) {
-        sessionStorage.removeItem(CACHE_KEY);
+        localStorage.removeItem(CACHE_KEY);
         return null;
       }
       return parsed.v;
     } catch (e) { return null; }
   }
   function writeCache(list) {
-    try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), v: list })); } catch (e) {}
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), v: list })); } catch (e) {}
   }
 
   /* ── FIREBASE / PRODUCT LOADING (lazy, cached, single-flight) ── */
@@ -401,6 +401,25 @@
       if(hint) hint.style.display='';
     };
   }
+
+
+  /* ── HOVER / TOUCH PREFETCH (instant navigation between pages) ── */
+  var _prefetchedUrls = {};
+  function prefetchLink(e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href');
+    if (!href || href.charAt(0) === '#' || /^https?:/i.test(href) || /^mailto:/i.test(href) || /^tel:/i.test(href)) return;
+    var clean = href.split('#')[0].split('?')[0];
+    if (!clean || !/\.html$/i.test(clean) || _prefetchedUrls[clean]) return;
+    _prefetchedUrls[clean] = 1;
+    var l = document.createElement('link');
+    l.rel = 'prefetch';
+    l.href = clean;
+    document.head.appendChild(l);
+  }
+  document.addEventListener('pointerenter', prefetchLink, { capture: true, passive: true });
+  document.addEventListener('touchstart', prefetchLink, { capture: true, passive: true });
 
   if(document.readyState==='loading'){
     document.addEventListener('DOMContentLoaded',init);

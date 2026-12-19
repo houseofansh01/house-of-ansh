@@ -26,7 +26,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Cinzel:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet"/>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Cinzel:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Cinzel:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap"/></noscript>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 :root{--black:#060606;--deep:#090909;--surface:#0e0e0e;--surface2:#131313;--border:#1a1a1a;--border2:#242424;--silver:#d8d8d8;--silver-dim:#b8b8b8;--silver-lo:#2c2c2c;--silver-hi:#f2f2f2;--white:#f5f5f5;--text:#aaaaaa;--text-dim:#999999;--fg:'Cormorant Garamond',serif;--fh:'Cinzel',serif;--fp:'Playfair Display',serif;}
@@ -307,6 +308,7 @@ let productsPromise=null;
 // nothing here needs to be hand-maintained as products are added, edited or removed.
 function loadProducts(){
   if(productsPromise) return productsPromise;
+  try{var raw=localStorage.getItem('hoa_wl_products_v1');if(raw){var c=JSON.parse(raw);if(c&&c.v&&Date.now()-(c.t||0)<600000){productsPromise=Promise.resolve(c.v);return productsPromise;}}}catch(_){}
   productsPromise=getDocs(collection(db,'products')).then(function(snap){
     var map={};
     snap.docs.forEach(function(d){
@@ -318,8 +320,9 @@ function loadProducts(){
       var typeLabel=typeSlugs.map(function(s){return TYPE_LABELS[s]||s;}).filter(Boolean).join(' · ');
       map[p.name]={id:d.id,name:p.name||'',price:Number(p.price)||0,img:thumb,cat:typeSlugs.join(' '),typeLabel:typeLabel,page:page,availability:p.availability||'in-stock'};
     });
+    try{localStorage.setItem('hoa_wl_products_v1',JSON.stringify({t:Date.now(),v:map}));}catch(_){}
     return map;
-  }).catch(function(){return {};});
+  }).catch(function(){productsPromise=null;return {};});
   return productsPromise;
 }
 function he(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
@@ -332,7 +335,7 @@ function renderWishlist(items){
     var price=prod?prod.price:0;var page=prod?prod.page:'forher.html';var cat=prod?prod.cat:'';
     var img=prod?prod.img:'';var id=prod?prod.id:'';var avail=prod?prod.availability:'in-stock';var typeLabel=prod?prod.typeLabel:'';
     var href='product.html?id='+encodeURIComponent(id)+'&name='+encodeURIComponent(name)+'&cat='+encodeURIComponent(cat)+'&price='+price+'&avail='+encodeURIComponent(avail)+'&img='+encodeURIComponent(img)+'&from='+encodeURIComponent(page);
-    var imgHtml=img?'<img class="wl-img" src="'+he(img)+'" alt="'+he(name)+'"/>':'<div class="wl-img-placeholder"></div>';
+    var imgHtml=img?'<img class="wl-img" src="'+he(img)+'" alt="'+he(name)+'" loading="lazy" decoding="async"/>':'<div class="wl-img-placeholder"></div>';
     var isOOS=avail==='out-of-stock';
     var btnsHtml=isOOS
       ?'<button class="wl-btn wl-btn-oos" disabled>Sold Out</button>'

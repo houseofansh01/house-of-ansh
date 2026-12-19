@@ -4,7 +4,6 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Admin — House of Ansh</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 :root{
@@ -175,6 +174,18 @@ select.form-input option{background:var(--surface2);}
 }
 </style>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin/>
+<script>
+window._loadExtScript=function(src){
+  window._extLoads=window._extLoads||{};
+  if(window._extLoads[src]) return window._extLoads[src];
+  window._extLoads[src]=new Promise(function(res,rej){
+    var sc=document.createElement('script');sc.src=src;sc.async=true;
+    sc.onload=function(){res(true);};sc.onerror=function(){delete window._extLoads[src];rej(new Error('Failed to load '+src));};
+    document.head.appendChild(sc);
+  });
+  return window._extLoads[src];
+};
+</script>
 </head>
 <body>
 
@@ -1559,8 +1570,6 @@ let analyticsChart1 = null;
 let analyticsChart2 = null;
 let analyticsDays = 30;
 
-Chart.defaults.color = '#666';
-Chart.defaults.borderColor = '#1e1e1e';
 
 async function loadAnalytics(days) {
   analyticsDays = days;
@@ -1595,6 +1604,7 @@ async function loadAnalytics(days) {
       dailyMap[key] = (dailyMap[key]||0) + (Number(o.totalAmount||o.amount)||0);
     });
 
+    if(typeof Chart==='undefined'){await window._loadExtScript('https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js');Chart.defaults.color='#666';Chart.defaults.borderColor='#1e1e1e';}
     if(analyticsChart1) analyticsChart1.destroy();
     analyticsChart1 = new Chart(document.getElementById('chart-daily'), {
       type:'bar',
@@ -2120,8 +2130,8 @@ window.onCustomDateInput = function() {
   }
 };
 
-window.runExport = function() {
-  if(typeof XLSX === 'undefined'){ toast('Excel library loading, try again in a moment.'); return; }
+window.runExport = async function() {
+  if(typeof XLSX === 'undefined'){ toast('Loading Excel library...'); try{ await window._loadExtScript('https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js'); }catch(e){ toast('Failed to load Excel library.'); return; } }
 
   let fromDate = null;
   let toDate   = new Date(); toDate.setHours(23,59,59,999);
@@ -2257,7 +2267,6 @@ window.runExport = function() {
   toast('Excel report downloaded!');
 };
 </script>
-<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
 (function(){

@@ -1,18 +1,14 @@
-import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
-import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
-import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+import {
+  getFirebaseAuth,
+  getFirebaseFirestore,
+  getCachedJSON,
+  setCachedJSON,
+  removeCached
+} from "./firebase-client.js";
 
-const cfg = {
-  apiKey: "AIzaSyBwqpavjzi15Zt9qHoufjJFI05k7AAHLRs",
-  authDomain: "house-of-ansh.firebaseapp.com",
-  projectId: "house-of-ansh",
-  storageBucket: "house-of-ansh.firebasestorage.app",
-  messagingSenderId: "386185011014",
-  appId: "1:386185011014:web:fef798d4e17c84170bcf47"
-};
-const app = getApps().length ? getApps()[0] : initializeApp(cfg);
-const auth = getAuth(app);
-const db   = getFirestore(app);
+const AUTH_HINT_KEY = "hoa_prof_signed_in";
+const CUST_CACHE_PREFIX = "hoa_prof_cust_";
+const CUST_CACHE_TTL_MS = 10 * 60 * 1000;
 
 // ── inject CSS ──
 const style = document.createElement('style');
@@ -27,59 +23,131 @@ style.textContent = `
 .prof-item svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
 .prof-signout{color:#e05555!important;}
 .prof-signout:hover{color:#ff7070!important;background:rgba(224,85,85,.07)!important;}
-.nav-icon.prof-live{color:#d8d8d8;}
+.nav-icon.prof-live{color:#d8d8d8;position:relative;}
 .nav-icon.prof-live::after{content:'';position:absolute;bottom:5px;right:5px;width:5px;height:5px;background:#4caf7d;border-radius:50%;border:1px solid #090909;}
-.nav-icon.prof-live{position:relative;}
 @media(max-width:480px){#prof-menu{min-width:200px;right:-8px;}}
 `;
 document.head.appendChild(style);
 
 let _cust = null;
 let _loggedIn = false;
+let _authInitPromise = null;
+let _authRef = null;
+let _authModRef = null;
+let _activeUid = null;
 
-document.addEventListener('DOMContentLoaded', () => {
-  // Seize control of the button immediately — before Firebase resolves —
+function esc(str) {
+  return String(str || '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[c]);
+}
+
+function setSignedInHint(flag) {
+  try {
+    if (flag) sessionStorage.setItem(AUTH_HINT_KEY, '1');
+    else sessionStorage.removeItem(AUTH_HINT_KEY);
+  } catch (_) {}
+}
+
+function getSignedInHint() {
+  try { return sessionStorage.getItem(AUTH_HINT_KEY) === '1'; } catch (_) { return false; }
+}
+
+async function fetchCustomerProfile(uid) {
+  const cached = getCachedJSON(CUST_CACHE_PREFIX + uid, CUST_CACHE_TTL_MS);
+  if (cached) return cached;
+  try {
+    const { db, mod } = await getFirebaseFirestore();
+    const snap = await mod.getDoc(mod.doc(db, 'customers', uid));
+    const data = snap.exists() ? snap.data() : {};
+    setCachedJSON(CUST_CACHE_PREFIX + uid, { name: data.name || '', email: data.email || '' });
+    return data;
+  } catch (_) {
+    return {};
+  }
+}
+
+function ensureAuthInitialized() {
+  if (_authInitPromise) return _authInitPromise;
+  _authInitPromise = (async () => {
+    const { auth, mod } = await getFirebaseAuth();
+    _authRef = auth;
+    _authModRef = mod;
+    mod.onAuthStateChanged(auth, async user => {
+      const b = document.querySelector('.nav-icon[title="Account"]');
+      if (user) {
+        _loggedIn = true;
+        _activeUid = user.uid;
+        setSignedInHint(true);
+        if (b) b.classList.add('prof-live');
+        // Reuse cached profile when available to avoid unnecessary Firestore reads
+        const cached = getCachedJSON(CUST_CACHE_PREFIX + user.uid, CUST_CACHE_TTL_MS);
+        if (cached) _cust = cached;
+        else _cust = await fetchCustomerProfile(user.uid);
+      } else {
+        if (_activeUid) removeCached(CUST_CACHE_PREFIX + _activeUid);
+        _activeUid = null;
+        _loggedIn = false;
+        _cust = null;
+        setSignedInHint(false);
+        if (b) b.classList.remove('prof-live');
+      }
+    });
+    try { await auth.authStateReady(); } catch (_) {}
+    return auth;
+  })().catch(() => null);
+  return _authInitPromise;
+}
+
+function init() {
+  // Seize control of the button immediately — before Firebase loads —
   // so clicking it never falls through to the inline onclick redirect.
   const btn = document.querySelector('.nav-icon[title="Account"]');
   if (btn) {
+    if (getSignedInHint()) btn.classList.add('prof-live');
     btn.removeAttribute('onclick');
     btn.onclick = null;
     btn.addEventListener('click', async e => {
       e.stopPropagation();
-      try { await auth.authStateReady(); } catch(_) {}
-      if (_loggedIn) { _toggle(btn); }
-      else { window.location.href = 'login.html'; }
+      const auth = await ensureAuthInitialized();
+      if (!auth) { window.location.href = 'login.html'; return; }
+      try { await auth.authStateReady(); } catch (_) {}
+      if (_loggedIn) {
+        if (!_cust && _activeUid) _cust = await fetchCustomerProfile(_activeUid);
+        _toggle(btn);
+      } else {
+        window.location.href = 'login.html';
+      }
     });
   }
 
-  document.addEventListener('click', () => { const m=document.getElementById('prof-menu'); if(m) m.remove(); });
-  document.addEventListener('keydown', e => { if(e.key==='Escape'){ const m=document.getElementById('prof-menu'); if(m) m.remove(); } });
+  document.addEventListener('click', () => { const m = document.getElementById('prof-menu'); if (m) m.remove(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { const m = document.getElementById('prof-menu'); if (m) m.remove(); } });
 
-  onAuthStateChanged(auth, async user => {
-    const b = document.querySelector('.nav-icon[title="Account"]');
-    if (!b) return;
-
-    if (user) {
-      _loggedIn = true;
-      try {
-        const snap = await getDoc(doc(db,'customers',user.uid));
-        _cust = snap.exists() ? snap.data() : {};
-      } catch(_) { _cust = {}; }
-      b.classList.add('prof-live');
+  // Defer Firebase Auth/Firestore imports until browser is idle so initial render isn't delayed
+  const startIdle = () => {
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(() => { ensureAuthInitialized(); }, { timeout: 3500 });
     } else {
-      _loggedIn = false;
-      _cust = null;
-      b.classList.remove('prof-live');
+      setTimeout(() => { ensureAuthInitialized(); }, 2500);
     }
-  });
-});
+  };
+  if (document.readyState === 'complete') startIdle();
+  else window.addEventListener('load', startIdle, { once: true });
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
 
 function _toggle(btn) {
   const existing = document.getElementById('prof-menu');
   if (existing) { existing.remove(); return; }
 
-  const name  = (_cust && _cust.name)  ? _cust.name  : 'My Account';
-  const email = (_cust && _cust.email) ? _cust.email : '';
+  const name  = esc((_cust && _cust.name)  ? _cust.name  : 'My Account');
+  const email = esc((_cust && _cust.email) ? _cust.email : '');
 
   const menu = document.createElement('div');
   menu.id = 'prof-menu';
@@ -117,12 +185,17 @@ function _toggle(btn) {
   parent.appendChild(menu);
   menu.addEventListener('click', e => e.stopPropagation());
 
-  document.getElementById('_prof-pin').onclick = () => { menu.remove(); window.location.href='my-account.html#change-pin'; };
-  document.getElementById('_prof-pw').onclick  = () => { menu.remove(); window.location.href='my-account.html#change-password'; };
+  document.getElementById('_prof-pin').onclick = () => { menu.remove(); window.location.href = 'my-account.html#change-pin'; };
+  document.getElementById('_prof-pw').onclick  = () => { menu.remove(); window.location.href = 'my-account.html#change-password'; };
   document.getElementById('_prof-out').onclick  = _doSignOut;
 }
 
 async function _doSignOut() {
-  try { await signOut(auth); } catch(_) {}
+  try {
+    await ensureAuthInitialized();
+    if (_activeUid) removeCached(CUST_CACHE_PREFIX + _activeUid);
+    setSignedInHint(false);
+    if (_authModRef && _authRef) await _authModRef.signOut(_authRef);
+  } catch (_) {}
   window.location.href = 'home.html';
 }

@@ -71,8 +71,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:900;display:flex;align-items:cen
   .nav-icon{display:none;}
   .nav-icon.active-icon{display:flex;}
 }
-.wa-float{position:fixed;bottom:32px;right:32px;z-index:800;width:56px;height:56px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.35);transition:transform .3s,box-shadow .3s;text-decoration:none;}
-.wa-float:hover{transform:scale(1.08);box-shadow:0 6px 28px rgba(37,211,102,.5);}
+.wa-float{position:fixed;bottom:32px;right:32px;z-index:800;width:56px;height:56px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,.32);transition:transform .3s,box-shadow .3s;text-decoration:none;}
+.wa-float:hover{transform:scale(1.04);box-shadow:0 5px 14px rgba(0,0,0,.4);}
 
 /* FOOTER */
 footer{background:var(--deep);border-top:1px solid var(--border);padding:56px 56px 32px;}
@@ -250,7 +250,7 @@ async function loadOrders(email) {
     if(snap.empty) {
       list.innerHTML = `
         <div class="orders-empty">
-          <div class="orders-empty-icon">&#10022;</div>
+          <div class="orders-empty-icon" style="display:flex;justify-content:center;opacity:.55;"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
           <p class="orders-empty-text">You haven't placed any orders yet.<br/>Explore our collections and find something beautiful.</p>
           <a href="forher.html" class="shop-link">Shop Now</a>
         </div>`;
@@ -268,7 +268,7 @@ async function loadOrders(email) {
       const statusClass = { pending:'s-pending', confirmed:'s-confirmed', shipped:'s-shipped', delivered:'s-delivered', cancelled:'s-cancelled' }[o.status] || 's-pending';
       const statusLabel = (o.status || 'Pending').charAt(0).toUpperCase() + (o.status || 'pending').slice(1);
       const payTag = o.paymentStatus === 'paid'
-        ? '<span class="order-payment-tag paid">&#10003; Paid</span>'
+        ? '<span class="order-payment-tag paid"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-1px;margin-right:4px;"><path d="M20 6L9 17l-5-5"/></svg>Paid</span>'
         : '<span class="order-payment-tag">Payment Pending</span>';
       const waMsg = encodeURIComponent(`Hi! I'd like to check on my order #${id} placed on ${date}.`);
       const COURIER_NAMES={delhivery:'Delhivery',bluedart:'BlueDart',indiapost:'India Post',dtdc:'DTDC',shiprocket:'Shiprocket',ekart:'Ekart',xpressbees:'XpressBees',other:'Courier'};
@@ -277,7 +277,7 @@ async function loadOrders(email) {
       const courier = o.courier || '';
       const trkUrl = trk && COURIER_URLS[courier] ? COURIER_URLS[courier](trk) : null;
       const trkBtn = trk
-        ? `<a href="${trkUrl||'#'}" ${trkUrl?'target="_blank" rel="noopener"':''} class="order-wa-btn" style="background:rgba(201,168,76,.08);border-color:rgba(201,168,76,.3);color:#c9a84c;">&#128666; Track Shipment${COURIER_NAMES[courier]?' · '+COURIER_NAMES[courier]:''}</a>`
+        ? `<a href="${trkUrl||'#'}" ${trkUrl?'target="_blank" rel="noopener"':''} class="order-wa-btn" style="background:rgba(201,168,76,.08);border-color:rgba(201,168,76,.3);color:#c9a84c;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px;flex-shrink:0;"><path d="M1 4h14v11H1Z"/><path d="M15 8h4l4 4v3h-8V8Z"/><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/></svg>Track Shipment${COURIER_NAMES[courier]?' · '+COURIER_NAMES[courier]:''}</a>`
         : '';
       return `
         <div class="order-card">
@@ -295,7 +295,7 @@ async function loadOrders(email) {
             <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
               ${payTag}
               ${trkBtn}
-              ${o.status === 'delivered' ? `<button class="order-wa-btn" onclick="openReturnModal('${doc.id}')" style="border-color:#e0808055;color:#e08080;background:none;font-family:var(--fh);font-size:7.5px;letter-spacing:2px;text-transform:uppercase;padding:8px 14px;cursor:pointer;">&#8617; Return / Exchange</button>` : ''}
+              ${o.status === 'delivered' ? `<button class="order-wa-btn" onclick="openReturnModal('${doc.id}')" style="border-color:#e0808055;color:#e08080;background:none;font-family:var(--fh);font-size:7.5px;letter-spacing:2px;text-transform:uppercase;padding:8px 14px;cursor:pointer;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px;flex-shrink:0;"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Return / Exchange</button>` : ''}
               <a href="https://wa.me/917439049616?text=${waMsg}" target="_blank" class="order-wa-btn">WhatsApp</a>
             </div>
           </div>
@@ -460,19 +460,19 @@ document.addEventListener('DOMContentLoaded', function() {
     <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#d8d8d8;margin-bottom:6px;">Send Us an Email</div>
     <div style="font-family:'Cormorant Garamond',serif;font-size:14px;color:#555;margin-bottom:24px;">Choose your email platform</div>
     <a id="ec-gmail" href="#" target="_blank" style="display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid #1a1a1a;text-decoration:none;color:#aaa;font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;transition:color .2s;" onmouseover="this.style.color='#f5f5f5'" onmouseout="this.style.color='#aaa'">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2m20 0v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6m20 0l-10 7L2 6" stroke="#EA4335" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2m20 0v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6m20 0l-10 7L2 6" stroke="#EA4335" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Gmail
     </a>
     <a id="ec-outlook" href="#" target="_blank" style="display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid #1a1a1a;text-decoration:none;color:#aaa;font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;transition:color .2s;" onmouseover="this.style.color='#f5f5f5'" onmouseout="this.style.color='#aaa'">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="2" stroke="#0078D4" stroke-width="1.5"/><path d="M2 8l10 6 10-6" stroke="#0078D4" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="2" stroke="#0078D4" stroke-width="1.4"/><path d="M2 8l10 6 10-6" stroke="#0078D4" stroke-width="1.4" stroke-linecap="round"/></svg>
       Outlook
     </a>
     <a id="ec-yahoo" href="#" target="_blank" style="display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid #1a1a1a;text-decoration:none;color:#aaa;font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;transition:color .2s;" onmouseover="this.style.color='#f5f5f5'" onmouseout="this.style.color='#aaa'">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 4l6 8v5h6v-5l6-8" stroke="#6001D2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 4l6 8v5h6v-5l6-8" stroke="#6001D2" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Yahoo Mail
     </a>
     <a id="ec-default" href="#" style="display:flex;align-items:center;gap:14px;padding:13px 0;text-decoration:none;color:#aaa;font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;transition:color .2s;" onmouseover="this.style.color='#f5f5f5'" onmouseout="this.style.color='#aaa'">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="#d8d8d8" stroke-width="1.5"/><polyline points="22,6 12,13 2,6" stroke="#d8d8d8" stroke-width="1.5"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="#d8d8d8" stroke-width="1.4"/><polyline points="22,6 12,13 2,6" stroke="#d8d8d8" stroke-width="1.4"/></svg>
       Default Mail App
     </a>
   </div>

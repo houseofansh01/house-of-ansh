@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /checkout
+Disallow: /login
+Disallow: /signup
+Disallow: /setpin
+Disallow: /my-account
+Disallow: /my-orders
+Disallow: /wishlist
+
+Sitemap: https://www.houseofansh.in/sitemap.xml

@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Set New PIN | House of Ansh</title>
 <meta name="robots" content="noindex"/>
+<link rel="canonical" href="https://www.houseofansh.in/setpin"/>
+<link rel="icon" href="/favicon.ico" sizes="any"/>
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png"/>
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin/>
@@ -45,7 +49,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:900;display:flex;align-items:cen
 <body>
 
 <nav>
-  <a href="index.html" class="nl">
+  <a href="/" class="nl">
     <img src="images/logo.webp" alt="House of Ansh" class="nl-logo" width="560" height="254" decoding="async"/>
     <div class="nl-t"><span class="nl-n">House of Ansh</span><span class="nl-s">Pure Silver Jewellery</span></div>
   </a>
@@ -56,7 +60,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:900;display:flex;align-items:cen
 
     <!-- Verifying link -->
     <div class="step active" id="step-verify">
-      <h1 class="login-title">Verifying</h1>
+      <h2 class="login-title">Verifying</h2>
       <p class="login-sub">Please wait…</p>
     </div>
 
@@ -88,16 +92,16 @@ nav{position:fixed;top:0;left:0;right:0;z-index:900;display:flex;align-items:cen
 
     <!-- Done -->
     <div class="step" id="step-done">
-      <h1 class="login-title">PIN Updated</h1>
+      <h2 class="login-title">PIN Updated</h2>
       <p class="login-sub">Your PIN has been set successfully. You can now log in with your phone number and new PIN.</p>
-      <a href="login.html" class="login-btn">Log In</a>
+      <a href="/login" class="login-btn">Log In</a>
     </div>
 
     <!-- Error -->
     <div class="step" id="step-error">
-      <h1 class="login-title">Link Expired</h1>
+      <h2 class="login-title">Link Expired</h2>
       <p class="login-sub">This reset link has expired or already been used. Please go back and request a new one.</p>
-      <a href="login.html" class="login-btn">Back to Log In</a>
+      <a href="/login" class="login-btn">Back to Log In</a>
     </div>
 
   </div>

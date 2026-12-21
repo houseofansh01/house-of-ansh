@@ -5,10 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Create Account | House of Ansh</title>
 <meta name="robots" content="noindex"/>
+<link rel="canonical" href="https://www.houseofansh.in/signup"/>
+<link rel="icon" href="/favicon.ico" sizes="any"/>
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png"/>
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png"/>
 <script>
   // Sign-up is now handled via phone+OTP on the login page
   var next = new URLSearchParams(location.search).get('next');
-  window.location.replace('login.html' + (next ? '?next=' + encodeURIComponent(next) : ''));
+  window.location.replace('/login' + (next ? '?next=' + encodeURIComponent(next) : ''));
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -101,17 +105,17 @@ nav{position:fixed;top:0;left:0;right:0;z-index:900;display:flex;align-items:cen
 
 <nav id="nav">
   <button class="hamburger" id="hamburger" aria-label="Open menu" onclick="var _n=document.querySelector('ul.nm');this.classList.toggle('open');if(_n){_n.classList.toggle('open');_n.style.display=_n.classList.contains('open')?'flex':'';}">  <span></span><span></span><span></span></button>
-  <a href="index.html" class="nl"><img src="images/logo.webp" alt="House of Ansh" class="nl-logo" width="560" height="254" decoding="async"/><div class="nl-t"><span class="nl-n">House of Ansh</span><span class="nl-s">Pure Silver Jewellery</span></div></a>
+  <a href="/" class="nl"><img src="images/logo.webp" alt="House of Ansh" class="nl-logo" width="560" height="254" decoding="async"/><div class="nl-t"><span class="nl-n">House of Ansh</span><span class="nl-s">Pure Silver Jewellery</span></div></a>
   <ul class="nm">
-    <li><a href="home.html">Home</a></li>
-    <li><a href="#">Categories &#9662;</a><div class="dropdown"><div class="has-sub"><a href="forher.html">For Her</a><div class="sub-dropdown"><a href="forher.html">All Jewellery</a><a href="forher.html#bangles-bracelets">Bangles / Bracelets</a><a href="forher.html#rings">Rings</a><a href="forher.html#earrings">Earrings</a><a href="forher.html#pendants">Pendants</a><a href="forher.html#pendant-sets">Pendant Sets</a><a href="forher.html#necklace-sets">Necklace Sets</a><a href="forher.html#mangalsutra">Mangalsutra</a><a href="forher.html#brooches">Brooches</a><a href="forher.html#anklets">Anklets</a><a href="forher.html#wristlets">Wristlets</a><a href="forher.html#chain">Chain</a><a href="forher.html#necklaces">Necklaces</a></div></div><div class="has-sub"><a href="forhim.html">For Him</a><div class="sub-dropdown"><a href="forhim.html">All Jewellery</a><a href="forhim.html#wristlets">Wristlets</a><a href="forhim.html#chain">Chain</a><a href="forhim.html#brooches">Brooches</a><a href="forhim.html#rings">Rings</a><a href="forhim.html#cufflinks">Cufflinks</a></div></div></div></li>
-    <li><a href="#">Collections &#9662;</a><div class="dropdown"><a href="virasat.html">Virasat</a><a href="#" style="color:var(--text-dim);cursor:default;">More Coming Soon</a></div></li>
-    <li><a href="#">Personalise &#9662;</a><div class="dropdown"><a href="transform.html">Transform Your Jewellery</a><a href="customdesign.html">Custom Design</a></div></li>
-    <li><a href="my-orders.html">My Orders</a></li><li><a href="index.html#story">About Us</a></li>
-    <li><a href="index.html#contact">Contact</a></li>
+    <li><a href="/">Home</a></li>
+    <li><a href="#">Categories &#9662;</a><div class="dropdown"><div class="has-sub"><a href="/forher">For Her</a><div class="sub-dropdown"><a href="/forher">All Jewellery</a><a href="/forher#bangles-bracelets">Bangles / Bracelets</a><a href="/forher#rings">Rings</a><a href="/forher#earrings">Earrings</a><a href="/forher#pendants">Pendants</a><a href="/forher#pendant-sets">Pendant Sets</a><a href="/forher#necklace-sets">Necklace Sets</a><a href="/forher#mangalsutra">Mangalsutra</a><a href="/forher#brooches">Brooches</a><a href="/forher#anklets">Anklets</a><a href="/forher#wristlets">Wristlets</a><a href="/forher#chain">Chain</a><a href="/forher#necklaces">Necklaces</a></div></div><div class="has-sub"><a href="/forhim">For Him</a><div class="sub-dropdown"><a href="/forhim">All Jewellery</a><a href="/forhim#wristlets">Wristlets</a><a href="/forhim#chain">Chain</a><a href="/forhim#brooches">Brooches</a><a href="/forhim#rings">Rings</a><a href="/forhim#cufflinks">Cufflinks</a></div></div></div></li>
+    <li><a href="#">Collections &#9662;</a><div class="dropdown"><a href="/virasat">Virasat</a><a href="#" style="color:var(--text-dim);cursor:default;">More Coming Soon</a></div></li>
+    <li><a href="#">Personalise &#9662;</a><div class="dropdown"><a href="/transform">Transform Your Jewellery</a><a href="/customdesign">Custom Design</a></div></li>
+    <li><a href="/my-orders">My Orders</a></li><li><a href="/#story">About Us</a></li>
+    <li><a href="/#contact">Contact</a></li>
   </ul>
   <div class="nav-icons">
-    <button class="nav-icon active-icon" onclick="window.location.href='login.html'" title="Account"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.582-7 8-7s8 3 8 7"/></svg></button>
+    <button class="nav-icon active-icon" onclick="window.location.href='/login'" title="Account"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.582-7 8-7s8 3 8 7"/></svg></button>
   </div>
 </nav>
 
@@ -137,7 +141,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:900;display:flex;align-items:cen
 
     <p id="signup-error" style="font-family:var(--fg);font-size:13px;margin-top:10px;min-height:18px;text-align:center;"></p>
 
-    <p class="signup-login">Already have an account? <a href="login.html">Sign in</a></p>
+    <p class="signup-login">Already have an account? <a href="/login">Sign in</a></p>
   </div>
 </div>
 
@@ -164,7 +168,7 @@ const auth = getAuth(app);
 const db   = getFirestore(app);
 
 onAuthStateChanged(auth, user => {
-  if(user) window.location.href = 'my-orders.html';
+  if(user) window.location.href = '/my-orders';
 });
 
 function showMsg(msg, isInfo) {
@@ -243,12 +247,8 @@ footer{background:var(--deep,#090909);border-top:1px solid var(--border,#1a1a1a)
 .fb-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;background:var(--surface,#0e0e0e);border-top:1px solid var(--border,#1a1a1a);padding:18px 56px;}
 .fb-copy{font-family:var(--fh,'Cinzel',serif);font-size:7.5px;letter-spacing:2px;color:var(--text-dim,#555);text-transform:uppercase;}
 .fb-made{font-family:var(--fp,'Playfair Display',serif);font-style:italic;font-size:12px;color:var(--text-dim,#555);}
-.seo-tags{display:none;border-top:1px solid var(--border,#1a1a1a);padding:28px 56px;background:var(--surface,#0e0e0e);}
-.seo-tags-inner{max-width:1400px;margin:0 auto;}
-.seo-tags-lbl{font-family:var(--fh,'Cinzel',serif);font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:var(--silver-dim,#909090);margin-right:10px;font-weight:600;}
-.seo-tags-list{font-family:var(--fg,'Cormorant Garamond',serif);font-size:13px;color:var(--text-dim,#555);line-height:2;}
 @media(max-width:900px){footer{padding:48px 24px 28px;}.ft{grid-template-columns:1fr 1fr;gap:28px;}}
-@media(max-width:640px){footer{padding:32px 20px 16px;}.ft{grid-template-columns:1fr;margin-bottom:28px;padding-bottom:28px;gap:20px;}.fb-bottom{padding:14px 20px;}.seo-tags{padding:22px 20px;}.seo-tags-list{font-size:12px;}}
+@media(max-width:640px){footer{padding:32px 20px 16px;}.ft{grid-template-columns:1fr;margin-bottom:28px;padding-bottom:28px;gap:20px;}.fb-bottom{padding:14px 20px;}}
 </style>
 </html>
 

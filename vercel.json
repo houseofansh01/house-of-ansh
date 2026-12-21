@@ -1,6 +1,19 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/home", "destination": "/", "statusCode": 308 },
+    { "source": "/home.html", "destination": "/", "statusCode": 308 }
+  ],
   "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        { "type": "host", "value": "house-of-ansh.vercel.app" }
+      ],
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
     {
       "source": "/images/(.*)",
       "headers": [

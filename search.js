@@ -6,7 +6,7 @@
     'mangalsutra':'Mangalsutra','brooches':'Brooches','anklets':'Anklets',
     'wristlets':'Wristlets','chain':'Chain','necklaces':'Necklaces'
   };
-  var GROUP_PAGE  = { forher:'forher.html', forhim:'forhim.html', virasat:'virasat.html' };
+  var GROUP_PAGE  = { forher:'/forher', forhim:'/forhim', virasat:'/virasat' };
   var GROUP_LABEL = { forher:'For Her', forhim:'For Him', virasat:'Virasat' };
 
   /* ── CACHE CONFIG ── */
@@ -15,15 +15,15 @@
 
   /* ── DEFAULT CATEGORY SUGGESTIONS (shown before typing) ── */
   var DEFAULTS = [
-    { label:'Rings',        slug:'rings',             page:'forher.html' },
-    { label:'Earrings',     slug:'earrings',          page:'forher.html' },
-    { label:'Bangles',      slug:'bangles-bracelets', page:'forher.html' },
-    { label:'Pendants',     slug:'pendants',          page:'forher.html' },
-    { label:'Necklaces',    slug:'necklaces',         page:'forher.html' },
-    { label:'Mangalsutra',  slug:'mangalsutra',       page:'forher.html' },
-    { label:'Anklets',      slug:'anklets',           page:'forher.html' },
-    { label:'For Him',      slug:'',                  page:'forhim.html' },
-    { label:'Virasat',      slug:'',                  page:'virasat.html' }
+    { label:'Rings',        slug:'rings',             page:'/forher' },
+    { label:'Earrings',     slug:'earrings',          page:'/forher' },
+    { label:'Bangles',      slug:'bangles-bracelets', page:'/forher' },
+    { label:'Pendants',     slug:'pendants',          page:'/forher' },
+    { label:'Necklaces',    slug:'necklaces',         page:'/forher' },
+    { label:'Mangalsutra',  slug:'mangalsutra',       page:'/forher' },
+    { label:'Anklets',      slug:'anklets',           page:'/forher' },
+    { label:'For Him',      slug:'',                  page:'/forhim' },
+    { label:'Virasat',      slug:'',                  page:'/virasat' }
   ];
 
   /* ── TYPO CORRECTIONS ── */
@@ -197,7 +197,7 @@
   }
 
   function productUrl(p){
-    return 'product.html?id='+encodeURIComponent(p.id)+'&name='+encodeURIComponent(p.name)+
+    return '/product?id='+encodeURIComponent(p.id)+'&name='+encodeURIComponent(p.name)+
       '&cat='+encodeURIComponent(p.cat)+'&price='+encodeURIComponent(p.price)+
       '&avail='+encodeURIComponent(p.availability)+'&img='+encodeURIComponent(p.img)+
       '&from='+encodeURIComponent(p.page);
@@ -411,7 +411,7 @@
     var href = a.getAttribute('href');
     if (!href || href.charAt(0) === '#' || /^https?:/i.test(href) || /^mailto:/i.test(href) || /^tel:/i.test(href)) return;
     var clean = href.split('#')[0].split('?')[0];
-    if (!clean || !/\.html$/i.test(clean) || _prefetchedUrls[clean]) return;
+    if (!clean || !/^(?:\/[a-z0-9\/-]+|[a-z0-9-]+\.html)$/i.test(clean) || _prefetchedUrls[clean]) return;
     _prefetchedUrls[clean] = 1;
     var l = document.createElement('link');
     l.rel = 'prefetch';

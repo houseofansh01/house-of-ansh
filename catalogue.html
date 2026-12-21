@@ -6,10 +6,15 @@
 <title>Full Catalogue | House of Ansh</title>
 <meta name="description" content="Browse the complete House of Ansh catalogue — pure silver jewellery for her, for him, and the Virasat collection, with prices. Handcrafted, hallmarked, ships Pan India."/>
 <meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://www.houseofansh.in/catalogue"/>
+<link rel="icon" href="/favicon.ico" sizes="any"/>
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png"/>
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png"/>
 <meta property="og:type" content="website"/>
+<meta property="og:url" content="https://www.houseofansh.in/catalogue"/>
 <meta property="og:title" content="Full Catalogue | House of Ansh"/>
 <meta property="og:description" content="Browse the complete House of Ansh catalogue with prices — pure silver jewellery, handcrafted in Kolkata."/>
-<meta property="og:image" content="https://houseofansh.in/images/logo.png"/>
+<meta property="og:image" content="https://www.houseofansh.in/images/logo.png"/>
 <meta property="og:site_name" content="House of Ansh"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -149,8 +154,8 @@ footer{background:var(--deep);border-top:1px solid var(--border);padding:32px 56
 <body>
 
 <header>
-  <a href="https://houseofansh.in/index.html" class="hd-brand">
-    <img src="https://houseofansh.in/images/logo.png" alt="House of Ansh" class="hd-logo"/>
+  <a href="/" class="hd-brand">
+    <img src="/images/logo.webp" alt="House of Ansh" class="hd-logo"/>
     <div class="hd-t"><span class="hd-n">House of Ansh</span><span class="hd-s">Pure Silver Jewellery</span></div>
   </a>
   <div class="hd-actions">
@@ -162,6 +167,7 @@ footer{background:var(--deep);border-top:1px solid var(--border);padding:32px 56
 <div class="hero">
   <h1 class="hero-title">Full Catalogue</h1>
   <p class="hero-sub">Pure Silver Jewellery &nbsp;&#183;&nbsp; Crafted with Intention</p>
+  <p class="cat-intro" style="max-width:680px;margin:14px auto 0;padding:0 16px;font-family:var(--fg,'Cormorant Garamond',serif);font-size:15.5px;line-height:1.65;color:var(--text-dim,#9a9a9a);">Explore every handcrafted .925 sterling silver and .999 pure silver design from our For Her, For Him, and Virasat collections — complete with current INR pricing, purity details, and Pan-India shipping.</p>
   <p class="hero-count" id="heroCount">Loading pieces&hellip;</p>
 </div>
 
@@ -295,7 +301,7 @@ function openProductModal(p){
   }
   if(imgs.length){
     showImg(0);
-    thumbsEl.innerHTML=imgs.length>1?imgs.map((u,i)=>`<img class="pm-thumb${i===0?' active':''}" src="${u}" data-i="${i}" loading="lazy" decoding="async">`).join(''):'';
+    thumbsEl.innerHTML=imgs.length>1?imgs.map((u,i)=>`<img class="pm-thumb${i===0?' active':''}" src="${u}" data-i="${i}" alt="${(p.name||'House of Ansh silver jewellery').replace(/"/g,'&quot;')} — view ${i+1}" loading="lazy" decoding="async">`).join(''):'';
     thumbsEl.querySelectorAll('.pm-thumb').forEach(t=>t.addEventListener('click',()=>showImg(+t.dataset.i)));
   }else{
     mainImgEl.innerHTML='<span class="c-ph">Coming Soon</span>';

@@ -4,6 +4,11 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Admin — House of Ansh</title>
+<meta name="robots" content="noindex, nofollow"/>
+<link rel="canonical" href="https://www.houseofansh.in/admin"/>
+<link rel="icon" href="/favicon.ico" sizes="any"/>
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png"/>
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png"/>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 :root{
@@ -235,7 +240,7 @@ window._loadExtScript=function(src){
 
       <!-- DASHBOARD PAGE -->
       <div class="page active" id="page-dashboard">
-        <div class="page-title">Dashboard</div>
+        <h1 class="page-title">Admin Dashboard</h1>
 
         <!-- ROW 1: Key metrics -->
         <div class="stats-row">
@@ -1403,7 +1408,7 @@ function renderProducts(products) {
     const occTags=(Array.isArray(p.occasions)&&p.occasions.length)?'<span style="'+tagStyle+'color:#c49ac4;">'+(p.occasions.join(', '))+'</span>':'';
     return `<tr>
       <td>
-        ${p.imageUrl ? `<img class="prod-img-cell" src="${p.imageUrl}" style="float:left;margin-right:10px;"/>` : ''}
+        ${p.imageUrl ? `<img class="prod-img-cell" src="${p.imageUrl}" alt="${(p.name||'Product').replace(/"/g,'&quot;')}" style="float:left;margin-right:10px;"/>` : ''}
         <div class="prod-name-cell">${p.name||'—'}</div>
         <div class="prod-meta">${p.description||''}</div>
       </td>

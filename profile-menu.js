@@ -110,13 +110,13 @@ function init() {
     btn.addEventListener('click', async e => {
       e.stopPropagation();
       const auth = await ensureAuthInitialized();
-      if (!auth) { window.location.href = 'login.html'; return; }
+      if (!auth) { window.location.href = '/login'; return; }
       try { await auth.authStateReady(); } catch (_) {}
       if (_loggedIn) {
         if (!_cust && _activeUid) _cust = await fetchCustomerProfile(_activeUid);
         _toggle(btn);
       } else {
-        window.location.href = 'login.html';
+        window.location.href = '/login';
       }
     });
   }
@@ -156,16 +156,16 @@ function _toggle(btn) {
       <div class="prof-name">${name}</div>
       ${email ? `<div class="prof-email">${email}</div>` : ''}
     </div>
-    <a href="my-account.html" class="prof-item">
+    <a href="/my-account" class="prof-item">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.582-7 8-7s8 3 8 7"/></svg>My Profile
     </a>
-    <a href="my-orders.html" class="prof-item">
+    <a href="/my-orders" class="prof-item">
       <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>My Orders
     </a>
-    <a href="my-account.html#returns" class="prof-item">
+    <a href="/my-account#returns" class="prof-item">
       <svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.83"/></svg>Returns &amp; Exchanges
     </a>
-    <a href="my-account.html#queries" class="prof-item">
+    <a href="/my-account#queries" class="prof-item">
       <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>My Queries
     </a>
     <div class="prof-div"></div>
@@ -185,8 +185,8 @@ function _toggle(btn) {
   parent.appendChild(menu);
   menu.addEventListener('click', e => e.stopPropagation());
 
-  document.getElementById('_prof-pin').onclick = () => { menu.remove(); window.location.href = 'my-account.html#change-pin'; };
-  document.getElementById('_prof-pw').onclick  = () => { menu.remove(); window.location.href = 'my-account.html#change-password'; };
+  document.getElementById('_prof-pin').onclick = () => { menu.remove(); window.location.href = '/my-account#change-pin'; };
+  document.getElementById('_prof-pw').onclick  = () => { menu.remove(); window.location.href = '/my-account#change-password'; };
   document.getElementById('_prof-out').onclick  = _doSignOut;
 }
 
@@ -197,5 +197,5 @@ async function _doSignOut() {
     setSignedInHint(false);
     if (_authModRef && _authRef) await _authModRef.signOut(_authRef);
   } catch (_) {}
-  window.location.href = 'home.html';
+  window.location.href = '/';
 }

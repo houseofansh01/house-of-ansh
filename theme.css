@@ -1,0 +1,1252 @@
+/* ============================================================================
+   House of Ansh — Deep Crimson (#790B13) & Warm Ivory Cream (#FFF0DC) Theme
+   Visual identity & typography layer only (no content/layout/logic changes).
+   Primary Colours:
+     Deep Crimson : #790B13  (primary CTAs, active UI, badges, footer, accents)
+     Warm Cream   : #FFF0DC  (primary background canvas, highlights, light ink)
+   Supporting Colours:
+     Deep Oxblood : #56060C  (button hover states, footer bottom bar)
+     Crimson Ink  : #2B0B0E  (headings & dark high-contrast text)
+     Warm Charcoal: #4A2326  (body copy)
+     Soft Ivory   : #FFF8EE  (alternate light section surfaces)
+     White        : #FFFFFF  (cards, product containers, form inputs)
+     Muted Taupe  : #7C5B5E  (secondary captions & breadcrumbs)
+     Warm Border  : #E8D5C0  (dividers & card borders)
+   ============================================================================ */
+
+:root {
+  /* Primary colours */
+  --color-crimson: #790B13;
+  --color-cream: #FFF0DC;
+
+  /* Supporting colours */
+  --color-crimson-deep: #56060C;
+  --color-dark: #2B0B0E;
+  --color-charcoal: #4A2326;
+  --color-light: #FFF8EE;
+  --color-white: #FFFFFF;
+  --color-muted-grey: #7C5B5E;
+  --color-border: #E8D5C0;
+
+  /* Derived UI tokens */
+  --color-border-strong: #D4B99E;
+  --color-crimson-soft: rgba(121, 11, 19, 0.08);
+  --color-crimson-ring: rgba(121, 11, 19, 0.22);
+
+  /* Remap legacy custom properties across all pages */
+  --bg: #FFF0DC;
+  --black: #FFF0DC;
+  --deep: #FFF8EE;
+  --surface: #FFF8EE;
+  --surface2: #FFFFFF;
+  --border: #E8D5C0;
+  --border2: #D4B99E;
+  --silver: #790B13;
+  --silver-dim: #4A2326;
+  --silver-lo: #4A2326;
+  --silver-hi: #56060C;
+  --white: #2B0B0E;
+  --text: #4A2326;
+  --text-dim: #7C5B5E;
+  --accent: #790B13;
+  --green: #0F7B46;
+  --red: #B42318;
+  --blue: #790B13;
+
+  /* Typography */
+  --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --fh: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --fp: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --fg: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --serif: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --display: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* ── Global Base ── */
+html, body {
+  background-color: var(--color-cream) !important;
+  color: var(--color-charcoal) !important;
+  font-family: var(--font-body) !important;
+}
+
+::selection {
+  background: var(--color-crimson);
+  color: var(--color-cream);
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cream) !important;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong) !important;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-crimson) !important;
+}
+
+/* Links */
+a {
+  color: var(--color-crimson);
+  transition: color .2s ease, border-color .2s ease;
+}
+a:hover {
+  color: var(--color-crimson-deep);
+}
+
+/* Headings */
+h1, h2, h3,
+.st, .page-title, .hero-title, .pdp-name,
+.vt-title, .cd-title, .tf-title, .cd-bottom-title, .tf-bottom-title,
+.login-title, .signup-title, .account-name, .modal-ti, .modal-title,
+.rev-quote, .pc-text, .pc-name, .c-name, .na-name, .pm-name, .pm-title,
+.pg-title, .fc-name, .wl-title, .wl-item-name, .sec-title,
+.m-meaning, .m-sanskrit, .m-wordmark, .so-title, .cat-title,
+.fb-name, .story-quote, .code {
+  font-family: var(--font-heading) !important;
+  color: var(--color-dark);
+  letter-spacing: 0.01em;
+}
+
+p, li, label, input, textarea, select, button,
+.sb, .sl, .nm > li > a, .nav-links a, .dropdown a, .sub-dropdown a,
+.pc-cat, .c-cat, .pc-price, .c-price, .pdp-price, .pdp-tax, .pdp-qty-label,
+.breadcrumb, .pdp-breadcrumb, .sort-label, .sort-count, .filter-head, .filter-opt,
+.form-label, .form-input, .summary-line, .cd-l, .cd-v, .pol-d, .pol-t,
+.cat-intro, .hero-sub, .page-sub, .modal-bd, .modal-h, .modal-su,
+.prof-name, .prof-item, .spec-l, .spec-v {
+  font-family: var(--font-body);
+}
+
+.sl, .nm > li > a, .nav-links > li > a, .dropdown a, .sub-dropdown a,
+.pc-cat, .c-cat, .pdp-collection, .filter-head, .form-label, .cd-l, .pol-t,
+.breadcrumb, .pdp-breadcrumb, .sort-label, .btn, .vt-btn, .cart-checkout-btn,
+.pdp-add-btn, .pdp-buy-btn, .pc-btn, .pc-btn-now, .place-btn,
+.modal-x, .prof-item, .cat-tab, .tab, .chip {
+  letter-spacing: 0.09em !important;
+}
+
+/* ── Decorative cursor compatibility ── */
+.cur, #cursor, .cursor-dot, .cursor-ring, .cur-r {
+  border-color: var(--color-crimson) !important;
+}
+
+/* ── Shipping Bar inside Cart Drawer ── */
+#cod-notice {
+  background: var(--color-light) !important;
+  color: var(--color-dark) !important;
+  border: 1px solid var(--color-border) !important;
+  border-left: 3px solid var(--color-crimson) !important;
+}
+#cod-notice div,
+#cod-notice p {
+  color: var(--color-charcoal) !important;
+}
+
+/* ── Header & Navigation (#FFF0DC surface, Crimson Ink text, #790B13 active/hover) ── */
+nav, nav.s, header, .site-header, .hd {
+  background: rgba(255, 240, 220, 0.96) !important;
+  border-bottom: 1px solid var(--color-border) !important;
+  backdrop-filter: blur(14px);
+}
+nav .nl-n, nav .hd-n, .brand, .brand span, .hd-n {
+  color: var(--color-dark) !important;
+  font-family: var(--font-heading) !important;
+}
+nav .nl-s, .hd-s {
+  color: var(--color-crimson) !important;
+}
+nav a, .nm > li > a, .nav-links a, .nav-links > li > a, .nav-icon, .hd-btn,
+.hamburger, .mob-menu-btn, .nav-toggle {
+  color: var(--color-dark) !important;
+}
+nav a:hover, .nm > li > a:hover, .nm > li > a.active,
+.nav-links a:hover, .nav-links > li > a:hover, .nav-links > li > a.active,
+.nav-icon:hover, .nav-icon.active-icon, .brand:hover {
+  color: var(--color-crimson) !important;
+}
+.nm > li > a {
+  position: relative;
+}
+.nm > li > a::after,
+.nav-links > li > a::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 4px;
+  height: 2px;
+  background: var(--color-crimson);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .25s ease;
+}
+.nm > li > a:hover::after,
+.nm > li > a.active::after,
+.nav-links > li > a:hover::after,
+.nav-links > li > a.active::after {
+  transform: scaleX(1);
+}
+.nav-icon svg, .hamburger svg {
+  stroke: var(--color-dark) !important;
+  color: var(--color-dark) !important;
+}
+.nav-icon:hover svg, .nav-icon.active-icon svg {
+  stroke: var(--color-crimson) !important;
+  color: var(--color-crimson) !important;
+}
+.hamburger span {
+  background: var(--color-dark) !important;
+}
+.cart-badge, #cart-count, .nav-badge {
+  background: var(--color-crimson) !important;
+  color: var(--color-cream) !important;
+  border: 1px solid var(--color-crimson) !important;
+}
+
+/* Logo readability */
+.nl-logo, .brand img, .hd-logo, .m-logo-img {
+  filter: brightness(0.32) contrast(1.25) !important;
+}
+footer .fb-logo-img, footer img[src*="logo"] {
+  filter: brightness(0) invert(0.95) sepia(0.18) saturate(1.1) !important;
+}
+
+/* Dropdowns & Sub-dropdowns */
+.dropdown, .sub-dropdown {
+  background: var(--color-light) !important;
+  border: 1px solid var(--color-border) !important;
+  box-shadow: 0 12px 32px rgba(43, 11, 14, 0.12) !important;
+}
+.dropdown a, .sub-dropdown a {
+  color: var(--color-charcoal) !important;
+  border-bottom-color: var(--color-border) !important;
+}
+.dropdown a:hover, .sub-dropdown a:hover {
+  background: var(--color-crimson-soft) !important;
+  color: var(--color-crimson) !important;
+}
+.dropdown-divider {
+  background: var(--color-border) !important;
+}
+
+/* Mobile Nav Drawer */
+nav .nm {
+  background: transparent !important;
+  border: none !important;
+}
+@media (max-width: 860px) {
+  .nm.open, nav .nm.open {
+    background: var(--color-light) !important;
+    border-left: none !important;
+    border-top: 1px solid var(--color-border) !important;
+    box-shadow: 0 16px 36px rgba(43, 11, 14, 0.14) !important;
+  }
+  .nm a, .nm > li > a, .nm-close {
+    color: var(--color-dark) !important;
+    border-bottom-color: var(--color-border) !important;
+  }
+  .nm > li > a:hover, .nm a:hover {
+    color: var(--color-crimson) !important;
+  }
+  .nm > li > a::after {
+    display: none !important;
+  }
+  .nm > li > .dropdown, .nm .sub-dropdown {
+    background: var(--color-cream) !important;
+    border-color: var(--color-border) !important;
+    box-shadow: none !important;
+  }
+}
+
+/* ── Search Overlay & search.js Results ── */
+#search-overlay {
+  background: rgba(255, 240, 220, 0.97) !important;
+}
+#search-overlay button, #search-close {
+  color: var(--color-dark) !important;
+}
+#search-overlay button:hover, #search-close:hover {
+  color: var(--color-crimson) !important;
+}
+#search-input {
+  color: var(--color-dark) !important;
+  border-bottom: 2px solid var(--color-crimson) !important;
+  font-family: var(--font-heading) !important;
+}
+#search-input::placeholder {
+  color: var(--color-muted-grey) !important;
+}
+#search-overlay p {
+  color: var(--color-muted-grey) !important;
+}
+#hoa-sr {
+  background: var(--color-white) !important;
+  border: 1px solid var(--color-border) !important;
+  box-shadow: 0 16px 40px rgba(43, 11, 14, 0.12) !important;
+}
+#hoa-sr a {
+  color: var(--color-dark) !important;
+  border-color: var(--color-border) !important;
+}
+#hoa-sr a:hover {
+  background: var(--color-crimson-soft) !important;
+  color: var(--color-crimson) !important;
+}
+#hoa-sr a div, #hoa-sr a span {
+  color: var(--color-dark) !important;
+}
+#hoa-sr a:hover div, #hoa-sr a:hover span {
+  color: var(--color-crimson) !important;
+}
+#hoa-sr button {
+  border-color: var(--color-border) !important;
+  color: var(--color-dark) !important;
+}
+#hoa-sr button:hover {
+  border-color: var(--color-crimson) !important;
+  color: var(--color-crimson) !important;
+}
+#hoa-sr > div {
+  color: var(--color-muted-grey) !important;
+  border-color: var(--color-border) !important;
+}
+
+/* ── Profile Menu (injected by profile-menu.js) ── */
+#prof-menu {
+  background: var(--color-light) !important;
+  border: 1px solid var(--color-border) !important;
+  box-shadow: 0 12px 32px rgba(43, 11, 14, 0.14) !important;
+}
+.prof-head {
+  border-bottom-color: var(--color-border) !important;
+}
+.prof-name {
+  color: var(--color-dark) !important;
+}
+.prof-email {
+  color: var(--color-muted-grey) !important;
+}
+.prof-div {
+  background: var(--color-border) !important;
+}
+.prof-item {
+  color: var(--color-dark) !important;
+}
+.prof-item:hover {
+  background: var(--color-crimson-soft) !important;
+  color: var(--color-crimson) !important;
+}
+.prof-signout {
+  color: var(--red) !important;
+}
+.prof-signout:hover {
+  color: var(--color-crimson-deep) !important;
+  background: var(--color-crimson-soft) !important;
+}
+.nav-icon.prof-live::after {
+  background: var(--color-crimson) !important;
+  border-color: var(--color-cream) !important;
+}
+
+/* ── Hero Carousel (preserve imagery + Deep Crimson scrim + Cream accents) ── */
+#hero, .si {
+  background: var(--color-crimson-deep) !important;
+}
+.si-grad {
+  background: linear-gradient(
+    to right,
+    rgba(72, 6, 12, 0.90) 0%,
+    rgba(72, 6, 12, 0.85) 18%,
+    rgba(86, 6, 12, 0.65) 34%,
+    rgba(86, 6, 12, 0.34) 52%,
+    rgba(86, 6, 12, 0.08) 68%,
+    transparent 82%
+  ) !important;
+}
+.si-vign {
+  background:
+    linear-gradient(to bottom, rgba(72, 6, 12, 0.35) 0%, transparent 14%),
+    linear-gradient(to top, rgba(72, 6, 12, 0.58) 0%, transparent 20%) !important;
+}
+.hero-ov, .si::after {
+  background: linear-gradient(to top, rgba(72, 6, 12, 0.62) 0%, rgba(72, 6, 12, 0.22) 55%, rgba(72, 6, 12, 0.08) 100%) !important;
+}
+#hero h1, #hero .hero-title, #hero .hc-brand, #hero .hc-t, #hero .hc-s,
+#hero .hc-tag, #hero p, .hero-txt, .hero-txt * {
+  color: var(--color-cream) !important;
+}
+#hero .hc-ey {
+  color: var(--color-cream) !important;
+  font-weight: 600;
+}
+#hero .hc-tag {
+  border-left: 2px solid var(--color-cream) !important;
+}
+#hero .sc-num, #hero .sc-cap {
+  color: rgba(255, 240, 220, 0.92) !important;
+}
+#hero .sc-rule {
+  background: var(--color-cream) !important;
+}
+#hero .hc-logo, #hero .hero-mark {
+  filter: brightness(0) invert(0.95) sepia(0.18) saturate(1.1) !important;
+}
+#hero .hero-arrow {
+  background: rgba(255, 240, 220, 0.92) !important;
+  color: var(--color-crimson) !important;
+  border: 1px solid var(--color-border) !important;
+}
+#hero .hero-arrow:hover {
+  background: var(--color-crimson) !important;
+  color: var(--color-cream) !important;
+  border-color: var(--color-cream) !important;
+}
+#hero .dot, #hero .hero-dot, #hero .hd-dot {
+  background: rgba(255, 240, 220, 0.42) !important;
+}
+#hero .dot.on, #hero .hero-dot.active, #hero .hd-dot.active {
+  background: var(--color-cream) !important;
+}
+#hero .prog {
+  background: linear-gradient(90deg, var(--color-crimson), var(--color-cream)) !important;
+}
+#hero .hc-cta, #hero .hc-btn, #hero .hero-cta {
+  background: var(--color-cream) !important;
+  color: var(--color-crimson) !important;
+  border: 1px solid var(--color-cream) !important;
+  font-weight: 600;
+}
+#hero .hc-cta::before, #hero .hc-btn::before, #hero .hero-cta::before {
+  background: var(--color-crimson) !important;
+}
+#hero .hc-cta span, #hero .hc-btn span, #hero .hero-cta span {
+  color: var(--color-crimson) !important;
+  transition: color .3s ease;
+}
+#hero .hc-cta:hover, #hero .hc-btn:hover, #hero .hero-cta:hover {
+  background: var(--color-crimson) !important;
+  border-color: var(--color-cream) !important;
+  color: var(--color-cream) !important;
+}
+#hero .hc-cta:hover span, #hero .hc-btn:hover span, #hero .hero-cta:hover span {
+  color: var(--color-cream) !important;
+}
+
+/* ── Marquee Ticker & Trust Strip & Features Strip ── */
+.mqw {
+  background: var(--color-crimson) !important;
+  border-top: 1px solid var(--color-crimson-deep) !important;
+  border-bottom: 1px solid var(--color-crimson-deep) !important;
+}
+.mqi {
+  color: var(--color-cream) !important;
+}
+.mqd {
+  background: var(--color-cream) !important;
+  width: 4px !important;
+  height: 4px !important;
+}
+
+#ix-trust {
+  background: var(--color-light) !important;
+  border-top: 1px solid var(--color-border) !important;
+  border-bottom: 1px solid var(--color-border) !important;
+  color: var(--color-dark) !important;
+}
+#ix-trust span, #ix-trust div, #ix-trust p {
+  color: var(--color-dark) !important;
+}
+#ix-trust-inner > div[style*="width:1px"] {
+  background: rgba(121, 11, 19, 0.25) !important;
+}
+.ix-trust-arrow, .occ-arrow {
+  background: var(--color-white) !important;
+  border: 1px solid var(--color-crimson) !important;
+  color: var(--color-crimson) !important;
+}
+.ix-trust-arrow:hover, .occ-arrow:hover {
+  background: var(--color-crimson) !important;
+  color: var(--color-cream) !important;
+}
+
+#features-strip {
+  background: var(--color-cream) !important;
+  border-top: 1px solid var(--color-border) !important;
+  border-bottom: 1px solid var(--color-border) !important;
+}
+.fs-item + .fs-item {
+  border-left-color: var(--color-border) !important;
+}
+.fs-icon {
+  color: var(--color-crimson) !important;
+}
+.fs-label {
+  color: var(--color-charcoal) !important;
+}
+
+/* ── Homepage Sections (balanced #FFF0DC / #FFF8EE alternation) ── */
+#meaning {
+  background: var(--color-cream) !important;
+  border-color: var(--color-border) !important;
+}
+#categories {
+  background: var(--color-light) !important;
+}
+#shop-occasion {
+  background: var(--color-cream) !important;
+}
+#virasat-teaser {
+  background: var(--color-light) !important;
+}
+#new-arrivals {
+  background: var(--color-cream) !important;
+}
+#story {
+  background: var(--color-cream) !important;
+}
+#reviews {
+  background: var(--color-light) !important;
+}
+#instagram {
+  background: var(--color-cream) !important;
+}
+#contact {
+  background: var(--color-light) !important;
+}
+#policies {
+  background: var(--color-cream) !important;
+}
+
+/* Decorative section rules & eyebrows */
+.sl, .pc-num, .pm-num, .vt-lbl, .cat-eyebrow {
+  color: var(--color-crimson) !important;
+  font-weight: 600;
+}
+.sr, .m-rule, .fc-rule, .rr-line, .pm-rule {
+  background: linear-gradient(90deg, var(--color-crimson), transparent) !important;
+  height: 1.5px !important;
+}
+.sr.c {
+  background: linear-gradient(90deg, transparent, var(--color-crimson), transparent) !important;
+}
+
+.m-sanskrit, .m-wordmark, .story-quote, .fc-name, .pm-title, .pg-title, .rn {
+  color: var(--color-dark) !important;
+}
+.m-sub-text, .fc-tag, .rl {
+  color: var(--color-muted-grey) !important;
+}
+.m-body, .m-poetic, .story-body, .fc-bio, .pm-body, .pg-desc, .sb, .rt {
+  color: var(--color-charcoal) !important;
+}
+.m-body em, .story-quote em {
+  color: var(--color-crimson) !important;
+}
+
+/* Category & Occasion Cards */
+.cat-card {
+  background: var(--color-crimson-deep) !important;
+  border: 1px solid var(--color-border) !important;
+}
+.cat-overlay {
+  background: linear-gradient(to top, rgba(72, 6, 12, 0.88) 0%, rgba(72, 6, 12, 0.28) 48%, transparent 100%) !important;
+}
+.cat-card .cat-label {
+  color: var(--color-cream) !important;
+}
+.cat-card h3, .cat-card .cat-title, .cat-card .cat-items {
+  color: var(--color-white) !important;
+}
+.cat-btn {
+  background: var(--color-crimson) !important;
+  color: var(--color-cream) !important;
+  border: 1px solid var(--color-cream) !important;
+}
+.cat-card:hover .cat-btn, .cat-btn:hover {
+  background: var(--color-cream) !important;
+  color: var(--color-crimson) !important;
+  border-color: var(--color-cream) !important;
+}
+
+.so-card {
+  background: var(--color-white) !important;
+  border: 1px solid var(--color-border) !important;
+}
+.so-label {
+  color: var(--color-dark) !important;
+  font-weight: 500;
+}
+.so-item:hover .so-label {
+  color: var(--color-crimson) !important;
+}
+.so-item:hover .so-card {
+  border-color: var(--color-crimson) !important;
+}
+
+/* Badges & Promo Highlights */
+.vt-badge, .na-badge, .fc-badge, .rb {
+  background: var(--color-crimson) !important;
+  color: var(--color-cream) !important;
+  border: 1px solid var(--color-crimson) !important;
+  font-weight: 600 !important;
+}
+.vt-frame-tl, .vt-frame-br {
+  border-color: var(--color-crimson) !important;
+}
+
+/* Secondary wipe buttons on homepage */
+.vt-link, .rev-view-all, .ig-a, .soc {
+  background: var(--color-white) !important;
+  border: 1px solid var(--color-crimson) !important;
+  color: var(--color-crimson) !important;
+}
+.vt-link::before, .rev-view-all::before {
+  background: var(--color-crimson) !important;
+}
+.vt-link:hover, .rev-view-all:hover, .ig-a:hover, .soc:hover {
+  background: var(--color-crimson) !important;
+  color: var(--color-cream) !important;
+  border-color: var(--color-crimson) !important;
+}
+.vt-link:hover span, .rev-view-all:hover span {
+  color: var(--color-cream) !important;
+}
+
+.igo {
+  background: rgba(121, 11, 19, 0.72) !important;
+  color: var(--color-cream) !important;
+}
+.igo * {
+  color: var(--color-cream) !important;
+}
+
+/* Guiding principles, Founders, Promise, Policies, Reviews, New Arrivals cards */
+.pc, .fc, .pm-card, .pgcard, .rc, .pol-card, .pol-item, .rev-card,
+.principle, .stat-card, .spec, .track-b, .tk-res {
+  background: var(--color-white) !important;
+  border: 1px solid var(--color-border) !important;
+}
+#reviews .rc {
+  background: var(--color-cream) !important;
+}
+.pc::before {
+  background: var(--color-crimson) !important;
+  height: 2px !important;
+}
+.fc-init {
+  color: rgba(121, 11, 19, 0.08) !important;
+}
+.pc:hover, .fc:hover, .rc:hover, .pgcard:hover, .pol-card:hover, .pol-item:hover {
+  border-color: var(--color-crimson) !important;
+  box-shadow: 0 8px 24px rgba(121, 11, 19, 0.10) !important;
+}
+.pg-arr {
+  color: var(--color-crimson) !important;
+  font-weight: 600;
+}
+.rs, .rev-star, .pdp-star, .pdp-star.filled, .pdp-rv-star.on {
+  color: var(--color-crimson) !important;
+}
+.pdp-star-empty {
+  color: var(--color-border-strong) !important;
+}
+.rev-arrow {
+  background: var(--color-white) !important;
+  border: 1px solid var(--color-border) !important;
+  color: var(--color-dark) !important;
+}
+.rev-arrow:hover {
+  background: var(--color-crimson) !important;
+  color: var(--color-cream) !important;
+  border-color: var(--color-crimson) !important;
+}
+
+.cd-l, .soc-l, .tk-l {
+  color: var(--color-crimson) !important;
+}
+.cd-v, .cd-v a {
+  color: var(--color-charcoal) !important;
+}
+.cd-v a:hover {
+  color: var(--color-crimson) !important;
+}
+
+/* ── Page Headers (Category, Catalogue, Service, Policy) ── */
+.page-hero, .hero {
+  background: var(--color-light) !important;
+  border-bottom: 1px solid var(--color-border) !important;
+}
+.cat-intro, .page-sub, .hero-sub, .hero-count, .subtitle {
+  color: var(--color-muted-grey) !important;
+}
+.breadcrumb, .breadcrumb a, .pdp-breadcrumb, .pdp-breadcrumb a {
+  color: var(--color-muted-grey) !important;
+}
+.breadcrumb a:hover, .pdp-breadcrumb a:hover {
+  color: var(--color-crimson) !important;
+}
+
+/* ── Filters, Sort Bar & Product Listing Cards ── */
+.cat-tabs, .filter-sidebar, .sort-bar, .mob-filter-bar, .toolbar, .chips-row, .sort-sheet {
+  background: var(--color-light) !important;
+  border-color: var(--color-border) !important;
+}
+.cat-tab, .tab {
+  color: var(--color-charcoal) !important;
+}
+.cat-tab:hover, .cat-tab.active, .tab:hover, .tab.active {
+  color: var(--color-crimson) !important;
+  border-bottom-color: var(--color-crimson) !important;
+}
+.chip {
+  background: var(--color-white) !important;
+  color: var(--color-charcoal) !important;
+  border: 1px solid var(--color-border) !important;
+}
+.chip:hover {
+  border-color: var(--color-crimson) !important;
+  color: var(--color-crimson) !important;
+}
+.chip.active {
+  background: var(--color-crimson) !important;
+  color: var(--color-cream) !important;
+  border-color: var(--color-crimson) !important;
+  font-weight: 600 !important;
+}
+
+.vt-btn, .af-btn, .mob-vg {
+  background: var(--color-white) !important;
+  color: var(--color-charcoal) !important;
+  border: 1px solid var(--color-border) !important;
+}
+.vt-btn:hover, .af-btn:hover, .mob-vg:hover {
+  border-color: var(--color-crimson) !important;
+  color: var(--color-crimson) !important;
+}
+.vt-btn.active, .af-btn.active, .mob-vg.active {
+  background: var(--color-crimson) !important;
+  color: var(--color-cream) !important;
+  border-color: var(--color-crimson) !important;
+}
+
+.filter-head, .cat-group-head, .filter-opt label, .mob-fd-hd, .ss-hd {
+  color: var(--color-dark) !important;
+}
+.filter-head:hover, .cat-group-head:hover {
+  color: var(--color-crimson) !important;
+}
+.filter-opt input[type=checkbox] {
+  border-color: var(--color-border-strong) !important;
+  background: var(--color-white) !important;
+}
+.filter-opt input[type=checkbox]:checked {
+  background: var(--color-crimson) !important;
+  border-color: var(--color-crimson) !important;
+}
+.filter-opt input[type=checkbox]:checked::after {
+  background: var(--color-cream) !important;
+}
+.price-slider-track {
+  background: var(--color-border) !important;
+}
+.price-range-fill {
+  background: var(--color-crimson) !important;
+}
+.price-slider-track input[type=range]::-webkit-slider-thumb {
+  background: var(--color-crimson) !important;
+  border-color: var(--color-cream) !important;
+  box-shadow: 0 0 0 1px var(--color-crimson) !important;
+}
+.price-slider-track input[type=range]::-moz-range-thumb {
+  background: var(--color-crimson) !important;
+  border-color: var(--color-cream) !important;
+}
+.price-inp-wrap {
+  background: var(--color-white) !important;
+  border-color: var(--color-border) !important;
+}
+.price-inp-wrap input, .price-inp-wrap span {
+  color: var(--color-dark) !important;
+}
+
+.products-wrap, .grid-wrap {
+  background: var(--color-cream) !important;
+}
+.product-grid, .grid-wrap .grid {
+  background: var(--color-border) !important;
+}
+.product-card, .card, .wl-item {
+  background: var(--color-white) !important;
+  border: 1px solid var(--color-border) !important;
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+.product-card:hover, .card:hover, .wl-item:hover {
+  background: var(--color-white) !important;
+  border-color: var(--color-crimson) !important;
+  box-shadow: 0 8px 24px rgba(121, 11, 19, 0.10) !important;
+}
+.pc-img, .c-img, .card-img, .gallery-main, .pdp-main-img-wrap, .na-img {
+  background: var(--color-light) !important;
+}
+.pc-placeholder, .pdp-placeholder-large, .na-img-ph, .c-ph {
+  background: var(--color-light) !important;
+  color: var(--color-muted-grey) !important;
+}
+.pc-wish, .wl-remove {
+  background: rgba(255, 248, 238, 0.94) !important;
+  color: var(--color-dark) !important;
+  border: 1px solid var(--color-border) !important;
+}
+.pc-wish:hover, .wl-remove:hover {
+  border-color: var(--color-crimson) !important;
+  color: var(--color-crimson) !important;
+}
+.pc-wish.wished, .pc-wish.active {
+  background: var(--color-crimson) !important;
+  color: var(--color-cream) !important;
+  border-color: var(--color-crimson) !important;
+}
+.pc-cat, .c-cat {
+  color: var(--color-crimson) !important;
+}
+.pc-name, .c-name, .na-name, .wl-item-name {
+  color: var(--color-dark) !important;
+}
+.pc-price, .c-price, .na-price, .wl-item-price {
+  color: var(--color-charcoal) !important;
+  font-weight: 500;
+}
+.pc-mto-badge {
+  background: var(--color-cream) !important;
+  color: var(--color-crimson) !important;
+  border: 1px solid var(--color-crimson);
+  display: inline-block;
+  padding: 2px 7px;
+  font-weight: 600;
+}
+.c-oos, .pm-oos {
+  color: var(--red) !important;
+}
+
+/* Catalogue action buttons */
+.c-btn.wa {
+  color: var(--green) !important;
+  border-color: rgba(15, 123, 70, 0.35) !important;
+}
+.c-btn.wa:hover {
+  background: var(--green) !important;
+  color: var(--color-white) !important;
+  border-color: var(--green) !important;
+}
+.c-btn.ig {
+  color: var(--color-crimson) !important;
+  border-color: rgba(121, 11, 19, 0.35) !important;
+}
+.c-btn.ig:hover {
+  background: var(--color-crimson) !important;
+  color: var(--color-cream) !important;
+  border-color: var(--color-crimson) !important;
+}
+.pm-wa {
+  background: var(--green) !important;
+  color: var(--color-white) !important;
+  border-color: var(--green) !important;
+}
+.pm-ig {
+  background: var(--color-crimson) !important;
+  color: var(--color-cream) !important;
+  border-color: var(--color-crimson) !important;
+}
+
+/* ── Primary & Secondary Buttons (Global Consistency) ── */
+.btn.primary, .btn-primary, .pc-btn-now, .pdp-buy-btn,
+.cart-checkout-btn, .place-btn, .hd-btn.primary, .submit-btn,
+button[type="submit"], .fsub, .cd-cta, .tf-cta, .wl-share, .wl-btn-buy,
+.login-btn, .signup-btn, .acc-btn, .tk-b, #rv-submit-btn {
+  background: var(--color-crimson) !important;
+  color: var(--color-cream) !important;
+  border: 1px solid var(--color-crimson) !important;
+  transition: background .22s ease, border-color .22s ease, color .22s ease;
+}
+.fsub::before {
+  background: var(--color-crimson-deep) !important;
+}
+.fsub span {
+  color: var(--color-cream) !important;
+}
+.btn.primary:hover, .btn-primary:hover, .pc-btn-now:hover, .pdp-buy-btn:hover,
+.cart-checkout-btn:hover, .place-btn:hover, .hd-btn.primary:hover, .submit-btn:hover,
+button[type="submit"]:hover, .fsub:hover, .cd-cta:hover, .tf-cta:hover,
+.wl-share:hover, .wl-btn-buy:hover, .login-btn:hover, .signup-btn:hover,
+.acc-btn:hover, .tk-b:hover, #rv-submit-btn:hover {
+  background: var(--color-crimson-deep) !important;
+  border-color: var(--color-crimson-deep) !important;
+  color: var(--color-white) !important;
+}
+
+/* Secondary Buttons */
+.btn:not(.primary), .pc-btn, .c-btn:not(.wa):not(.ig), .pdp-add-btn, .pdp-qty-btn,
+.pdp-share-btn, .back-btn, .hd-btn:not(.primary), .logout-btn,
+.mob-fb, .mob-sb, .search-trigger, .coupon-btn, .wl-btn:not(.wl-btn-buy),
+.tk-res-link, .na-cta-row a {
+  background: var(--color-white) !important;
+  color: var(--color-crimson) !important;
+  border: 1px solid var(--color-crimson) !important;
+}
+.btn:not(.primary):hover, .pc-btn:hover, .c-btn:not(.wa):not(.ig):hover, .pdp-add-btn:hover,
+.pdp-qty-btn:hover, .pdp-share-btn:hover, .back-btn:hover, .hd-btn:not(.primary):hover,
+.logout-btn:hover, .mob-fb:hover, .mob-sb:hover, .search-trigger:hover, .coupon-btn:hover,
+.wl-btn:not(.wl-btn-buy):hover, .tk-res-link:hover, .na-cta-row a:hover {
+  background: var(--color-crimson-soft) !important;
+  border-color: var(--color-crimson-deep) !important;
+  color: var(--color-crimson-deep) !important;
+}
+.pdp-wish-btn {
+  background: transparent !important;
+  border: none !important;
+  color: var(--color-dark) !important;
+}
+.pdp-wish-btn:hover, .pdp-wish-btn.wished {
+  color: var(--color-crimson) !important;
+}
+.pc-btn-oos, .wl-btn-oos {
+  background: var(--color-light) !important;
+  color: var(--color-muted-grey) !important;
+  border: 1px solid var(--color-border) !important;
+}
+
+/* Keep WhatsApp float green */
+.wa-float, a[href*="wa.me"][style*="#25d366"] {
+  background: #25d366 !important;
+  color: #FFFFFF !important;
+  border-color: #25d366 !important;
+}
+
+/* ── Product Detail Page (/product and /products/<slug>) ── */
+.pdp-page, .wrap {
+  background: var(--color-cream) !important;
+}
+.pdp-collection, .cat-tag, .spec-l {
+  color: var(--color-crimson) !important;
+}
+.desc, .desc p, .assurances, .assurances div, .acc-body p, .acc-body ul li, .pdp-review-count {
+  color: var(--color-charcoal) !important;
+}
+.gst, .pdp-tax, .pdp-disclaimer {
+  color: var(--color-muted-grey) !important;
+}
+.spec-v, .pdp-price, .price, .acc-label, .acc-toggle {
+  color: var(--color-dark) !important;
+}
+.acc-head:hover .acc-label, .acc-item.open .acc-toggle {
+  color: var(--color-crimson) !important;
+}
+.pdp-main-img-wrap, .gallery-main, .thumb, .pdp-thumb {
+  border-color: var(--color-border) !important;
+}
+.thumb.active, .pdp-thumb.active {
+  border-color: var(--color-crimson) !important;
+}
+.pdp-divider, .pdp-accordion, .acc-item, .assurances {
+  border-color: var(--color-border) !important;
+}
+.pdp-divider {
+  background: var(--color-border) !important;
+}
+.pdp-zoom-btn, .pdp-zoom-reset {
+  background: var(--color-white) !important;
+  color: var(--color-dark) !important;
+  border: 1px solid var(--color-border) !important;
+}
+.pdp-zoom-btn:hover, .pdp-zoom-reset:hover {
+  border-color: var(--color-crimson) !important;
+  color: var(--color-crimson) !important;
+}
+.share-panel {
+  background: var(--color-white) !important;
+  border: 1px solid var(--color-border) !important;
+  box-shadow: 0 12px 32px rgba(43, 11, 14, 0.14) !important;
+}
+.share-option {
+  color: var(--color-dark) !important;
+  border-color: var(--color-border) !important;
+}
+.share-option:hover {
+  color: var(--color-crimson) !important;
+}
+.avail.in {
+  background: rgba(15, 123, 70, 0.10) !important;
+  color: #0F7B46 !important;
+  border-color: rgba(15, 123, 70, 0.35) !important;
+}
+.avail.mto {
+  background: var(--color-cream) !important;
+  color: var(--color-crimson) !important;
+  border-color: var(--color-crimson) !important;
+}
+.avail.out {
+  background: rgba(180, 35, 24, 0.08) !important;
+  color: #B42318 !important;
+  border-color: rgba(180, 35, 24, 0.35) !important;
+}
+
+/* ── Custom Design, Transform, Account, Orders, Login, Signup, Wishlist ── */
+.cd-hero::before, .tf-hero::before {
+  background: radial-gradient(ellipse at 50% 55%, rgba(121, 11, 19, 0.06) 0%, transparent 65%) !important;
+}
+.cd-eyebrow, .tf-eyebrow, .cd-section-label, .tf-section-label,
+.cd-step-num, .tf-step-num, .tf-card-num, .account-greeting {
+  color: var(--color-crimson) !important;
+}
+.cd-title em, .tf-title em {
+  color: var(--color-crimson) !important;
+}
+.cd-sub, .tf-sub, .cd-card-text, .tf-card-text, .cd-step-text, .tf-step-text,
+.login-sub, .signup-sub, .sec-sub, .order-item-name {
+  color: var(--color-charcoal) !important;
+}
+.login-tab.active, .acc-nav a.active, .acc-nav a:target {
+  color: var(--color-crimson) !important;
+  border-color: var(--color-crimson) !important;
+}
+.login-tab:hover, .acc-nav a:hover {
+  color: var(--color-crimson) !important;
+  background: var(--color-crimson-soft) !important;
+}
+.s-pending, .badge-pending {
+  background: var(--color-cream) !important;
+  color: var(--color-crimson) !important;
+  border-color: var(--color-crimson) !important;
+}
+.s-confirmed, .badge-confirmed {
+  background: rgba(121, 11, 19, 0.10) !important;
+  color: var(--color-crimson) !important;
+  border-color: rgba(121, 11, 19, 0.35) !important;
+}
+.s-shipped, .badge-shipped {
+  background: rgba(86, 6, 12, 0.10) !important;
+  color: var(--color-crimson-deep) !important;
+  border-color: rgba(86, 6, 12, 0.35) !important;
+}
+.s-delivered, .badge-delivered {
+  background: rgba(15, 123, 70, 0.10) !important;
+  color: #0F7B46 !important;
+  border-color: rgba(15, 123, 70, 0.35) !important;
+}
+.s-cancelled, .badge-cancelled {
+  background: rgba(180, 35, 24, 0.08) !important;
+  color: #B42318 !important;
+  border-color: rgba(180, 35, 24, 0.35) !important;
+}
+
+/* ── Cart Drawer, Overlays, Checkout & Forms ── */
+.cart-overlay, .fs-backdrop, .sort-sheet-ov {
+  background: rgba(43, 11, 14, 0.45) !important;
+}
+.cart-panel, .cart-drawer, .summary-box, .checkout-card, .auth-card, .login-box,
+.policy-note, .cd-card, .tf-card, .order-card, .query-card, .wl-empty-box {
+  background: var(--color-light) !important;
+  border: 1px solid var(--color-border) !important;
+  color: var(--color-dark) !important;
+}
+.cart-head, .cart-footer-panel, .cart-item, .form-section-title, .summary-line.total, .summary-product {
+  border-color: var(--color-border) !important;
+}
+.cart-head-title, .summary-title, .summary-product-name, .summary-line.total,
+.cart-item-name, .cart-total-amount {
+  color: var(--color-dark) !important;
+}
+.cart-item-price, .summary-line {
+  color: var(--color-charcoal) !important;
+}
+.cart-close-btn {
+  color: var(--color-dark) !important;
+}
+.cart-close-btn:hover {
+  color: var(--color-crimson) !important;
+}
+.cart-shop-link {
+  color: var(--color-crimson) !important;
+  border-bottom-color: var(--color-crimson) !important;
+}
+
+/* Forms & Inputs */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+textarea, select, .form-input, .sort-select, .tk-i, .settings-input {
+  background: var(--color-white) !important;
+  color: var(--color-dark) !important;
+  border: 1px solid var(--color-border) !important;
+}
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+textarea:focus, select:focus, .form-input:focus, .tk-i:focus, .settings-input:focus {
+  border-color: var(--color-crimson) !important;
+  outline: none !important;
+  box-shadow: 0 0 0 2px var(--color-crimson-ring) !important;
+}
+input::placeholder, textarea::placeholder {
+  color: var(--color-muted-grey) !important;
+}
+.phone-prefix {
+  background: var(--color-light) !important;
+  border-color: var(--color-border) !important;
+  color: var(--color-charcoal) !important;
+}
+
+/* ── Modals & Popups ── */
+.modal-ov, .pm-overlay, #review-modal-ov, #email-chooser-ov {
+  background: rgba(43, 11, 14, 0.55) !important;
+}
+.modal-bx,
+.modal-box,
+.pm-box,
+.modal-ov > div,
+#review-modal-ov > div,
+#email-chooser-ov > div {
+  background: var(--color-light) !important;
+  border: 1px solid var(--color-border) !important;
+  color: var(--color-dark) !important;
+  box-shadow: 0 20px 56px rgba(43, 11, 14, 0.20) !important;
+}
+.modal-ti, .modal-title, .modal-bd h3.modal-h, .modal-bd b,
+#review-modal-ov h3, #review-modal-ov label, #review-modal-ov div,
+#email-chooser-ov div, #email-chooser-ov a {
+  color: var(--color-dark) !important;
+}
+.modal-bd, .modal-bd p, .modal-bd li, .modal-su {
+  color: var(--color-charcoal) !important;
+}
+.modal-x, .pm-close, #review-modal-ov button[onclick*="close"], #email-chooser-ov button[onclick*="close"] {
+  color: var(--color-dark) !important;
+  border-color: var(--color-border) !important;
+}
+.modal-x:hover, .pm-close:hover {
+  color: var(--color-crimson) !important;
+}
+#review-modal-ov input, #review-modal-ov textarea, #review-modal-ov select {
+  background: var(--color-white) !important;
+  color: var(--color-dark) !important;
+  border: 1px solid var(--color-border) !important;
+}
+#review-modal-ov button[type="submit"], #rv-submit-btn {
+  background: var(--color-crimson) !important;
+  color: var(--color-cream) !important;
+}
+#email-chooser-ov a {
+  border-color: var(--color-border) !important;
+}
+#email-chooser-ov a:hover {
+  color: var(--color-crimson) !important;
+}
+
+/* Override inline dark modal/note/gold remnants across pages */
+[style*="background:#0e0e0e"],
+[style*="background:#131313"],
+[style*="background:#0e0a04"],
+[style*="background:#1a1008"],
+[style*="background:rgba(196,196,196"] {
+  background: var(--color-light) !important;
+  border-color: var(--color-border) !important;
+}
+[style*="color:#d8d8d8"],
+[style*="color:#f5f5f5"],
+[style*="color:#f2f2f2"],
+[style*="color:#c8c8c8"] {
+  color: var(--color-dark) !important;
+}
+[style*="color:#aaa"],
+[style*="color:#909090"],
+[style*="color:#b8b8b8"],
+[style*="color:#9a9a9a"] {
+  color: var(--color-charcoal) !important;
+}
+[style*="color:#c9a84c"],
+[style*="color:#e0c080"],
+[style*="color:#a07840"],
+[style*="color:#0864E8"] {
+  color: var(--color-crimson) !important;
+}
+[style*="border-top:1px solid #222"],
+[style*="border-bottom:1px solid #1a1a1a"],
+[style*="border:1px solid #242424"] {
+  border-color: var(--color-border) !important;
+}
+[style*="background:#f5f5f5"][style*="color:#060606"] {
+  background: var(--color-crimson) !important;
+  color: var(--color-cream) !important;
+}
+
+/* Policy pages body copy */
+.policy-body p, .policy-body li {
+  color: var(--color-charcoal) !important;
+}
+.policy-body h2 {
+  color: var(--color-dark) !important;
+}
+.updated {
+  color: var(--color-muted-grey) !important;
+  border-bottom-color: var(--color-border) !important;
+}
+
+/* Admin dashboard harmony */
+.topbar, .sidebar {
+  background: var(--color-light) !important;
+  border-color: var(--color-border) !important;
+}
+.topbar-logo, .topbar-email {
+  color: var(--color-dark) !important;
+}
+.sidebar .nav-item {
+  color: var(--color-charcoal) !important;
+}
+.sidebar .nav-item:hover {
+  background: var(--color-crimson-soft) !important;
+  color: var(--color-crimson) !important;
+}
+.sidebar .nav-item.active {
+  background: var(--color-crimson) !important;
+  color: var(--color-cream) !important;
+}
+table, th, td {
+  border-color: var(--color-border) !important;
+  color: var(--color-dark);
+}
+th {
+  background: var(--color-cream) !important;
+  color: var(--color-dark) !important;
+}
+
+/* ── Footer (Deep Crimson #790B13 + Warm Cream #FFF0DC typography + Deep Oxblood sub-bar) ── */
+footer {
+  background: var(--color-crimson) !important;
+  border-top: 2px solid var(--color-border) !important;
+  color: var(--color-cream) !important;
+}
+footer .ft {
+  border-bottom-color: rgba(255, 240, 220, 0.24) !important;
+}
+footer h3, footer h5, footer .fb-name {
+  color: var(--color-cream) !important;
+}
+footer .fb-tag {
+  color: rgba(255, 240, 220, 0.85) !important;
+}
+footer p, footer .fb-bio, footer li, footer .ft-contact {
+  color: rgba(255, 240, 220, 0.88) !important;
+}
+footer a, footer .fcol a, footer .fcol li a, footer .fcol ul li a {
+  color: rgba(255, 240, 220, 0.92) !important;
+  border-bottom-color: transparent !important;
+}
+footer a:hover, footer .fcol a:hover, footer .fcol li a:hover, footer .fcol ul li a:hover {
+  color: var(--color-white) !important;
+}
+.fb-bottom {
+  background: var(--color-crimson-deep) !important;
+  border-top: 1px solid rgba(255, 240, 220, 0.16) !important;
+  color: rgba(255, 240, 220, 0.82) !important;
+}
+.fb-bottom .fb-copy,
+.fb-bottom .fb-made {
+  color: rgba(255, 240, 220, 0.82) !important;
+}

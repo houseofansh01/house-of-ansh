@@ -204,22 +204,22 @@
   }
 
   function resultHtml(p, i, total) {
-    var border=i<total-1?'border-bottom:1px solid #1a1a1a;':'';
+    var border=i<total-1?'border-bottom:1px solid var(--color-border,#E8D5C0);':'';
     var thumb=p.img
       ?'<img src="'+he(p.img)+'" width="46" height="46" loading="lazy" decoding="async" style="width:46px;height:46px;object-fit:cover;margin-right:14px;flex-shrink:0;" alt=""/>'
-      :'<div style="width:46px;height:46px;background:#1a1a1a;margin-right:14px;flex-shrink:0;"></div>';
+      :'<div style="width:46px;height:46px;background:var(--color-light,#FFF8EE);margin-right:14px;flex-shrink:0;"></div>';
     return '<a href="'+productUrl(p)+'" onclick="closeSearch();if(typeof addRecentSearch===\'function\')addRecentSearch()" '+
       'style="display:flex;align-items:center;justify-content:space-between;padding:14px 20px;text-decoration:none;'+border+
-      'transition:background .15s;" onmouseover="this.style.background=\'rgba(255,255,255,.04)\'" '+
+      'transition:background .15s;" onmouseover="this.style.background=\'rgba(121,11,19,.07)\'" '+
       'onmouseout="this.style.background=\'\'">' +
       '<div style="display:flex;align-items:center;min-width:0;">'+thumb+
       '<div style="min-width:0;">'+
-      '<div style="font-family:\'Playfair Display\',serif;font-size:14px;font-style:italic;color:#f5f5f5;margin-bottom:3px;'+
+      '<div style="font-family:var(--font-heading,\'Outfit\',sans-serif);font-size:14px;font-weight:500;color:var(--color-dark,#2B0B0E);margin-bottom:3px;'+
       'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">'+he(p.name)+'</div>'+
-      '<div style="font-family:Cinzel,serif;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:#999;">'+
+      '<div style="font-family:var(--font-body,\'DM Sans\',sans-serif);font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--color-crimson,#790B13);">'+
       he(p.group)+(p.typeLabel?' · '+he(p.typeLabel):'')+'</div>'+
       '</div></div>'+
-      '<span style="font-family:\'Cormorant Garamond\',serif;font-size:16px;color:#b8b8b8;flex-shrink:0;margin-left:20px;">'+
+      '<span style="font-family:var(--font-body,\'DM Sans\',sans-serif);font-size:15px;font-weight:500;color:var(--color-dark,#2B0B0E);flex-shrink:0;margin-left:20px;">'+
       '₹'+p.price.toLocaleString('en-IN')+'</span></a>';
   }
 
@@ -269,15 +269,15 @@
 
     if(hint) hint.style.display='none';
     if(productsError && !list.length) {
-      box.innerHTML='<p style="font-family:Cinzel,serif;font-size:9px;letter-spacing:2.5px;'+
-        'text-transform:uppercase;color:#999;text-align:center;padding:28px 20px;">'+
+      box.innerHTML='<p style="font-family:var(--font-body,\'DM Sans\',sans-serif);font-size:11px;letter-spacing:1.5px;'+
+        'text-transform:uppercase;color:var(--color-muted-grey,#7C5B5E);text-align:center;padding:28px 20px;">'+
         'Unable to load search right now. Please try again.</p>';
       box.style.display='block';
       return;
     }
     if(!matches.length) {
-      box.innerHTML='<p style="font-family:Cinzel,serif;font-size:9px;letter-spacing:3px;'+
-        'text-transform:uppercase;color:#666;text-align:center;padding:28px 20px;">'+
+      box.innerHTML='<p style="font-family:var(--font-body,\'DM Sans\',sans-serif);font-size:11px;letter-spacing:1.5px;'+
+        'text-transform:uppercase;color:var(--color-muted-grey,#7C5B5E);text-align:center;padding:28px 20px;">'+
         'No pieces found for &ldquo;'+he(rawQ)+'&rdquo;</p>';
       box.style.display='block';
       return;
@@ -286,8 +286,8 @@
     var shown = matches.slice(0, 8);
     var html = shown.map(function(p,i){return resultHtml(p,i,shown.length);}).join('');
     if(matches.length > 8) {
-      html += '<div style="text-align:center;padding:12px;font-family:Cinzel,serif;font-size:8px;'+
-        'letter-spacing:2.5px;text-transform:uppercase;color:#666;border-top:1px solid #1a1a1a;">'+
+      html += '<div style="text-align:center;padding:12px;font-family:var(--font-body,\'DM Sans\',sans-serif);font-size:10px;'+
+        'letter-spacing:1.5px;text-transform:uppercase;color:var(--color-crimson,#790B13);border-top:1px solid var(--color-border,#E8D5C0);">'+
         '+ '+(matches.length-8)+' more &mdash; press Enter to browse</div>';
     }
     box.innerHTML = html;
@@ -299,31 +299,31 @@
     var recent = getRecent();
     var html = '';
     if(recent.length) {
-      html += '<div style="padding:12px 20px 6px;font-family:Cinzel,serif;font-size:7.5px;letter-spacing:3px;'+
-        'text-transform:uppercase;color:#555;">Recent Searches</div>';
+      html += '<div style="padding:12px 20px 6px;font-family:var(--font-body,\'DM Sans\',sans-serif);font-size:10px;letter-spacing:1.8px;'+
+        'text-transform:uppercase;color:var(--color-muted-grey,#7C5B5E);">Recent Searches</div>';
       html += '<div style="display:flex;flex-wrap:wrap;gap:6px;padding:4px 20px 14px;">';
       recent.forEach(function(r){
         html += '<button onclick="var i=document.getElementById(\'search-input\');i.value=\''+
           he(r).replace(/'/g,"\\'")+'\';i.dispatchEvent(new Event(\'input\'));" '+
-          'style="background:none;border:1px solid #242424;color:#888;font-family:Cinzel,serif;'+
-          'font-size:7.5px;letter-spacing:2px;text-transform:uppercase;padding:5px 12px;cursor:pointer;'+
+          'style="background:none;border:1px solid var(--color-border,#E8D5C0);color:var(--color-dark,#2B0B0E);font-family:var(--font-body,\'DM Sans\',sans-serif);'+
+          'font-size:10px;letter-spacing:1.2px;text-transform:uppercase;padding:5px 12px;cursor:pointer;'+
           'transition:color .2s,border-color .2s;" '+
-          'onmouseover="this.style.color=\'#d8d8d8\';this.style.borderColor=\'#555\';" '+
-          'onmouseout="this.style.color=\'#888\';this.style.borderColor=\'#242424\';">'+he(r)+'</button>';
+          'onmouseover="this.style.color=\'#790B13\';this.style.borderColor=\'#790B13\';" '+
+          'onmouseout="this.style.color=\'#2B0B0E\';this.style.borderColor=\'#E8D5C0\';">'+he(r)+'</button>';
       });
-      html += '</div><div style="height:1px;background:#1a1a1a;margin:0 20px;"></div>';
+      html += '</div><div style="height:1px;background:var(--color-border,#E8D5C0);margin:0 20px;"></div>';
     }
-    html += '<div style="padding:12px 20px 6px;font-family:Cinzel,serif;font-size:7.5px;letter-spacing:3px;'+
-      'text-transform:uppercase;color:#555;">Browse by Category</div>';
+    html += '<div style="padding:12px 20px 6px;font-family:var(--font-body,\'DM Sans\',sans-serif);font-size:10px;letter-spacing:1.8px;'+
+      'text-transform:uppercase;color:var(--color-muted-grey,#7C5B5E);">Browse by Category</div>';
     html += '<div style="display:flex;flex-wrap:wrap;gap:6px;padding:4px 20px 16px;">';
     DEFAULTS.forEach(function(d){
       var href = d.slug ? d.page+'#'+d.slug : d.page;
       html += '<a href="'+href+'" onclick="closeSearch()" '+
-        'style="border:1px solid #242424;color:#b8b8b8;font-family:Cinzel,serif;font-size:7.5px;'+
-        'letter-spacing:2px;text-transform:uppercase;padding:6px 13px;text-decoration:none;'+
+        'style="border:1px solid var(--color-border,#E8D5C0);color:var(--color-dark,#2B0B0E);font-family:var(--font-body,\'DM Sans\',sans-serif);font-size:10px;'+
+        'letter-spacing:1.2px;text-transform:uppercase;padding:6px 13px;text-decoration:none;'+
         'transition:color .2s,border-color .2s;" '+
-        'onmouseover="this.style.color=\'#f5f5f5\';this.style.borderColor=\'#666\';" '+
-        'onmouseout="this.style.color=\'#b8b8b8\';this.style.borderColor=\'#242424\';">'+he(d.label)+'</a>';
+        'onmouseover="this.style.color=\'#790B13\';this.style.borderColor=\'#790B13\';" '+
+        'onmouseout="this.style.color=\'#2B0B0E\';this.style.borderColor=\'#E8D5C0\';">'+he(d.label)+'</a>';
     });
     html += '</div>';
     if(hint) hint.style.display='none';
@@ -340,8 +340,8 @@
     var hint = overlay.querySelector('p');
     var box  = document.createElement('div');
     box.id = 'hoa-sr';
-    box.style.cssText = 'width:560px;max-width:90vw;margin-top:20px;background:#0e0e0e;'+
-      'border:1px solid #1a1a1a;display:none;max-height:60vh;overflow-y:auto;';
+    box.style.cssText = 'width:560px;max-width:90vw;margin-top:20px;background:var(--color-white,#FFFFFF);'+
+      'border:1px solid var(--color-border,#E8D5C0);display:none;max-height:60vh;overflow-y:auto;';
     if(hint) hint.insertAdjacentElement('afterend', box);
     else overlay.appendChild(box);
 
@@ -367,8 +367,8 @@
       if(q.length < 2){ box.style.display='none'; if(hint)hint.style.display=''; return; }
 
       if(hint) hint.style.display='none';
-      box.innerHTML='<p style="font-family:Cinzel,serif;font-size:9px;letter-spacing:3px;'+
-        'text-transform:uppercase;color:#666;text-align:center;padding:24px;">Searching&hellip;</p>';
+      box.innerHTML='<p style="font-family:var(--font-body,\'DM Sans\',sans-serif);font-size:11px;letter-spacing:1.8px;'+
+        'text-transform:uppercase;color:var(--color-muted-grey,#7C5B5E);text-align:center;padding:24px;">Searching&hellip;</p>';
       box.style.display='block';
 
       debounceTimer = setTimeout(function(){

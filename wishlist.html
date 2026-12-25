@@ -180,9 +180,9 @@ footer{background:var(--deep);border-top:1px solid var(--border);padding:56px 56
 .wl-img-placeholder{width:100%;aspect-ratio:3/4;background:var(--surface2);display:block;}
 @media(max-width:640px){.wl-page{padding:100px 20px 60px;}}
 </style>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap"/></noscript>
-<link rel="stylesheet" href="/sage-theme.css"/>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"/></noscript>
+<link rel="stylesheet" href="/theme.css"/>
 </head>
 <body>
 
@@ -445,16 +445,16 @@ footer{background:var(--deep,#090909);border-top:1px solid var(--border,#1a1a1a)
     if(!notice||!inner)return;
     var total=(typeof hoaCart!=='undefined'&&hoaCart)?hoaCart.reduce(function(s,i){return s+(Number(i.price)||0)*(i.qty||1);},0):0;
     if(total>=FREE){
-      notice.style.borderLeftColor='#4caf7d';
-      inner.innerHTML='<div style="font-family:\'Cinzel\',serif;font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:#4caf7d;margin-bottom:5px;">&#10003; Free Shipping Unlocked</div><p style="font-family:\'Cormorant Garamond\',Georgia,serif;font-size:14px;color:#4caf7d;line-height:1.6;margin:0;">Your order qualifies for free shipping!</p>';
+      notice.style.borderLeftColor='#0F7B46';
+      inner.innerHTML='<div style="font-family:\'Cinzel\',serif;font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:#0F7B46;margin-bottom:5px;">&#10003; Free Shipping Unlocked</div><p style="font-family:\'Cormorant Garamond\',Georgia,serif;font-size:14px;color:#0F7B46;line-height:1.6;margin:0;">Your order qualifies for free shipping!</p>';
     }else{
-      notice.style.borderLeftColor='#d8d8d8';
+      notice.style.borderLeftColor='#790B13';
       var rem=FREE-total;
       var pct=total>0?Math.min(95,Math.round(total/FREE*100)):0;
       var msg=total>0?'Add \u20b9'+rem.toLocaleString('en-IN')+' more for free shipping':'Free shipping on orders \u20b92,999 & above';
-      inner.innerHTML='<div style="font-family:\'Cinzel\',serif;font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:#d8d8d8;margin-bottom:6px;">\u24d8 Shipping</div>'
-        +'<p style="font-family:\'Cormorant Garamond\',Georgia,serif;font-size:14px;color:#d8d8d8;line-height:1.6;margin:0 0 10px;">'+msg+'. \u20b9'+FEE+' fee applies below \u20b92,999.</p>'
-        +(total>0?'<div style="height:3px;background:rgba(196,196,196,.15);border-radius:2px;overflow:hidden;"><div style="height:100%;width:'+pct+'%;background:#d8d8d8;border-radius:2px;transition:width .4s;"></div></div>':'');
+      inner.innerHTML='<div style="font-family:\'Cinzel\',serif;font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:#790B13;margin-bottom:6px;">\u24d8 Shipping</div>'
+        +'<p style="font-family:\'Cormorant Garamond\',Georgia,serif;font-size:14px;color:#4A2326;line-height:1.6;margin:0 0 10px;">'+msg+'. \u20b9'+FEE+' fee applies below \u20b92,999.</p>'
+        +(total>0?'<div style="height:3px;background:rgba(121,11,19,.14);border-radius:2px;overflow:hidden;"><div style="height:100%;width:'+pct+'%;background:#790B13;border-radius:2px;transition:width .4s;"></div></div>':'');
     }
   }
   document.addEventListener('DOMContentLoaded',function(){

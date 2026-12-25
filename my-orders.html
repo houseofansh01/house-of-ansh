@@ -144,9 +144,9 @@ footer{background:var(--deep);border-top:1px solid var(--border);padding:56px 56
 .shop-link:hover{border-color:var(--silver-dim);color:var(--silver);}
 .page-loader{display:flex;align-items:center;justify-content:center;height:70vh;font-family:var(--fh);font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--text-dim);}
 </style>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap"/></noscript>
-<link rel="stylesheet" href="/sage-theme.css"/>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"/></noscript>
+<link rel="stylesheet" href="/theme.css"/>
 </head>
 <body>
 
@@ -280,7 +280,7 @@ async function loadOrders(email) {
       const courier = o.courier || '';
       const trkUrl = trk && COURIER_URLS[courier] ? COURIER_URLS[courier](trk) : null;
       const trkBtn = trk
-        ? `<a href="${trkUrl||'#'}" ${trkUrl?'target="_blank" rel="noopener"':''} class="order-wa-btn" style="background:rgba(201,168,76,.08);border-color:rgba(201,168,76,.3);color:#c9a84c;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px;flex-shrink:0;"><path d="M1 4h14v11H1Z"/><path d="M15 8h4l4 4v3h-8V8Z"/><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/></svg>Track Shipment${COURIER_NAMES[courier]?' · '+COURIER_NAMES[courier]:''}</a>`
+        ? `<a href="${trkUrl||'#'}" ${trkUrl?'target="_blank" rel="noopener"':''} class="order-wa-btn" style="background:rgba(121,11,19,.08);border-color:rgba(121,11,19,.35);color:#790B13;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px;flex-shrink:0;"><path d="M1 4h14v11H1Z"/><path d="M15 8h4l4 4v3h-8V8Z"/><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/></svg>Track Shipment${COURIER_NAMES[courier]?' · '+COURIER_NAMES[courier]:''}</a>`
         : '';
       return `
         <div class="order-card">
@@ -425,7 +425,7 @@ window.submitReturnRequest = async function() {
       <strong style="font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:6px;color:#e0c080;">Unboxing Video Required</strong>
       An unboxing video — recorded continuously while opening the parcel for the first time — is mandatory for all return and exchange claims. Requests without a valid unboxing video will not be approved. Please share the video with us via WhatsApp after submitting this form.
     </div>
-    <button id="ret-submit-btn" onclick="submitReturnRequest()" style="width:100%;background:#f5f5f5;color:#060606;font-family:'Cinzel',serif;font-size:10px;letter-spacing:4px;text-transform:uppercase;border:none;padding:17px;cursor:pointer;transition:background .3s;">Submit Request</button>
+    <button id="ret-submit-btn" onclick="submitReturnRequest()" style="width:100%;background:#790B13;color:#FFF0DC;font-family:var(--font-body,'DM Sans',sans-serif);font-size:11px;letter-spacing:2px;text-transform:uppercase;border:none;padding:17px;cursor:pointer;transition:background .3s;">Submit Request</button>
     <p id="ret-msg" style="font-family:'Cormorant Garamond',serif;font-size:13px;margin-top:12px;text-align:center;min-height:18px;"></p>
   </div>
 </div>

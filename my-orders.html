@@ -196,8 +196,7 @@ footer{background:var(--deep);border-top:1px solid var(--border);padding:56px 56
 import { initializeApp }  from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
 import { getAuth, signOut, onAuthStateChanged }
   from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
-import { getFirestore, collection, query, where, getDocs, orderBy, addDoc, serverTimestamp }
-  from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+import { escHtml, safeTrackingHref } from "./lib/shared/security-helpers.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBwqpavjzi15Zt9qHoufjJFI05k7AAHLRs",
@@ -210,47 +209,52 @@ const firebaseConfig = {
 };
 const app  = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-const db   = getFirestore(app);
 let orderDataMap = {};
 let currentReturnDocId = '';
 let currentUser = null;
 
 onAuthStateChanged(auth, async user => {
   if(!user) {
-    window.location.href = '/login';
+    window.location.href = '/login?next=' + encodeURIComponent('/my-orders');
     return;
   }
   currentUser = user;
   showPage(user);
-  await loadOrders(user.email);
+  await loadCustomerPhone(user);
+  await loadOrders(user);
 });
 
 function showPage(user) {
   document.getElementById('page-loader').style.display = 'none';
   document.getElementById('page-content').style.display = 'block';
   document.getElementById('acct-name').textContent  = user.displayName || 'Welcome';
-  document.getElementById('acct-email').textContent = user.email;
-  // Phone shown from Firestore customer doc if available
-  loadCustomerPhone(user.email);
+  document.getElementById('acct-email').textContent = user.email || '';
 }
 
-async function loadCustomerPhone(email) {
+async function loadCustomerPhone(user) {
   try {
-    const snap = await getDocs(query(collection(db,'customers'), where('email','==',email)));
-    if(!snap.empty) {
-      const d = snap.docs[0].data();
-      if(d.phone) document.getElementById('acct-phone').textContent = d.phone;
+    const token = await user.getIdToken();
+    const res = await fetch('/api/customers/profile', { headers: { Authorization: 'Bearer ' + token } });
+    if(res.ok) {
+      const j = await res.json();
+      if(j.profile?.name) document.getElementById('acct-name').textContent = j.profile.name;
+      if(j.profile?.phone) document.getElementById('acct-phone').textContent = j.profile.phone;
     }
   } catch(e) {}
 }
 
-async function loadOrders(email) {
+async function loadOrders(user) {
   const list = document.getElementById('orders-list');
   try {
-    const snap = await getDocs(
-      query(collection(db,'orders'), where('email','==',email), orderBy('createdAt','desc'))
-    );
-    if(snap.empty) {
+    const token = await user.getIdToken();
+    const res = await fetch('/api/orders/my', { headers: { Authorization: 'Bearer ' + token } });
+    if(!res.ok) {
+      const errJson = await res.json().catch(() => ({}));
+      throw new Error(errJson.message || 'Could not load orders.');
+    }
+    const json = await res.json();
+    const orders = json.orders || [];
+    if(!orders.length) {
       list.innerHTML = `
         <div class="orders-empty">
           <div class="orders-empty-icon" style="display:flex;justify-content:center;opacity:.55;"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
@@ -260,45 +264,66 @@ async function loadOrders(email) {
       return;
     }
     orderDataMap = {};
-    list.innerHTML = snap.docs.map(doc => {
-      const o = doc.data();
-      orderDataMap[doc.id] = o;
-      const id = doc.id.slice(-8).toUpperCase();
-      const date = o.createdAt?.toDate
-        ? o.createdAt.toDate().toLocaleDateString('en-IN', { day:'numeric', month:'long', year:'numeric' })
+    list.innerHTML = orders.map(o => {
+      orderDataMap[o.id] = o;
+      const id = o.displayId || o.id.slice(-8).toUpperCase();
+      const date = o.createdAtIso
+        ? new Date(o.createdAtIso).toLocaleDateString('en-IN', { day:'numeric', month:'long', year:'numeric' })
         : '—';
-      const total = (o.totalAmount || o.amount || 0).toLocaleString('en-IN');
-      const statusClass = { pending:'s-pending', confirmed:'s-confirmed', shipped:'s-shipped', delivered:'s-delivered', cancelled:'s-cancelled' }[o.status] || 's-pending';
-      const statusLabel = (o.status || 'Pending').charAt(0).toUpperCase() + (o.status || 'pending').slice(1);
-      const payTag = o.paymentStatus === 'paid'
-        ? '<span class="order-payment-tag paid"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-1px;margin-right:4px;"><path d="M20 6L9 17l-5-5"/></svg>Paid</span>'
-        : '<span class="order-payment-tag">Payment Pending</span>';
+      const total = Number(o.totalAmount || o.merchandiseSubtotal || 0).toLocaleString('en-IN');
+      const st = o.fulfilmentStatus || 'New Order';
+      const statusClassMap = {
+        'New Order': 's-pending',
+        'Confirmed': 's-confirmed',
+        'Processing': 's-confirmed',
+        'Ready to Ship': 's-confirmed',
+        'Shipped': 's-shipped',
+        'Out for Delivery': 's-shipped',
+        'Delivered': 's-delivered',
+        'Cancelled': 's-cancelled',
+        'Return Requested': 's-pending',
+        'Returned': 's-cancelled'
+      };
+      const statusClass = statusClassMap[st] || 's-pending';
+      const paySt = o.paymentStatus || 'Pending';
+      const payTag = paySt === 'Paid'
+        ? '<span class="order-payment-tag paid">Paid</span>'
+        : `<span class="order-payment-tag">Payment: ${escHtml(paySt)}</span>`;
       const waMsg = encodeURIComponent(`Hi! I'd like to check on my order #${id} placed on ${date}.`);
       const COURIER_NAMES={delhivery:'Delhivery',bluedart:'BlueDart',indiapost:'India Post',dtdc:'DTDC',shiprocket:'Shiprocket',ekart:'Ekart',xpressbees:'XpressBees',other:'Courier'};
-      const COURIER_URLS={delhivery:a=>`https://www.delhivery.com/track/package/${a}`,bluedart:a=>`https://www.bluedart.com/web/guest/trackdartresult?trackFor=0&trackNo=${a}`,indiapost:a=>`https://www.indiapost.gov.in/_layouts/15/dop.portal.tracking/trackconsignment.aspx?ConsignmentNo=${a}`,dtdc:a=>`https://www.dtdc.in/tracking/tracking_results.asp?Ttype=result&strCnno=${a}`,shiprocket:a=>`https://shiprocket.co/tracking/${a}`,ekart:a=>`https://track.ekartlogistics.com/track/${a}`};
       const trk = o.tracking || '';
       const courier = o.courier || '';
-      const trkUrl = trk && COURIER_URLS[courier] ? COURIER_URLS[courier](trk) : null;
-      const trkBtn = trk
-        ? `<a href="${trkUrl||'#'}" ${trkUrl?'target="_blank" rel="noopener"':''} class="order-wa-btn" style="background:rgba(121,11,19,.08);border-color:rgba(121,11,19,.35);color:#790B13;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px;flex-shrink:0;"><path d="M1 4h14v11H1Z"/><path d="M15 8h4l4 4v3h-8V8Z"/><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/></svg>Track Shipment${COURIER_NAMES[courier]?' · '+COURIER_NAMES[courier]:''}</a>`
+      const trkUrl = safeTrackingHref(courier, trk);
+      const courierLabel = COURIER_NAMES[courier] || courier || 'Manual';
+      const trkBtn = trk && trkUrl
+        ? `<a href="${escHtml(trkUrl)}" target="_blank" rel="noopener" class="order-wa-btn" style="background:rgba(121,11,19,.08);border-color:rgba(121,11,19,.35);color:#790B13;">Track Shipment${COURIER_NAMES[courier]?' · '+escHtml(COURIER_NAMES[courier]):''}</a>`
+        : '';
+      const itemsHtml = Array.isArray(o.items) && o.items.length
+        ? `<div style="padding:0 20px 8px;font-family:var(--fg);font-size:13.5px;color:var(--text-dim);">` +
+          o.items.map(it => `${escHtml(it.name)}${it.variant?' ('+escHtml(it.variant)+')':''}${it.size?' · Size '+escHtml(it.size):''} × ${Number(it.qty||1)} — ₹${Number(it.lineSubtotal||0).toLocaleString('en-IN')}`).join('<br/>') +
+          (o.discount > 0 ? `<br/>Historical Discount${o.couponCode?' ('+escHtml(o.couponCode)+')':''}: -₹${Number(o.discount).toLocaleString('en-IN')}` : '') +
+          `<br/>Shipping: ${o.shippingCharge === 0 ? 'Free' : '₹' + Number(o.shippingCharge||0).toLocaleString('en-IN')}` +
+          `</div>`
         : '';
       return `
         <div class="order-card">
           <div class="order-card-top">
             <div class="order-meta">
-              <span class="order-id">Order #${id}</span>
-              <span class="order-date">${date}</span>
+              <span class="order-id">Order #${escHtml(id)}</span>
+              <span class="order-date">${escHtml(date)}</span>
             </div>
-            <span class="order-status ${statusClass}">${statusLabel}</span>
+            <span class="order-status ${statusClass}">${escHtml(st)}</span>
           </div>
-          <p class="order-item-name">${o.item || 'House of Ansh Jewellery'}</p>
-          ${trk ? `<p style="font-family:var(--fg);font-size:13px;color:var(--text-dim);margin:6px 0 0;padding:0 20px;">AWB: <span style="color:var(--silver-dim);letter-spacing:1px;">${trk}</span></p>` : ''}
+          <p class="order-item-name">${escHtml(o.item || 'House of Ansh Jewellery')}</p>
+          ${itemsHtml}
+          ${trk ? `<p style="font-family:var(--fg);font-size:13px;color:var(--text-dim);margin:4px 0 0;padding:0 20px;">Courier: ${escHtml(courierLabel)} · AWB: <span style="color:var(--silver-dim);letter-spacing:1px;">${escHtml(trk)}</span></p>` : ''}
+          ${o.estimatedDeliveryDate ? `<p style="font-family:var(--fg);font-size:13px;color:var(--text-dim);margin:4px 0 0;padding:0 20px;">Est. Delivery: ${escHtml(o.estimatedDeliveryDate)}</p>` : ''}
           <div class="order-card-bottom">
-            <span class="order-total">&#8377;${total}</span>
+            <span class="order-total">&#8377;${escHtml(total)}</span>
             <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
               ${payTag}
               ${trkBtn}
-              ${o.status === 'delivered' ? `<button class="order-wa-btn" onclick="openReturnModal('${doc.id}')" style="border-color:#e0808055;color:#e08080;background:none;font-family:var(--fh);font-size:7.5px;letter-spacing:2px;text-transform:uppercase;padding:8px 14px;cursor:pointer;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px;flex-shrink:0;"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Return / Exchange</button>` : ''}
+              ${st === 'Delivered' ? `<button class="order-wa-btn" onclick="openReturnModal('${escHtml(o.id)}')" style="border-color:#e0808055;color:#e08080;background:none;font-family:var(--fh);font-size:7.5px;letter-spacing:2px;text-transform:uppercase;padding:8px 14px;cursor:pointer;">Return / Exchange</button>` : ''}
               <a href="https://wa.me/917439049616?text=${waMsg}" target="_blank" class="order-wa-btn">WhatsApp</a>
             </div>
           </div>
@@ -306,7 +331,10 @@ async function loadOrders(email) {
     }).join('');
   } catch(e) {
     console.error(e);
-    list.innerHTML = '<p style="text-align:center;color:var(--text);padding:40px;font-family:var(--fg);">Could not load orders. Please refresh the page.</p>';
+    const errP = document.createElement('p');
+    errP.style.cssText = 'text-align:center;color:var(--text);padding:40px;font-family:var(--fg);';
+    errP.textContent = e.message || 'Could not load orders. Please refresh the page.';
+    list.replaceChildren(errP);
   }
 }
 
@@ -348,47 +376,29 @@ window.submitReturnRequest = async function() {
   const btn = document.getElementById('ret-submit-btn');
   btn.disabled = true; btn.textContent = 'Submitting…'; msgEl.textContent = '';
   try {
-    await addDoc(collection(db,'returnRequests'), {
-      orderId:        currentReturnDocId,
-      orderDisplayId: currentReturnDocId.slice(-8).toUpperCase(),
-      name:           currentUser.displayName || o.customerName || '',
-      email:          currentUser.email || o.email || '',
-      phone:          o.phone || '',
-      item:           o.item || '',
-      type, reason, notes,
-      status:         'pending',
-      createdAt:      serverTimestamp()
+    const token = await currentUser.getIdToken();
+    const res = await fetch('/api/returns', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+      body: JSON.stringify({
+        orderId: currentReturnDocId,
+        item: o.item || '',
+        type,
+        reason,
+        notes
+      })
     });
-    // Admin email notification
-    if(window.emailjs && window._ejsReady) {
-      try {
-        emailjs.send(window._ejsSvc, window._ejsTpl, {
-          from_name:    currentUser.displayName || o.customerName || 'Customer',
-          from_email:   currentUser.email || o.email || '',
-          phone:        o.phone || '',
-          enquiry_type: (type === 'exchange' ? 'Exchange' : 'Return') + ' Request',
-          message: 'Order: #' + currentReturnDocId.slice(-8).toUpperCase() + '\nItem: ' + (o.item||'') + '\nType: ' + type + '\nReason: ' + reason + (notes ? '\nNotes: ' + notes : '')
-        }, window._ejsKey);
-      } catch(e2) {}
-      // Customer confirmation email
-      if(window._ejsCustTpl && currentUser.email) {
-        try {
-          emailjs.send(window._ejsSvc, window._ejsCustTpl, {
-            to_email:      currentUser.email,
-            customer_name: currentUser.displayName || o.customerName || 'there',
-            subject:       (type === 'Exchange' ? 'Exchange' : 'Return') + ' Request Received — #' + currentReturnDocId.slice(-8).toUpperCase() + ' | House of Ansh',
-            message: 'We have received your ' + type + ' request for order #' + currentReturnDocId.slice(-8).toUpperCase() + ' (' + (o.item||'') + ').\n\nOur team will contact you on WhatsApp at ' + (o.phone||'your registered number') + ' within 24 hours with the next steps.\n\nReason: ' + reason + (notes ? '\nNote: ' + notes : '')
-          }, window._ejsKey);
-        } catch(e3) {}
-      }
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || !json.ok) {
+      throw new Error(json.message || 'Could not submit return request.');
     }
-    msgEl.textContent = 'Request submitted! Our team will WhatsApp you within 24 hours.';
+    msgEl.textContent = 'Request submitted! Our team will respond shortly.';
     msgEl.style.color = '#4caf7d';
     btn.textContent = 'Submitted';
-    setTimeout(window.closeReturnModal, 2800);
+    setTimeout(window.closeReturnModal, 2400);
   } catch(e) {
     btn.disabled = false; btn.textContent = 'Submit Request';
-    msgEl.textContent = 'Something went wrong. Please try again.'; msgEl.style.color = '#e05555';
+    msgEl.textContent = e.message || 'Something went wrong. Please try again.'; msgEl.style.color = '#e05555';
   }
 };
 </script>

@@ -1,0 +1,17 @@
+{
+  "name": "house-of-ansh",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "House of Ansh storefront with Vercel Serverless Functions & Firebase Admin backend",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/**/*.test.js",
+    "generate:products": "node scripts/generate-products.mjs"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.2"
+  }
+}

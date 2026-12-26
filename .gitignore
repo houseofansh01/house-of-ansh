@@ -1,0 +1,16 @@
+# Dependencies & build artifacts
+node_modules/
+.vercel/
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+
+# Environment & credentials (NEVER commit secrets)
+.env
+.env.*
+!.env.example
+*service-account*.json
+*firebase-adminsdk*.json
+*.pem
+*.key
+credentials.json

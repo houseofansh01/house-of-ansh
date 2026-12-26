@@ -640,9 +640,11 @@ function pdpAddToCart(){
   if(pAvail==='out-of-stock'){return;}
   var qty=parseInt(document.getElementById('pdp-qty').value)||1;
   var price=pPrice?parseInt(pPrice):0;
-  var idx=hoaCart.findIndex(function(i){return i.name===pName;});
-  if(idx>-1){hoaCart[idx].qty+=qty;}
-  else{hoaCart.push({name:pName,price:price,category:pCat,availability:pAvail,qty:qty});}
+  var pid=window.pId||pId||'';
+  var img=window.pImg||pImg||'';
+  var idx=hoaCart.findIndex(function(i){return (pid&&i.id===pid)||(!pid&&i.name===pName);});
+  if(idx>-1){hoaCart[idx].qty+=qty;if(pid&&!hoaCart[idx].id){hoaCart[idx].id=pid;hoaCart[idx].productId=pid;}}
+  else{hoaCart.push({id:pid,productId:pid,name:pName,price:price,category:pCat,availability:pAvail,img:img,qty:qty});}
   localStorage.setItem('hoaCart',JSON.stringify(hoaCart));
   renderCartUI();
   openCart();
@@ -650,7 +652,9 @@ function pdpAddToCart(){
 function pdpBuyNow(){
   if(pAvail==='out-of-stock'){return;}
   var price=pPrice?parseInt(pPrice):0;
-  window.location.href='/checkout?product='+encodeURIComponent(pName)+'&price='+price+'&category='+encodeURIComponent(pCat)+'&availability='+pAvail;
+  var pid=encodeURIComponent(window.pId||pId||'');
+  var img=encodeURIComponent(window.pImg||pImg||'');
+  window.location.href='/checkout?id='+pid+'&product='+encodeURIComponent(pName)+'&price='+price+'&category='+encodeURIComponent(pCat)+'&availability='+pAvail+'&img='+img;
 }
 
 // ─── ACCORDION ────────────────────────────────────────────
@@ -788,13 +792,14 @@ const db=getFirestore(app);
     const nm=window.pName;
     if(pid){
       const snap=await getDoc(doc(db,'products',pid));
-      if(snap.exists())p=snap.data();
+      if(snap.exists()){ p=snap.data(); window.pId=snap.id; }
     }
     if(!p){
       if(!nm||nm==='Silver Jewellery')return;
       const snap=await getDocs(query(collection(db,'products'),where('name','==',nm)));
       if(snap.empty)return;
       p=snap.docs[0].data();
+      window.pId=snap.docs[0].id;
     }
     if(p.price&&Number(p.price)>0){
       window.pPrice=String(p.price);

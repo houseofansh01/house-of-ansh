@@ -215,10 +215,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:900;display:flex;align-items:cen
         My Queries
       </a>
       <div class="acc-nav-div"></div>
-      <a href="#change-pin" id="nav-pin">
-        <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
-        Change PIN
-      </a>
       <a href="#change-password" id="nav-pw">
         <svg viewBox="0 0 24 24"><path d="M15 7h3a5 5 0 010 10h-3m-6 0H6A5 5 0 016 7h3"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
         Change Password
@@ -292,44 +288,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:900;display:flex;align-items:cen
       </div>
     </section>
 
-    <!-- ── Change PIN ── -->
-    <section class="acc-section" id="change-pin">
-      <div class="sec-title">Change PIN</div>
-      <div class="sec-sub">Your 6-digit PIN is used to log in with your phone number.</div>
-      <div class="sec-divider"></div>
-      <div class="acc-form">
-        <span class="pin-label">Current PIN</span>
-        <div class="pin-row" id="pin-current-row">
-          <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="off"/>
-          <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="off"/>
-          <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="off"/>
-          <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="off"/>
-          <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="off"/>
-          <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="off"/>
-        </div>
-        <span class="pin-label" style="margin-top:12px;">New PIN</span>
-        <div class="pin-row" id="pin-new-row">
-          <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="new-password"/>
-          <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="new-password"/>
-          <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="new-password"/>
-          <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="new-password"/>
-          <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="new-password"/>
-          <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="new-password"/>
-        </div>
-        <span class="pin-label" style="margin-top:10px;">Confirm New PIN</span>
-        <div class="pin-row" id="pin-conf-row">
-          <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="new-password"/>
-          <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="new-password"/>
-          <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="new-password"/>
-          <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="new-password"/>
-          <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="new-password"/>
-          <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="new-password"/>
-        </div>
-        <button class="acc-btn" id="pin-btn" onclick="changePin()" style="margin-top:12px;">Update PIN</button>
-        <div class="acc-msg" id="pin-msg"></div>
-      </div>
-    </section>
-
     <!-- ── Change Password ── -->
     <section class="acc-section" id="change-password">
       <div class="sec-title">Change Password</div>
@@ -382,14 +340,6 @@ document.addEventListener('DOMContentLoaded',function(){
   }
   setActiveNav();
   window.addEventListener('hashchange',setActiveNav);
-  // PIN digit auto-advance
-  document.querySelectorAll('.pin-row').forEach(function(row){
-    var digits=row.querySelectorAll('.pin-digit');
-    digits.forEach(function(inp,idx){
-      inp.addEventListener('input',function(){inp.value=inp.value.replace(/\D/g,'').slice(-1);if(inp.value&&idx<digits.length-1)digits[idx+1].focus();inp.classList.toggle('filled',!!inp.value);});
-      inp.addEventListener('keydown',function(e){if(e.key==='Backspace'&&!inp.value&&idx>0){digits[idx-1].focus();digits[idx-1].value='';digits[idx-1].classList.remove('filled');}});
-    });
-  });
 });
 </script>
 
@@ -399,6 +349,7 @@ import { getAuth, onAuthStateChanged, updatePassword, EmailAuthProvider, reauthe
   from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, addDoc, collection, serverTimestamp, query, where, getDocs, orderBy }
   from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+import { escHtml } from "./lib/shared/security-helpers.js";
 
 const cfg={apiKey:"AIzaSyBwqpavjzi15Zt9qHoufjJFI05k7AAHLRs",authDomain:"house-of-ansh.firebaseapp.com",projectId:"house-of-ansh",storageBucket:"house-of-ansh.firebasestorage.app",messagingSenderId:"386185011014",appId:"1:386185011014:web:fef798d4e17c84170bcf47"};
 const app=getApps().length?getApps()[0]:initializeApp(cfg);
@@ -407,22 +358,27 @@ const db=getFirestore(app);
 
 let _user=null, _cust={};
 
-async function hashPin(email,pin){
-  const data=new TextEncoder().encode(email.toLowerCase()+pin+'hoa2026');
-  const buf=await crypto.subtle.digest('SHA-256',data);
-  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
-}
-function getPin(rowId){return Array.from(document.querySelectorAll('#'+rowId+' .pin-digit')).map(i=>i.value).join('');}
-function clearPin(rowId){document.querySelectorAll('#'+rowId+' .pin-digit').forEach(i=>{i.value='';i.classList.remove('filled');});}
 function msg(id,text,type){const el=document.getElementById(id);if(!el)return;el.textContent=text;el.className='acc-msg '+(type||'');}
 
 onAuthStateChanged(auth, async user=>{
   if(!user){ window.location.href='/login?next='+encodeURIComponent(location.href); return; }
   _user=user;
   try{
-    const snap=await getDoc(doc(db,'customers',user.uid));
-    _cust=snap.exists()?snap.data():{};
-  }catch(_){ _cust={}; }
+    const token=await user.getIdToken();
+    const res=await fetch('/api/customers/profile',{headers:{Authorization:'Bearer '+token}});
+    if(res.ok){
+      const json=await res.json();
+      _cust=json.profile||{};
+    } else {
+      const snap=await getDoc(doc(db,'customers',user.uid));
+      _cust=snap.exists()?snap.data():{};
+    }
+  }catch(_){
+    try{
+      const snap=await getDoc(doc(db,'customers',user.uid));
+      _cust=snap.exists()?snap.data():{};
+    }catch(__){ _cust={}; }
+  }
   renderProfile();
   loadReturns();
   loadQueries();
@@ -444,20 +400,34 @@ async function loadReturns(){
   const container=document.getElementById('returns-list');
   if(!container||!_user)return;
   try{
-    const snap=await getDocs(query(collection(db,'returns'),where('uid','==',_user.uid)));
-    if(snap.empty){container.innerHTML='<p class="no-items">No return or exchange requests yet.</p>';return;}
-    const items=[];
-    snap.forEach(d=>items.push({id:d.id,...d.data()}));
+    let items=[];
+    try{
+      const token=await _user.getIdToken();
+      const res=await fetch('/api/returns',{headers:{Authorization:'Bearer '+token}});
+      if(res.ok){
+        const json=await res.json();
+        items=json.returns||[];
+      }
+    }catch(_){}
+    if(!items.length){
+      const [s1, s2]=await Promise.all([
+        getDocs(query(collection(db,'returnRequests'),where('uid','==',_user.uid))),
+        getDocs(query(collection(db,'returns'),where('uid','==',_user.uid)))
+      ]);
+      s1.forEach(d=>items.push({id:d.id,...d.data()}));
+      s2.forEach(d=>items.push({id:d.id,...d.data()}));
+    }
+    if(!items.length){container.innerHTML='<p class="no-items">No return or exchange requests yet.</p>';return;}
     items.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
     container.innerHTML=items.map(r=>`
       <div class="query-card">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
-          <div class="query-subj">${r.orderNumber||'No order no.'} — ${r.itemName||'Item'}</div>
-          <span class="badge ${r.status==='closed'?'badge-closed':r.status==='open'?'badge-open':'badge-pending'}">${r.status||'Pending'}</span>
+          <div class="query-subj">${escHtml(r.orderDisplayId||r.orderNumber||'No order no.')} — ${escHtml(r.item||r.itemName||'Item')}</div>
+          <span class="badge ${r.status==='closed'||r.status==='completed'?'badge-closed':r.status==='open'||r.status==='approved'?'badge-open':'badge-pending'}">${escHtml(r.status||'Pending')}</span>
         </div>
-        <div class="query-body"><b style="font-family:var(--fh);font-size:8px;letter-spacing:1.5px;text-transform:uppercase;">${r.reason||''}</b>${r.reason&&r.details?' — ':''} ${r.details||''}</div>
-        ${r.adminReply?`<div class="query-reply"><div class="query-reply-lbl">Our Response</div><div class="query-reply-text">${r.adminReply}</div></div>`:''}
-        <div class="query-meta">${r.createdAt?new Date(r.createdAt.seconds*1000).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):''}</div>
+        <div class="query-body"><b style="font-family:var(--fh);font-size:8px;letter-spacing:1.5px;text-transform:uppercase;">${escHtml(r.reason||'')}</b>${r.reason&&(r.notes||r.details)?' — ':''} ${escHtml(r.notes||r.details||'')}</div>
+        ${r.adminReply?`<div class="query-reply"><div class="query-reply-lbl">Our Response</div><div class="query-reply-text">${escHtml(r.adminReply)}</div></div>`:''}
+        <div class="query-meta">${r.createdAt?.seconds?new Date(r.createdAt.seconds*1000).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):(r.createdAtIso?new Date(r.createdAtIso).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'')}</div>
       </div>`).join('');
   }catch(e){container.innerHTML='';}
 }
@@ -474,40 +444,54 @@ async function loadQueries(){
     container.innerHTML=items.map(q=>`
       <div class="query-card">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
-          <div class="query-subj">${q.subject||'Query'}</div>
+          <div class="query-subj">${escHtml(q.subject||'Query')}</div>
           <span class="badge ${q.adminReply?'badge-answered':'badge-pending'}">${q.adminReply?'Answered':'Pending'}</span>
         </div>
-        <div class="query-body">${q.message||''}</div>
-        ${q.adminReply?`<div class="query-reply"><div class="query-reply-lbl">Our Response</div><div class="query-reply-text">${q.adminReply}</div></div>`:''}
+        <div class="query-body">${escHtml(q.message||'')}</div>
+        ${q.adminReply?`<div class="query-reply"><div class="query-reply-lbl">Our Response</div><div class="query-reply-text">${escHtml(q.adminReply)}</div></div>`:''}
         <div class="query-meta">${q.createdAt?new Date(q.createdAt.seconds*1000).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):''}</div>
       </div>`).join('');
   }catch(e){container.innerHTML='';}
 }
 
 window.submitReturn=async function(){
-  const orderNumber=(document.getElementById('ret-order').value||'').trim();
+  const orderNumber=(document.getElementById('ret-order').value||'').trim().replace(/^#/,'');
   const itemName=(document.getElementById('ret-item').value||'').trim();
   const reason=document.getElementById('ret-reason').value;
   const details=(document.getElementById('ret-details').value||'').trim();
-  if(!orderNumber){msg('ret-msg','Please enter your order number.','err');return;}
+  if(!orderNumber){msg('ret-msg','Please enter your order ID.','err');return;}
   if(!itemName){msg('ret-msg','Please enter the item name.','err');return;}
   if(!reason){msg('ret-msg','Please select a reason.','err');return;}
   if(!details){msg('ret-msg','Please describe the issue.','err');return;}
   const btn=document.getElementById('ret-btn');
   btn.disabled=true;btn.textContent='Submitting…';msg('ret-msg','','');
   try{
-    await addDoc(collection(db,'returns'),{
-      uid:_user.uid, name:_cust.name||'', email:_cust.email||'', phone:_cust.phone||'',
-      orderNumber, itemName, reason, details, status:'pending', createdAt:serverTimestamp()
-    });
+    const token=await _user.getIdToken();
+    const ordRes=await fetch('/api/orders/my?id='+encodeURIComponent(orderNumber),{headers:{Authorization:'Bearer '+token}});
+    if(ordRes.ok){
+      const ordJson=await ordRes.json();
+      const matched=(ordJson.orders||[])[0];
+      if(matched){
+        const retRes=await fetch('/api/returns',{
+          method:'POST',
+          headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},
+          body:JSON.stringify({orderId:matched.id,item:itemName,type:'return',reason,notes:details})
+        });
+        if(retRes.ok){
+          btn.disabled=false;btn.textContent='Submit Request';
+          document.getElementById('ret-order').value='';
+          document.getElementById('ret-item').value='';
+          document.getElementById('ret-reason').value='';
+          document.getElementById('ret-details').value='';
+          msg('ret-msg','Request submitted! Please submit future return requests directly from My Orders for faster lookup.','ok');
+          loadReturns();
+          return;
+        }
+      }
+    }
     btn.disabled=false;btn.textContent='Submit Request';
-    document.getElementById('ret-order').value='';
-    document.getElementById('ret-item').value='';
-    document.getElementById('ret-reason').value='';
-    document.getElementById('ret-details').value='';
-    msg('ret-msg','Request submitted. We will respond within 48 hours.','ok');
-    loadReturns();
-  }catch(e){btn.disabled=false;btn.textContent='Submit Request';msg('ret-msg','Could not submit. Please try again.','err');}
+    msg('ret-msg','Could not verify order ID under your account. Please submit returns directly from My Orders on the delivered order card.','err');
+  }catch(e){btn.disabled=false;btn.textContent='Submit Request';msg('ret-msg','Could not submit. Please submit from My Orders or try again.','err');}
 };
 
 window.submitQuery=async function(){
@@ -530,34 +514,6 @@ window.submitQuery=async function(){
   }catch(e){btn.disabled=false;btn.textContent='Send Message';msg('qry-msg','Could not send. Please try again.','err');}
 };
 
-window.changePin=async function(){
-  const current=getPin('pin-current-row');
-  const newPin=getPin('pin-new-row');
-  const conf=getPin('pin-conf-row');
-  if(current.length!==6){msg('pin-msg','Enter your current 6-digit PIN.','err');return;}
-  if(newPin.length!==6){msg('pin-msg','Enter a new 6-digit PIN.','err');return;}
-  if(newPin!==conf){msg('pin-msg','PINs do not match.','err');clearPin('pin-conf-row');return;}
-  const btn=document.getElementById('pin-btn');
-  btn.disabled=true;btn.textContent='Updating…';msg('pin-msg','','');
-  try{
-    const phone=_cust.phone||'';
-    const currentKey=await hashPin(phone,current);
-    if(_cust.pinHash && currentKey!==_cust.pinHash){
-      btn.disabled=false;btn.textContent='Update PIN';
-      clearPin('pin-current-row');msg('pin-msg','Current PIN is incorrect.','err');return;
-    }
-    const newKey=await hashPin(phone,newPin);
-    await setDoc(doc(db,'customers',_user.uid),{pinHash:newKey},{merge:true});
-    _cust.pinHash=newKey;
-    btn.disabled=false;btn.textContent='Update PIN';
-    clearPin('pin-current-row');clearPin('pin-new-row');clearPin('pin-conf-row');
-    msg('pin-msg','PIN updated successfully.','ok');
-  }catch(e){
-    btn.disabled=false;btn.textContent='Update PIN';
-    msg('pin-msg','Could not update PIN. Please try again.','err');
-  }
-};
-
 window.changePassword=async function(){
   const current=document.getElementById('pw-current').value;
   const newPw=document.getElementById('pw-new').value;
@@ -569,38 +525,19 @@ window.changePassword=async function(){
   btn.disabled=true;btn.textContent='Updating…';msg('pw-msg','','');
   try{
     const email=_cust.email||_user.email||'';
-    if(_cust.firebaseSecret && _cust.passwordHash){
-      // Unified account — verify current password via hash, then update passwordHash
-      const curHash=await hashPin(email,current);
-      if(curHash!==_cust.passwordHash){
-        btn.disabled=false;btn.textContent='Update Password';
-        document.getElementById('pw-current').value='';
-        msg('pw-msg','Current password is incorrect.','err');return;
-      }
-      const newHash=await hashPin(email,newPw);
-      await setDoc(doc(db,'customers',_user.uid),{passwordHash:newHash},{merge:true});
-      _cust.passwordHash=newHash;
-      btn.disabled=false;btn.textContent='Update Password';
-      document.getElementById('pw-current').value='';
-      document.getElementById('pw-new').value='';
-      document.getElementById('pw-confirm').value='';
-      msg('pw-msg','Password updated successfully.','ok');
-    } else {
-      // Legacy email account — reauthenticate then update Firebase Auth password
-      const cred=EmailAuthProvider.credential(email,current);
-      await reauthenticateWithCredential(_user,cred);
-      await updatePassword(_user,newPw);
-      btn.disabled=false;btn.textContent='Update Password';
-      document.getElementById('pw-current').value='';
-      document.getElementById('pw-new').value='';
-      document.getElementById('pw-confirm').value='';
-      msg('pw-msg','Password updated successfully.','ok');
-    }
+    const cred=EmailAuthProvider.credential(email,current);
+    await reauthenticateWithCredential(_user,cred);
+    await updatePassword(_user,newPw);
+    btn.disabled=false;btn.textContent='Update Password';
+    document.getElementById('pw-current').value='';
+    document.getElementById('pw-new').value='';
+    document.getElementById('pw-confirm').value='';
+    msg('pw-msg','Password updated successfully.','ok');
   }catch(e){
     btn.disabled=false;btn.textContent='Update Password';
     const c=e.code||'';
     msg('pw-msg',
-      (c==='auth/wrong-password'||c==='auth/invalid-credential')?'Current password is incorrect.':
+      (c==='auth/wrong-password'||c==='auth/invalid-credential')?'Current password is incorrect. If you previously used phone PIN login, please use Forgot password on the login page.':
       c==='auth/requires-recent-login'?'Please log out and log back in before changing your password.':
       'Could not update password. Please try again.','err');
   }

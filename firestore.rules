@@ -1,0 +1,159 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Helper Functions ──
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.admin == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    // Default deny for everything not explicitly allowed
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ── Public Catalogue & Store Settings ──
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /settings/{settingId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ── Customer Profiles (UID-scoped, zero password/PIN secret storage) ──
+    match /customers/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if isOwner(uid)
+        && !('firebaseSecret' in request.resource.data)
+        && !('passwordHash' in request.resource.data)
+        && !('pinHash' in request.resource.data)
+        && !('orderCount' in request.resource.data)
+        && !('totalSpent' in request.resource.data)
+        && !('admin' in request.resource.data);
+      allow update: if (isOwner(uid)
+          && !request.resource.data.diff(resource.data).affectedKeys()
+              .hasAny(['firebaseSecret', 'passwordHash', 'pinHash', 'orderCount', 'totalSpent', 'admin']))
+        || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // ── Orders (Server Admin SDK writes only; customers read only their own) ──
+    match /orders/{orderId} {
+      allow get, list: if isAdmin()
+        || (isSignedIn() && resource.data.customerUid == request.auth.uid);
+      // All Phase 2+ order creations & admin fulfilment updates run via Vercel Admin SDK APIs
+      allow create, update, delete: if false;
+    }
+
+    // ── Legacy Coupons (Disabled in Phase 2; preserved intact for historical audit) ──
+    match /coupons/{couponId} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    // ── Legacy PIN Resets (Disabled in Phase 2; zero client reads/writes) ──
+    match /pinResets/{resetId} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    // ── Order & Payment Idempotency Keys, Webhooks & Audit Logs (Server Admin SDK only) ──
+    match /orderIdempotencies/{keyId} {
+      allow read, write: if false;
+    }
+
+    match /paymentIdempotencies/{keyId} {
+      allow read, write: if false;
+    }
+
+    match /refundIdempotencies/{keyId} {
+      allow read, write: if false;
+    }
+
+    match /paymentWebhookEvents/{eventId} {
+      allow read, write: if false;
+    }
+
+    match /providerTransactions/{txnKey} {
+      allow read, write: if false;
+    }
+
+    // ── Payments (Server Admin SDK writes only; customers read only own payments) ──
+    match /payments/{paymentId} {
+      allow get, list: if isAdmin()
+        || (isSignedIn() && resource.data.customerUid == request.auth.uid);
+      allow create, update, delete: if false;
+    }
+
+    // ── Refunds (Server Admin SDK writes only; admins read only) ──
+    match /refunds/{refundId} {
+      allow get, list: if isAdmin();
+      allow create, update, delete: if false;
+    }
+
+    // ── Late Payment Reconciliations (Server Admin SDK writes only; admins read only) ──
+    match /paymentReconciliations/{reconciliationId} {
+      allow get, list: if isAdmin();
+      allow create, update, delete: if false;
+    }
+
+    match /adminAuditLogs/{logId} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    // ── Wishlists (Owner-only by UID) ──
+    match /wishlists/{uid} {
+      allow read, write: if isOwner(uid);
+    }
+
+    // ── Returns & Return Requests (Unified via server API; client create blocked for SEC-04) ──
+    match /returnRequests/{reqId} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow create: if false;
+      allow update, delete: if isAdmin();
+    }
+
+    match /returns/{retId} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow create, update, delete: if isAdmin();
+    }
+
+    // ── Customer Queries ──
+    match /queries/{qryId} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow create: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid
+        && !('adminReply' in request.resource.data);
+      allow update, delete: if isAdmin();
+    }
+
+    // ── Reviews & Enquiries ──
+    match /reviews/{revId} {
+      allow read: if isAdmin() || resource.data.status == 'approved';
+      allow create: if request.resource.data.status == 'pending'
+        && request.resource.data.name is string
+        && request.resource.data.text is string
+        && request.resource.data.rating is number
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5;
+      allow update, delete: if isAdmin();
+    }
+
+    match /enquiries/{enqId} {
+      allow read, update, delete: if isAdmin();
+      allow create: if request.resource.data.status == 'new';
+    }
+  }
+}

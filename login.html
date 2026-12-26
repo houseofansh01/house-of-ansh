@@ -270,108 +270,15 @@ footer{background:var(--deep);border-top:1px solid var(--border);padding:56px 56
       <button class="login-tab" id="tab-signup" onclick="window.setMode('signup')">Sign Up</button>
     </div>
 
-    <!-- ══ LOG IN SECTION ══ -->
+    <!-- ══ LOG IN SECTION (Email & Password — Firebase Authentication) ══ -->
     <div id="section-login">
 
-      <!-- Sub-tabs: Phone & PIN | Email & Password -->
-      <div class="login-subtabs">
-        <button class="login-subtab active" id="stab-pin" onclick="window.switchLoginMethod('pin')">Phone &amp; PIN</button>
-        <button class="login-subtab" id="stab-em" onclick="window.switchLoginMethod('email')">Email &amp; Password</button>
-      </div>
-
-      <!-- ── Phone & PIN area ── -->
-      <div id="login-pin-area">
-
-        <div class="login-step active" id="step-pin-entry">
-          <h1 class="login-title">Log In</h1>
-          <p class="login-sub">Enter your registered mobile number.</p>
-          <div class="phone-row">
-            <span class="phone-prefix">+91</span>
-            <input type="tel" id="pin-phone" placeholder="10-digit mobile number" maxlength="10" inputmode="numeric" onkeydown="if(event.key==='Enter')window.checkPhone()"/>
-          </div>
-          <button class="login-btn" id="pin-phone-btn" onclick="window.checkPhone()" style="margin-top:2px;">Continue</button>
-          <p class="login-msg" id="msg-pin-entry"></p>
-        </div>
-
-        <div class="login-step" id="step-pin-login">
-          <h2 class="login-title">Enter Your PIN</h2>
-          <p class="login-sub" id="pin-login-greeting">Welcome back.</p>
-          <span class="pin-label">6-digit PIN</span>
-          <div class="pin-row" id="pin-login-row">
-            <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="off"/>
-            <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="off"/>
-            <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="off"/>
-            <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="off"/>
-            <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="off"/>
-            <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="off"/>
-          </div>
-          <button class="login-btn" id="pin-signin-btn" onclick="window.doSignInPin()" style="margin-top:10px;">Log In</button>
-          <p class="login-msg" id="msg-pin-login"></p>
-          <div style="text-align:center;margin-top:12px;">
-            <button class="resend-link" onclick="window.requestForgotPin()">Forgot PIN?</button>
-          </div>
-          <button class="login-back" onclick="window.goStep('step-pin-entry')">&#8592; Change number</button>
-        </div>
-
-        <div class="login-step" id="step-pin-forgot">
-          <h2 class="login-title">Forgot PIN?</h2>
-          <p class="login-sub" id="pin-forgot-msg">Click below and we will notify our team. We will send you a 6-digit reset code via WhatsApp or email.</p>
-          <button class="login-btn" id="pin-req-btn" onclick="window.sendPinResetCode()" style="margin-top:16px;">Request Reset Code</button>
-          <p class="login-msg" id="msg-pin-forgot"></p>
-          <button class="login-btn" id="pin-have-code-btn" onclick="window.goStep('step-pin-code')" style="margin-top:10px;display:none;">I have my code &rarr;</button>
-          <button class="login-back" onclick="window.goStep('step-pin-entry')">&larr; Start over</button>
-        </div>
-
-        <div class="login-step" id="step-pin-code">
-          <h2 class="login-title">Enter Code</h2>
-          <p class="login-sub">Enter the 6-digit code sent to your WhatsApp.</p>
-          <span class="pin-label">Verification Code</span>
-          <div class="pin-row" id="pin-code-row">
-            <input class="pin-digit" type="text" maxlength="1" inputmode="numeric" autocomplete="one-time-code"/>
-            <input class="pin-digit" type="text" maxlength="1" inputmode="numeric" autocomplete="one-time-code"/>
-            <input class="pin-digit" type="text" maxlength="1" inputmode="numeric" autocomplete="one-time-code"/>
-            <input class="pin-digit" type="text" maxlength="1" inputmode="numeric" autocomplete="one-time-code"/>
-            <input class="pin-digit" type="text" maxlength="1" inputmode="numeric" autocomplete="one-time-code"/>
-            <input class="pin-digit" type="text" maxlength="1" inputmode="numeric" autocomplete="one-time-code"/>
-          </div>
-          <button class="login-btn" id="pin-code-btn" onclick="window.doVerifyResetCode()" style="margin-top:12px;">Verify Code</button>
-          <p class="login-msg" id="msg-pin-code"></p>
-          <button class="login-back" onclick="window.goStep('step-pin-forgot')">&larr; Back</button>
-        </div>
-
-        <div class="login-step" id="step-pin-newpin">
-          <h2 class="login-title">Set New PIN</h2>
-          <p class="login-sub">Choose a new 6-digit PIN for your account.</p>
-          <span class="pin-label">New PIN</span>
-          <div class="pin-row" id="pin-newpin-row">
-            <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="new-password"/>
-            <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="new-password"/>
-            <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="new-password"/>
-            <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="new-password"/>
-            <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="new-password"/>
-            <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="new-password"/>
-          </div>
-          <span class="pin-label" style="margin-top:12px;">Confirm New PIN</span>
-          <div class="pin-row" id="pin-newpin-confirm-row">
-            <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="new-password"/>
-            <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="new-password"/>
-            <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="new-password"/>
-            <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="new-password"/>
-            <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="new-password"/>
-            <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="new-password"/>
-          </div>
-          <button class="login-btn" id="pin-newpin-btn" onclick="window.doSetNewPin()" style="margin-top:12px;">Save PIN</button>
-          <p class="login-msg" id="msg-pin-newpin"></p>
-        </div>
-
-      </div><!-- /login-pin-area -->
-
       <!-- ── Email & Password area ── -->
-      <div id="login-em-area" style="display:none">
+      <div id="login-em-area">
 
         <div class="login-step active" id="step-em-login">
-          <h2 class="login-title">Log In</h2>
-          <p class="login-sub">Enter your email and password.</p>
+          <h1 class="login-title">Log In</h1>
+          <p class="login-sub">Sign in with your email address and password.</p>
           <div class="login-field">
             <input type="email" id="em-email" placeholder="Email address" autocomplete="email" inputmode="email"/>
           </div>
@@ -381,6 +288,9 @@ footer{background:var(--deep);border-top:1px solid var(--border);padding:56px 56
           </div>
           <button class="login-btn" id="em-signin-btn" onclick="window.doSignInEmail()">Log In</button>
           <p class="login-msg" id="msg-em-login"></p>
+          <p style="font-family:var(--fg);font-size:12.5px;color:var(--text-dim);margin-top:10px;line-height:1.5;text-align:center;">
+            Previously logged in with a phone PIN? Use <strong>Forgot password?</strong> below to set your email password securely. Your account and orders remain preserved.
+          </p>
           <div style="text-align:center;margin-top:12px;">
             <button class="resend-link" onclick="window.sendForgotPassword()">Forgot password?</button>
           </div>
@@ -389,7 +299,7 @@ footer{background:var(--deep);border-top:1px solid var(--border);padding:56px 56
         <div class="login-step" id="step-em-forgot">
           <h2 class="login-title">Reset Link Sent</h2>
           <p class="login-sub">Check your email for a password reset link from House of Ansh.</p>
-          <button class="login-btn" style="margin-top:16px;" onclick="window.switchLoginMethod('email')">Back to Log In</button>
+          <button class="login-btn" style="margin-top:16px;" onclick="window.backToEmailLogin()">Back to Log In</button>
         </div>
 
       </div><!-- /login-em-area -->
@@ -412,7 +322,7 @@ footer{background:var(--deep);border-top:1px solid var(--border);padding:56px 56
           <span class="phone-prefix">+91</span>
           <input type="tel" id="su-phone" placeholder="Mobile number" maxlength="10" inputmode="numeric" autocomplete="tel"/>
         </div>
-        <p style="font-family:var(--fg);font-size:12px;color:var(--text-dim);margin:4px 0 10px;padding:0 2px;">For WhatsApp updates &amp; phone log in.</p>
+        <p style="font-family:var(--fg);font-size:12px;color:var(--text-dim);margin:4px 0 10px;padding:0 2px;">For order &amp; delivery updates.</p>
         <div class="login-field">
           <input type="email" id="su-email" placeholder="Email address" autocomplete="email" inputmode="email"/>
         </div>
@@ -438,27 +348,6 @@ footer{background:var(--deep);border-top:1px solid var(--border);padding:56px 56
         <div class="pw-wrap">
           <input type="password" id="su-confirm-pw" placeholder="Confirm password" autocomplete="new-password"/>
           <button type="button" class="pw-eye" onclick="window.togglePw('su-confirm-pw',this)" tabindex="-1" aria-label="Show/hide password"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
-        </div>
-
-        <span class="su-label">Login PIN</span>
-        <p style="font-family:var(--fg);font-size:12px;color:var(--text-dim);margin:-6px 0 10px;padding:0 2px;">Your 6-digit PIN lets you log in quickly with your phone number.</p>
-        <span class="pin-label">Choose PIN</span>
-        <div class="pin-row" id="su-pin-row">
-          <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="new-password"/>
-          <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="new-password"/>
-          <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="new-password"/>
-          <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="new-password"/>
-          <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="new-password"/>
-          <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="new-password"/>
-        </div>
-        <span class="pin-label" style="margin-top:10px;">Confirm PIN</span>
-        <div class="pin-row" id="su-pin-confirm-row">
-          <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="new-password"/>
-          <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="new-password"/>
-          <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="new-password"/>
-          <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="new-password"/>
-          <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="new-password"/>
-          <input class="pin-digit" type="password" maxlength="1" inputmode="numeric" autocomplete="new-password"/>
         </div>
 
         <button class="login-btn" id="su-btn" onclick="window.doSignUp()" style="margin-top:16px;">Create Account</button>
@@ -505,10 +394,11 @@ document.addEventListener('DOMContentLoaded',function(){
 <script type="module">
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
-  sendPasswordResetEmail, onAuthStateChanged }
+  sendPasswordResetEmail, sendEmailVerification, updateProfile, onAuthStateChanged }
   from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, addDoc, collection, serverTimestamp, query, where, getDocs }
+import { getFirestore, doc, getDoc, setDoc, serverTimestamp }
   from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+import { sanitizeRedirectTarget } from "./lib/shared/security-helpers.js";
 
 const cfg = {
   apiKey: "AIzaSyBwqpavjzi15Zt9qHoufjJFI05k7AAHLRs",
@@ -521,419 +411,178 @@ const cfg = {
 const app  = getApps().length ? getApps()[0] : initializeApp(cfg);
 const auth = getAuth(app);
 const db   = getFirestore(app);
+let signupInProgress = false;
 
-// ── shared state ──
-let currentPinEmail       = '';
-let currentPhone          = '';
-let currentPinHash        = '';
-let currentFirebaseSecret = '';
-let currentResetDocId     = '';
-let currentResetUid       = '';
-let _inResetFlow          = false;
-
-async function hashPin(email, pin) {
-  const data = new TextEncoder().encode(email.toLowerCase() + pin + 'hoa2026');
-  const buf  = await crypto.subtle.digest('SHA-256', data);
-  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
-}
-function generateSecret() {
-  const arr = new Uint8Array(24);
-  crypto.getRandomValues(arr);
-  return Array.from(arr).map(b => b.toString(16).padStart(2,'0')).join('');
-}
-function getPinFromRow(id) {
-  return Array.from(document.querySelectorAll('#'+id+' .pin-digit')).map(i=>i.value).join('');
-}
-function clearPinRow(id) {
-  document.querySelectorAll('#'+id+' .pin-digit').forEach(i=>{i.value='';i.classList.remove('filled');});
-}
 function msg(id, text, type) {
-  const el=document.getElementById(id); if(!el)return;
-  el.textContent=text; el.className='login-msg '+(type||'');
+  const el = document.getElementById(id); if (!el) return;
+  el.textContent = text; el.className = 'login-msg ' + (type || '');
 }
 function redirect() {
-  const next=new URLSearchParams(location.search).get('next');
-  window.location.href=next?decodeURIComponent(next):'/';
+  const next = new URLSearchParams(location.search).get('next');
+  window.location.href = sanitizeRedirectTarget(next, location.origin);
 }
 
 onAuthStateChanged(auth, async user => {
-  if(user&&!_inResetFlow){ const s=await getDoc(doc(db,'customers',user.uid)); if(s.exists()&&s.data().name)redirect(); }
+  if (!user || signupInProgress) return;
+  try {
+    const s = await getDoc(doc(db, 'customers', user.uid));
+    if (s.exists() && s.data().name) {
+      redirect();
+      return;
+    }
+    // Check safe backend profile bridge for legacy accounts without reading/storing secrets
+    const token = await user.getIdToken();
+    const res = await fetch('/api/customers/profile', {
+      headers: { Authorization: 'Bearer ' + token }
+    });
+    if (res.ok) {
+      const json = await res.json();
+      if (json?.profile?.name) redirect();
+    }
+  } catch (_) {}
 });
-
-window.goStep = function(id) {
-  document.querySelectorAll('.login-step').forEach(s=>s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-};
 
 // ── Top-level mode: log in vs sign up ──
 window.setMode = function(mode) {
-  document.getElementById('tab-login').classList.toggle('active', mode==='login');
-  document.getElementById('tab-signup').classList.toggle('active', mode==='signup');
-  document.getElementById('section-login').style.display  = mode==='login'  ? '' : 'none';
-  document.getElementById('section-signup').style.display = mode==='signup' ? '' : 'none';
+  document.getElementById('tab-login').classList.toggle('active', mode === 'login');
+  document.getElementById('tab-signup').classList.toggle('active', mode === 'signup');
+  document.getElementById('section-login').style.display  = mode === 'login'  ? '' : 'none';
+  document.getElementById('section-signup').style.display = mode === 'signup' ? '' : 'none';
 };
 
-// ── Login method: phone+pin vs email+password ──
-window.switchLoginMethod = function(method) {
-  document.getElementById('stab-pin').classList.toggle('active', method==='pin');
-  document.getElementById('stab-em').classList.toggle('active',  method==='email');
-  document.getElementById('login-pin-area').style.display = method==='pin'   ? '' : 'none';
-  document.getElementById('login-em-area').style.display  = method==='email' ? '' : 'none';
-  if(method==='email') {
-    document.querySelectorAll('#login-em-area .login-step').forEach(s=>s.classList.remove('active'));
-    document.getElementById('step-em-login').classList.add('active');
-    document.getElementById('em-email').focus();
-  }
+if (new URLSearchParams(location.search).get('mode') === 'signup') {
+  window.setMode('signup');
+}
+
+window.backToEmailLogin = function() {
+  document.querySelectorAll('#login-em-area .login-step').forEach(s => s.classList.remove('active'));
+  document.getElementById('step-em-login').classList.add('active');
+  document.getElementById('em-email').focus();
 };
 
-// ════ PHONE + PIN LOGIN ════
-
-window.checkPhone = async function() {
-  const raw=(document.getElementById('pin-phone').value||'').replace(/\D/g,'');
-  if(raw.length!==10){ msg('msg-pin-entry','Enter a valid 10-digit mobile number.','err'); return; }
-  const phone='+91'+raw;
-  const btn=document.getElementById('pin-phone-btn');
-  if(btn){ btn.disabled=true; btn.textContent='Checking…'; }
-  msg('msg-pin-entry','','');
-  try {
-    const snap=await getDocs(query(collection(db,'customers'),where('phone','==',phone)));
-    if(btn){ btn.disabled=false; btn.textContent='Continue'; }
-    if(snap.empty){
-      msg('msg-pin-entry','No account found with this number. Please Sign Up first.','err'); return;
-    }
-    let bestDoc=snap.docs[0];
-    snap.docs.forEach(d=>{ if(d.data().firebaseSecret&&!bestDoc.data().firebaseSecret) bestDoc=d; });
-    const cust=bestDoc.data();
-    currentPhone=phone;
-    currentPinEmail=cust.email||'';
-    currentPinHash=cust.pinHash||'';
-    currentFirebaseSecret=cust.firebaseSecret||'';
-    currentResetUid=bestDoc.id;
-    const firstName=cust.name?(cust.name.split(' ')[0]):'';
-    document.getElementById('pin-login-greeting').textContent='Welcome back'+(firstName?', '+firstName:'')+'. Enter your 6-digit PIN.';
-    window.goStep('step-pin-login');
-    document.querySelector('#pin-login-row .pin-digit').focus();
-  } catch(e) {
-    if(btn){ btn.disabled=false; btn.textContent='Continue'; }
-    const c=e.code||'';
-    msg('msg-pin-entry',
-      c==='auth/network-request-failed'?'Network error. Please check your connection.':
-      'Something went wrong. Please try again.','err');
-  }
-};
-
-window.doSignInPin = async function() {
-  const pin=getPinFromRow('pin-login-row');
-  if(pin.length!==6){ msg('msg-pin-login','Enter all 6 digits.','err'); return; }
-  if(!currentPhone||!currentPinEmail||!currentFirebaseSecret){ window.goStep('step-pin-entry'); return; }
-  const btn=document.getElementById('pin-signin-btn');
-  btn.disabled=true; btn.textContent='Logging in…'; msg('msg-pin-login','','');
-  try {
-    const computed=await hashPin(currentPhone,pin);
-    if(currentPinHash&&computed!==currentPinHash){
-      btn.disabled=false; btn.textContent='Log In';
-      clearPinRow('pin-login-row'); document.querySelector('#pin-login-row .pin-digit').focus();
-      msg('msg-pin-login','Incorrect PIN. Please try again.','err'); return;
-    }
-    await signInWithEmailAndPassword(auth,currentPinEmail,currentFirebaseSecret);
-    redirect();
-  } catch(e) {
-    btn.disabled=false; btn.textContent='Log In';
-    clearPinRow('pin-login-row'); document.querySelector('#pin-login-row .pin-digit').focus();
-    const c=e.code||'';
-    msg('msg-pin-login',
-      c==='auth/too-many-requests'?'Too many attempts. Please try again in a few minutes.':
-      c==='auth/network-request-failed'?'Network error. Please check your connection.':
-      'Incorrect PIN. Please try again or use Forgot PIN.','err');
-  }
-};
-
-window.requestForgotPin = async function() {
-  msg('msg-pin-login','','');
-  if(!currentPhone){ window.goStep('step-pin-entry'); return; }
-  document.getElementById('pin-forgot-msg').textContent=
-    'Click below and we will notify our team. We will send you a 6-digit reset code via WhatsApp or email.';
-  const reqBtn=document.getElementById('pin-req-btn');
-  if(reqBtn){ reqBtn.style.display=''; reqBtn.disabled=false; reqBtn.textContent='Request Reset Code'; }
-  const haveBtn=document.getElementById('pin-have-code-btn');
-  if(haveBtn) haveBtn.style.display='none';
-  msg('msg-pin-forgot','','');
-  window.goStep('step-pin-forgot');
-};
-
-window.sendPinResetCode = async function() {
-  const btn=document.getElementById('pin-req-btn');
-  if(btn){ btn.disabled=true; btn.textContent='Sending…'; }
-  msg('msg-pin-forgot','','');
-  if(!currentPinEmail||!currentFirebaseSecret){
-    try {
-      const snap=await getDocs(query(collection(db,'customers'),where('phone','==',currentPhone)));
-      if(!snap.empty){
-        let bestDoc=snap.docs[0];
-        snap.docs.forEach(d=>{ if(d.data().firebaseSecret&&!bestDoc.data().firebaseSecret) bestDoc=d; });
-        const cust=bestDoc.data();
-        currentPinEmail=cust.email||'';
-        currentFirebaseSecret=cust.firebaseSecret||'';
-        currentPinHash=cust.pinHash||'';
-        currentResetUid=bestDoc.id;
-      }
-    } catch(_) {}
-  }
-  const resetCode=(Math.floor(Math.random()*900000)+100000).toString();
-  const resetExpiry=Date.now()+60*60*1000;
-  try { sessionStorage.setItem('hoa_pinReset',JSON.stringify({code:resetCode,phone:currentPhone,email:currentPinEmail,uid:currentResetUid,firebaseSecret:currentFirebaseSecret,expires:resetExpiry})); } catch(_) {}
-  if(currentResetUid){ try { await setDoc(doc(db,'pinResets',currentResetUid),{phone:currentPhone,email:currentPinEmail||'',uid:currentResetUid,resetCode,resetExpiry,status:'pending',requestedAt:serverTimestamp()}); } catch(_) {} }
-  if(window._loadEmailJS)await window._loadEmailJS();
-  if(window.emailjs&&window._ejsReady){
-    try {
-      await emailjs.send(window._ejsSvc,window._ejsTpl,{
-        from_name:'PIN Reset Request',
-        from_email:currentPinEmail||currentPhone,
-        phone:currentPhone,
-        enquiry_type:'PIN Reset Request',
-        message:'PIN Reset Request\n\nPhone: '+currentPhone+(currentPinEmail?'\nEmail: '+currentPinEmail:'')+'\n\nReset code: '+resetCode+'\nExpires in: 1 hour\n\nPlease send this code to the customer via WhatsApp or email.'
-      },window._ejsKey);
-    } catch(_) {}
-  }
-  try {
-    const _waTxt=encodeURIComponent('PIN Reset - House of Ansh\n\nPhone: '+currentPhone+(currentPinEmail?'\nEmail: '+currentPinEmail:'')+'\nCode: '+resetCode+'\nExpires: 1 hour\n\nSend this code to the customer via WhatsApp or email.');
-    fetch('https://api.callmebot.com/whatsapp.php?phone=917439049616&text='+_waTxt+'&apikey=CALLMEBOT_KEY',{mode:'no-cors'}).catch(()=>{});
-  } catch(_) {}
-  document.getElementById('pin-forgot-msg').textContent='Done! Our team has been notified. We will send you a 6-digit code via WhatsApp or email shortly.';
-  if(btn) btn.style.display='none';
-  const haveBtn=document.getElementById('pin-have-code-btn');
-  if(haveBtn) haveBtn.style.display='';
-};
-
-window.doVerifyResetCode = async function() {
-  const code=getPinFromRow('pin-code-row');
-  if(code.length!==6){ msg('msg-pin-code','Enter the 6-digit code.','err'); return; }
-  if(!currentPhone){ window.goStep('step-pin-entry'); return; }
-  const btn=document.getElementById('pin-code-btn');
-  btn.disabled=true; btn.textContent='Verifying…'; msg('msg-pin-code','','');
-  let valid=false;
-  try {
-    const stored=JSON.parse(sessionStorage.getItem('hoa_pinReset')||'null');
-    if(stored&&stored.code===code&&stored.phone===currentPhone&&stored.expires>Date.now()){
-      valid=true;
-      if(stored.email) currentPinEmail=stored.email;
-      if(stored.uid){ currentResetUid=stored.uid; currentResetDocId=stored.uid; }
-      if(stored.firebaseSecret) currentFirebaseSecret=stored.firebaseSecret;
-    }
-  } catch(_) {}
-  if(!valid){
-    try {
-      const now=Date.now();
-      const snap=await getDocs(query(collection(db,'pinResets'),
-        where('phone','==',currentPhone),where('status','==','pending')));
-      let match=null;
-      snap.forEach(d=>{ const r=d.data(); if(r.resetCode===code&&r.resetExpiry>now) match={id:d.id,data:r}; });
-      if(match){
-        valid=true;
-        currentResetDocId=match.id;
-        currentResetUid=match.data.uid||'';
-        currentPinEmail=match.data.email||'';
-        if(currentResetUid){
-          try {
-            const custSnap=await getDoc(doc(db,'customers',currentResetUid));
-            if(custSnap.exists()) currentFirebaseSecret=custSnap.data().firebaseSecret||'';
-          } catch(_) {}
-        }
-      }
-    } catch(_) {}
-  }
-  if(!valid){
-    btn.disabled=false; btn.textContent='Verify Code';
-    msg('msg-pin-code','Incorrect or expired code. Please try again.','err'); return;
-  }
-  _inResetFlow=true;
-  btn.disabled=false; btn.textContent='Verify Code';
-  window.goStep('step-pin-newpin');
-  document.querySelector('#pin-newpin-row .pin-digit').focus();
-};
-
-window.doSetNewPin = async function() {
-  const newPin=getPinFromRow('pin-newpin-row');
-  const confPin=getPinFromRow('pin-newpin-confirm-row');
-  if(newPin.length!==6){ msg('msg-pin-newpin','Enter your new 6-digit PIN.','err'); return; }
-  if(newPin!==confPin){ msg('msg-pin-newpin','PINs do not match.','err'); clearPinRow('pin-newpin-confirm-row'); return; }
-  if(!currentPhone){ msg('msg-pin-newpin','Session expired. Please start over.','err'); return; }
-  const btn=document.getElementById('pin-newpin-btn');
-  btn.disabled=true; btn.textContent='Saving…'; msg('msg-pin-newpin','','');
-  try {
-    const newPinHash=await hashPin(currentPhone,newPin);
-    if(currentPinEmail&&currentFirebaseSecret&&!auth.currentUser){
-      try { await signInWithEmailAndPassword(auth,currentPinEmail,currentFirebaseSecret); } catch(_) {}
-    }
-    const uid=currentResetUid||(auth.currentUser&&auth.currentUser.uid);
-    if(!uid) throw new Error('no uid');
-    await setDoc(doc(db,'customers',uid),{pinHash:newPinHash},{merge:true});
-    try { if(currentResetDocId) await setDoc(doc(db,'pinResets',currentResetDocId),{status:'completed'},{merge:true}); } catch(_) {}
-    try { sessionStorage.removeItem('hoa_pinReset'); } catch(_) {}
-    _inResetFlow=false;
-    redirect();
-  } catch(e){
-    btn.disabled=false; btn.textContent='Save PIN';
-    msg('msg-pin-newpin','Could not update PIN. Please try again.','err');
-  }
-};
-
-// ════ EMAIL + PASSWORD LOGIN ════
+// ════ EMAIL + PASSWORD LOGIN (Firebase Auth single source of truth) ════
 
 window.doSignInEmail = async function() {
-  const email=(document.getElementById('em-email').value||'').trim().toLowerCase();
-  const password=document.getElementById('em-password').value;
-  if(!email||!email.includes('@')){ msg('msg-em-login','Please enter a valid email address.','err'); return; }
-  if(!password){ msg('msg-em-login','Please enter your password.','err'); return; }
-  const btn=document.getElementById('em-signin-btn');
-  btn.disabled=true; btn.textContent='Logging in…'; msg('msg-em-login','','');
+  const email = (document.getElementById('em-email').value || '').trim().toLowerCase();
+  const password = document.getElementById('em-password').value;
+  if (!email || !email.includes('@')) { msg('msg-em-login', 'Please enter a valid email address.', 'err'); return; }
+  if (!password) { msg('msg-em-login', 'Please enter your password.', 'err'); return; }
+  const btn = document.getElementById('em-signin-btn');
+  btn.disabled = true; btn.textContent = 'Logging in…'; msg('msg-em-login', '', '');
   try {
-    // Try direct Firebase Auth first (works for legacy email-only accounts)
-    await signInWithEmailAndPassword(auth,email,password);
+    await signInWithEmailAndPassword(auth, email, password);
     redirect();
-  } catch(e) {
-    const c=e.code||'';
-    if(c==='auth/invalid-credential'||c==='auth/wrong-password') {
-      // May be a new unified account where Firebase Auth password = firebaseSecret
-      try {
-        const snap=await getDocs(query(collection(db,'customers'),where('email','==',email)));
-        if(!snap.empty){
-          const cust=snap.docs[0].data();
-          if(cust.firebaseSecret && cust.passwordHash) {
-            const computed=await hashPin(email,password);
-            if(computed===cust.passwordHash){
-              await signInWithEmailAndPassword(auth,email,cust.firebaseSecret);
-              redirect(); return;
-            }
-          }
-        }
-      } catch(e2){}
-      btn.disabled=false; btn.textContent='Log In';
-      document.getElementById('em-password').value='';
-      msg('msg-em-login','Incorrect email or password. Please try again.','err');
-    } else if(c==='auth/user-not-found') {
-      btn.disabled=false; btn.textContent='Log In';
-      msg('msg-em-login','No account found with this email. Please Sign Up first.','err');
-    } else if(c==='auth/too-many-requests') {
-      btn.disabled=false; btn.textContent='Log In';
-      msg('msg-em-login','Too many attempts. Please try again later.','err');
+  } catch (e) {
+    btn.disabled = false; btn.textContent = 'Log In';
+    document.getElementById('em-password').value = '';
+    const c = e.code || '';
+    if (c === 'auth/invalid-credential' || c === 'auth/wrong-password') {
+      msg('msg-em-login', 'Incorrect email or password. If you previously used phone PIN login, click "Forgot password?" to set your email password safely.', 'err');
+    } else if (c === 'auth/user-not-found') {
+      msg('msg-em-login', 'No account found with this email. Please Sign Up first.', 'err');
+    } else if (c === 'auth/too-many-requests') {
+      msg('msg-em-login', 'Too many attempts. Please try again later.', 'err');
     } else {
-      btn.disabled=false; btn.textContent='Log In';
-      document.getElementById('em-password').value='';
-      msg('msg-em-login','Log in failed. Please try again.','err');
+      msg('msg-em-login', 'Log in failed. Please try again.', 'err');
     }
   }
 };
 
 window.sendForgotPassword = async function() {
-  const email=(document.getElementById('em-email').value||'').trim().toLowerCase();
-  if(!email||!email.includes('@')){ msg('msg-em-login','Please enter your email address above first.','err'); return; }
+  const email = (document.getElementById('em-email').value || '').trim().toLowerCase();
+  if (!email || !email.includes('@')) { msg('msg-em-login', 'Please enter your email address above first.', 'err'); return; }
   try {
-    await sendPasswordResetEmail(auth,email);
-    document.querySelectorAll('#login-em-area .login-step').forEach(s=>s.classList.remove('active'));
+    await sendPasswordResetEmail(auth, email);
+    document.querySelectorAll('#login-em-area .login-step').forEach(s => s.classList.remove('active'));
     document.getElementById('step-em-forgot').classList.add('active');
-  } catch(e) {
-    msg('msg-em-login','Could not send reset email. Please check your email address.','err');
+  } catch (e) {
+    msg('msg-em-login', 'Could not send reset email. Please check your email address.', 'err');
   }
 };
 
-// ════ UNIFIED SIGN UP ════
+// ════ SIGN UP (Email + Password only — zero secret storage in Firestore) ════
 
 window.doSignUp = async function() {
-  const name    =(document.getElementById('su-name').value||'').trim();
-  const phone   =(document.getElementById('su-phone').value||'').replace(/\D/g,'');
-  const email   =(document.getElementById('su-email').value||'').trim().toLowerCase();
-  const address =(document.getElementById('su-address').value||'').trim();
-  const city    =(document.getElementById('su-city').value||'').trim();
-  const state   =(document.getElementById('su-state').value||'').trim();
-  const postal  =(document.getElementById('su-postal').value||'').replace(/\D/g,'');
-  const password=document.getElementById('su-password').value;
-  const confirm =document.getElementById('su-confirm-pw').value;
-  const pin     =getPinFromRow('su-pin-row');
-  const pinConf =getPinFromRow('su-pin-confirm-row');
+  const name    = (document.getElementById('su-name').value || '').trim();
+  const phone   = (document.getElementById('su-phone').value || '').replace(/\D/g, '');
+  const email   = (document.getElementById('su-email').value || '').trim().toLowerCase();
+  const address = (document.getElementById('su-address').value || '').trim();
+  const city    = (document.getElementById('su-city').value || '').trim();
+  const state   = (document.getElementById('su-state').value || '').trim();
+  const postal  = (document.getElementById('su-postal').value || '').replace(/\D/g, '');
+  const password = document.getElementById('su-password').value;
+  const confirm  = document.getElementById('su-confirm-pw').value;
 
-  if(!name)                          { msg('msg-signup','Please enter your full name.','err'); return; }
-  if(!phone||phone.length!==10)      { msg('msg-signup','Please enter a valid 10-digit mobile number.','err'); return; }
-  if(!email||!email.includes('@'))   { msg('msg-signup','Please enter a valid email address.','err'); return; }
-  if(password.length<8)              { msg('msg-signup','Password must be at least 8 characters.','err'); return; }
-  if(password!==confirm)             { msg('msg-signup','Passwords do not match.','err'); document.getElementById('su-confirm-pw').value=''; return; }
-  if(pin.length!==6)                 { msg('msg-signup','Please choose a 6-digit PIN.','err'); return; }
-  if(pin!==pinConf)                  { msg('msg-signup','PINs do not match.','err'); clearPinRow('su-pin-confirm-row'); return; }
+  if (!name)                        { msg('msg-signup', 'Please enter your full name.', 'err'); return; }
+  if (!phone || phone.length !== 10){ msg('msg-signup', 'Please enter a valid 10-digit mobile number.', 'err'); return; }
+  if (!email || !email.includes('@')){ msg('msg-signup', 'Please enter a valid email address.', 'err'); return; }
+  if (password.length < 8)          { msg('msg-signup', 'Password must be at least 8 characters.', 'err'); return; }
+  if (password !== confirm)         { msg('msg-signup', 'Passwords do not match.', 'err'); document.getElementById('su-confirm-pw').value = ''; return; }
 
-  const btn=document.getElementById('su-btn');
-  btn.disabled=true; btn.textContent='Creating account…'; msg('msg-signup','','');
+  const btn = document.getElementById('su-btn');
+  btn.disabled = true; btn.textContent = 'Creating account…'; msg('msg-signup', '', '');
+  signupInProgress = true;
   try {
-    // Try to check if phone already registered (best-effort — skip if rules block it)
+    const cred = await createUserWithEmailAndPassword(auth, email, password);
+    await updateProfile(cred.user, { displayName: name });
+    try { await sendEmailVerification(cred.user); } catch (_) {}
+    const profilePayload = {
+      name,
+      email,
+      phone: '+91' + phone,
+      addr1: address,
+      city,
+      state,
+      pin: postal,
+      address: { line: address, city, state, postal }
+    };
+    let syncedViaApi = false;
     try {
-      const phoneSnap=await getDocs(query(collection(db,'customers'),where('phone','==','+91'+phone)));
-      if(!phoneSnap.empty){
-        btn.disabled=false; btn.textContent='Create Account';
-        msg('msg-signup','This mobile number is already registered. Please log in.','err'); return;
-      }
-    } catch(_){}
+      const token = await cred.user.getIdToken();
+      const apiRes = await fetch('/api/customers/profile', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+        body: JSON.stringify(profilePayload)
+      });
+      syncedViaApi = apiRes.ok;
+    } catch (_) {}
 
-    const firebaseSecret=generateSecret();
-    const pinHash=await hashPin('+91'+phone,pin);
-    const passwordHash=await hashPin(email,password);
-    const cred=await createUserWithEmailAndPassword(auth,email,firebaseSecret);
-    await setDoc(doc(db,'customers',cred.user.uid),{
-      name, email, phone:'+91'+phone,
-      address:{ line:address, city, state, postal },
-      pinHash, passwordHash, firebaseSecret,
-      createdAt:serverTimestamp()
-    });
-    redirect();
-  } catch(e) {
-    btn.disabled=false; btn.textContent='Create Account';
-    const c=e.code||'';
+    if (!syncedViaApi) {
+      await setDoc(doc(db, 'customers', cred.user.uid), {
+        ...profilePayload,
+        createdAt: serverTimestamp()
+      }, { merge: true });
+    }
+    btn.textContent = 'Account Created';
+    msg('msg-signup', `Account created! Please check ${email} and verify your email address before claiming any previous orders.`, 'ok');
+    setTimeout(() => { signupInProgress = false; redirect(); }, 2200);
+  } catch (e) {
+    signupInProgress = false;
+    btn.disabled = false; btn.textContent = 'Create Account';
+    const c = e.code || '';
     msg('msg-signup',
-      c==='auth/email-already-in-use'?'An account with this email already exists. Please log in.':
-      c==='auth/invalid-email'?'Please enter a valid email address.':
-      c==='auth/network-request-failed'?'Network error. Please check your connection and try again.':
-      'Could not create account ('+c+'). Please try again.','err');
+      c === 'auth/email-already-in-use' ? 'An account with this email already exists. Please log in.' :
+      c === 'auth/invalid-email' ? 'Please enter a valid email address.' :
+      c === 'auth/weak-password' ? 'Password must be at least 8 characters.' :
+      c === 'auth/network-request-failed' ? 'Network error. Please check your connection and try again.' :
+      'Could not create account (' + c + '). Please try again.', 'err');
   }
 };
 
 window.togglePw = function(id, btn) {
-  const inp=document.getElementById(id);
-  const show=inp.type==='password';
-  inp.type=show?'text':'password';
-  btn.innerHTML=show
-    ?'<svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>'
-    :'<svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const inp = document.getElementById(id);
+  const show = inp.type === 'password';
+  inp.type = show ? 'text' : 'password';
+  btn.innerHTML = show
+    ? '<svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>'
+    : '<svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
 };
 </script>
 
 <script>
-// PIN digit auto-advance
 document.addEventListener('DOMContentLoaded', function() {
-  document.querySelectorAll('.pin-row').forEach(function(row) {
-    var digits = row.querySelectorAll('.pin-digit');
-    digits.forEach(function(inp, idx) {
-      inp.addEventListener('input', function() {
-        inp.value = inp.value.replace(/\D/g, '').slice(-1);
-        if (inp.value && idx < digits.length - 1) digits[idx + 1].focus();
-        inp.classList.toggle('filled', !!inp.value);
-      });
-      inp.addEventListener('keydown', function(e) {
-        if (e.key === 'Backspace' && !inp.value && idx > 0) {
-          digits[idx - 1].focus();
-          digits[idx - 1].value = '';
-          digits[idx - 1].classList.remove('filled');
-        }
-        if (e.key === 'Enter') {
-          var step = inp.closest('.login-step');
-          if (step) { var btn = step.querySelector('.login-btn'); if (btn) btn.click(); }
-        }
-      });
-      inp.addEventListener('paste', function(e) {
-        e.preventDefault();
-        var pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
-        digits.forEach(function(d, i) { d.value = pasted[i] || ''; d.classList.toggle('filled', !!d.value); });
-        digits[Math.min(pasted.length, digits.length - 1)].focus();
-      });
-    });
-  });
+  var emInp = document.getElementById('em-email');
+  if (emInp && new URLSearchParams(location.search).get('mode') !== 'signup') emInp.focus();
 });
 </script>
 

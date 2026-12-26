@@ -1074,7 +1074,7 @@ const REV_CACHE_TTL = 10 * 60 * 1000;
 function renderReviews(docs) {
   if (!docs || !docs.length) return;
   const stars = n => Array(n).fill('&#9733;').join('') + Array(5 - n).fill('&#9734;').join('');
-  const escHtml = v => String(v || '').replace(/</g, '&lt;');
+  const escHtml = v => String(v || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const html = docs.map(r => {
     const rating = Math.max(0, Math.min(5, Math.round(r.rating || 5)));
     return '<div class="rc"><div class="rb">Verified</div><div class="rs">' + stars(rating) + '</div><p class="rt">“' + escHtml(r.text) + '”</p><div class="rr-line"></div><div class="rn">' + escHtml(r.name) + '</div><div class="rl">' + escHtml(r.location) + '</div></div>';
@@ -1471,47 +1471,49 @@ document.addEventListener('DOMContentLoaded',function(){
 <!-- Firebase: track order (lazy-loaded on submit) -->
 <script type="module">
 import { getFirebaseFirestore } from "./firebase-client.js";
+import { escHtml, safeTrackingHref } from "./lib/shared/security-helpers.js";
 const COURIER_NAMES={delhivery:'Delhivery',bluedart:'BlueDart',indiapost:'India Post',dtdc:'DTDC',shiprocket:'Shiprocket',ekart:'Ekart',xpressbees:'XpressBees',other:'Courier'};
-const COURIER_URLS={
-  delhivery: a=>`https://www.delhivery.com/track/package/${a}`,
-  bluedart:  a=>`https://www.bluedart.com/web/guest/trackdartresult?trackFor=0&trackNo=${a}`,
-  indiapost: a=>`https://www.indiapost.gov.in/_layouts/15/dop.portal.tracking/trackconsignment.aspx?ConsignmentNo=${a}`,
-  dtdc:      a=>`https://www.dtdc.in/tracking/tracking_results.asp?Ttype=result&strCnno=${a}`,
-  shiprocket:a=>`https://shiprocket.co/tracking/${a}`,
-  ekart:     a=>`https://track.ekartlogistics.com/track/${a}`,
-};
 const STATUS_COLORS={pending:'color:#790B13;background:#FFF0DC;border-color:#790B13',confirmed:'color:#790B13;border-color:rgba(121,11,19,.35)',shipped:'color:#56060C;border-color:rgba(86,6,12,.35)',delivered:'color:#0F7B46;border-color:rgba(15,123,70,.35)',cancelled:'color:#B42318;border-color:rgba(180,35,24,.35)'};
 function showResult(html){const r=document.getElementById('tk-result');r.innerHTML=html;r.style.display='block';}
 window.doTrack=async function(){
-  const val=(document.getElementById('tk-input').value||'').trim();
+  const val=(document.getElementById('tk-input').value||'').trim().replace(/^#/,'');
   if(!val)return;
-  showResult('<div class="tk-res"><span class="tk-res-err">Searching...</span></div>');
+  showResult('<div class="tk-res"><span class="tk-res-err">Checking authentication...</span></div>');
   let order=null,orderId=null;
   try{
-    const { db, mod } = await getFirebaseFirestore();
-    const snap=await mod.getDoc(mod.doc(db,'orders',val));
-    if(snap.exists()){order=snap.data();orderId=val;}
-    if(!order){
-      const q=await mod.getDocs(mod.query(mod.collection(db,'orders'),mod.where('tracking','==',val)));
-      if(!q.empty){order=q.docs[0].data();orderId=q.docs[0].id;}
+    const { auth } = await getFirebaseAuth();
+    const user = auth.currentUser;
+    if(!user){
+      showResult('<div class="tk-res"><span class="tk-res-err">Please <a href="/login?next=%2Fmy-orders" style="color:var(--silver);text-decoration:underline;">sign in to your account</a> to securely view and track your orders.</span></div>');
+      return;
+    }
+    const token = await user.getIdToken();
+    const res = await fetch('/api/orders/my?id=' + encodeURIComponent(val), {
+      headers: { Authorization: 'Bearer ' + token }
+    });
+    if(res.ok){
+      const json = await res.json();
+      const matched = (json.orders || [])[0];
+      if(matched){ order = matched; orderId = matched.displayId || matched.id; }
     }
   }catch(e){}
   if(!order){
-    showResult('<div class="tk-res"><span class="tk-res-err">No order found. Check your order ID or AWB number, or <a href="https://wa.me/917439049616" target="_blank" style="color:var(--silver)">contact us on WhatsApp</a>.</span></div>');
+    showResult('<div class="tk-res"><span class="tk-res-err">No matching order found in your signed-in account. Check your order ID on <a href="/my-orders" style="color:var(--silver);text-decoration:underline;">My Orders</a> or <a href="https://wa.me/917439049616" target="_blank" style="color:var(--silver)">contact us on WhatsApp</a>.</span></div>');
     return;
   }
-  const st=order.status||'pending';
-  const stColor=STATUS_COLORS[st]||STATUS_COLORS.pending;
-  const stLabel=(st.charAt(0).toUpperCase()+st.slice(1));
+  const st=order.fulfilmentStatus||order.status||'New Order';
+  const stKey=st.toLowerCase();
+  const stColor=STATUS_COLORS[stKey]||STATUS_COLORS.pending;
+  const stLabel=escHtml(st);
   const trk=order.tracking||'';
   const courier=order.courier||'';
   const courierName=COURIER_NAMES[courier]||'';
   let trackHtml='';
   if(trk){
-    const url=COURIER_URLS[courier]?COURIER_URLS[courier](trk):null;
+    const url=safeTrackingHref(courier,trk);
     trackHtml=`<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-      <span style="font-family:var(--fg);font-size:14px;color:var(--text);">${courierName?courierName+' · ':''}<span style="color:var(--silver);letter-spacing:1px;">${trk}</span></span>
-      ${url?`<a class="tk-res-link" href="${url}" target="_blank" rel="noopener">Track on ${courierName||'Courier'} ↗</a>`:''}
+      <span style="font-family:var(--fg);font-size:14px;color:var(--text);">${courierName?escHtml(courierName)+' · ':''}<span style="color:var(--silver);letter-spacing:1px;">${escHtml(trk)}</span></span>
+      ${url?`<a class="tk-res-link" href="${escHtml(url)}" target="_blank" rel="noopener">Track on ${escHtml(courierName||'Courier')} ↗</a>`:''}
     </div>`;
   } else {
     trackHtml=`<span style="font-family:var(--fg);font-size:14px;color:var(--text-dim);font-style:italic;">Tracking details will appear here once your order ships.</span>`;
@@ -1519,10 +1521,10 @@ window.doTrack=async function(){
   showResult(`<div class="tk-res">
     <div style="flex:1;min-width:220px;">
       <div style="display:flex;align-items:center;gap:16px;margin-bottom:14px;flex-wrap:wrap;">
-        <span class="tk-res-id">Order #${orderId}</span>
+        <span class="tk-res-id">Order #${escHtml(orderId)}</span>
         <span class="tk-res-status" style="${stColor}">${stLabel}</span>
       </div>
-      <div class="tk-res-info" style="margin-bottom:${trk?'14px':'0'}">${order.item||'House of Ansh Order'}</div>
+      <div class="tk-res-info" style="margin-bottom:${trk?'14px':'0'}">${escHtml(order.item||'House of Ansh Order')}</div>
       ${trackHtml}
     </div>
   </div>`);

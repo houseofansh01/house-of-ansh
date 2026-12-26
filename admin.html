@@ -207,6 +207,7 @@ window._loadExtScript=function(src){
     <input type="email" id="loginEmail" placeholder="Email address"/>
     <input type="password" id="loginPassword" placeholder="Password"/>
     <button class="login-btn" onclick="doLogin()">Sign In</button>
+    <button class="btn-outline" id="switchAcctBtn" onclick="doLogout()" style="display:none;width:100%;margin-top:10px;padding:11px;">Sign Out Current Account</button>
     <div class="login-err" id="loginErr"></div>
   </div>
 </div>
@@ -228,16 +229,15 @@ window._loadExtScript=function(src){
       <div class="nav-section">Menu</div>
       <div class="nav-item active" onclick="showPage('dashboard')">Dashboard</div>
       <div class="nav-item" onclick="showPage('orders')">Orders</div>
+      <div class="nav-item" onclick="showPage('payments')">Payments</div>
       <div class="nav-item" onclick="showPage('products')">Products</div>
       <div class="nav-item" onclick="showPage('enquiries')" id="nav-enquiries">Enquiries <span id="enq-badge" style="display:none;background:#790B13;color:#FFF0DC;font-size:9px;font-family:var(--fh);padding:2px 7px;border-radius:10px;margin-left:4px;vertical-align:middle;"></span></div>
       <div class="nav-item" onclick="showPage('reviews')" id="nav-reviews">Reviews <span id="rev-badge" style="display:none;background:#790B13;color:#FFF0DC;font-size:9px;font-family:var(--fh);padding:2px 7px;border-radius:10px;margin-left:4px;vertical-align:middle;font-weight:600;"></span></div>
       <div class="nav-section">More</div>
       <div class="nav-item" onclick="showPage('customers')">Customers</div>
       <div class="nav-item" onclick="showPage('analytics')">Analytics</div>
-      <div class="nav-item" onclick="showPage('coupons')">Offers & Coupons</div>
-      <div class="nav-item" onclick="showPage('pinresets')" id="nav-pinresets">PIN Resets <span id="pinreset-badge" style="display:none;background:#790B13;color:#FFF0DC;font-size:9px;font-family:var(--fh);padding:2px 7px;border-radius:10px;margin-left:4px;vertical-align:middle;font-weight:600;"></span></div>
       <div class="nav-item" onclick="showPage('returns')" id="nav-returns">Returns &amp; Exchanges <span id="returns-badge" style="display:none;background:#e05555;color:#fff;font-size:9px;font-family:var(--fh);padding:2px 7px;border-radius:10px;margin-left:4px;vertical-align:middle;"></span></div>
-      <div class="nav-item" onclick="showPage('settings')">Delivery Settings</div>
+      <div class="nav-item" onclick="showPage('settings')">Delivery &amp; Audit Settings</div>
     </div>
 
     <!-- Main -->
@@ -328,18 +328,84 @@ window._loadExtScript=function(src){
         </div>
       </div>
 
-      <!-- ORDERS PAGE -->
+      <!-- ORDERS PAGE (Manual Fulfilment Management System) -->
       <div class="page" id="page-orders">
-        <div class="page-title">Orders</div>
+        <div class="page-title">Orders &amp; Manual Fulfilment</div>
+
+        <!-- Orders Status Summary -->
+        <div class="stats-row" id="orders-status-cards" style="grid-template-columns:repeat(5,1fr);margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-label">Total Orders</div><div class="stat-value" id="ord-st-total">0</div></div>
+          <div class="stat-card"><div class="stat-label">New Orders</div><div class="stat-value" id="ord-st-new">0</div></div>
+          <div class="stat-card"><div class="stat-label">Confirmed</div><div class="stat-value" id="ord-st-confirmed">0</div></div>
+          <div class="stat-card"><div class="stat-label">Processing</div><div class="stat-value" id="ord-st-processing">0</div></div>
+          <div class="stat-card"><div class="stat-label">Ready to Ship</div><div class="stat-value" id="ord-st-ready">0</div></div>
+          <div class="stat-card"><div class="stat-label">Shipped / Out</div><div class="stat-value" id="ord-st-shipped">0</div></div>
+          <div class="stat-card"><div class="stat-label">Delivered</div><div class="stat-value" id="ord-st-delivered">0</div></div>
+          <div class="stat-card"><div class="stat-label">Cancelled</div><div class="stat-value" id="ord-st-cancelled">0</div></div>
+          <div class="stat-card"><div class="stat-label">Return Requested</div><div class="stat-value" id="ord-st-retreq">0</div></div>
+          <div class="stat-card"><div class="stat-label">Return Records</div><div class="stat-value" id="ord-st-returns">0</div></div>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;background:var(--surface);border:1px solid var(--border);padding:16px;margin-bottom:18px;">
+          <div style="flex:1;min-width:200px;">
+            <label class="form-label">Search (ID / Name / Email / Phone)</label>
+            <input class="form-input" id="ord-search" placeholder="Search orders..." onkeydown="if(event.key==='Enter')fetchAdminOrders(1)"/>
+          </div>
+          <div style="min-width:170px;">
+            <label class="form-label">Fulfilment Status</label>
+            <select class="form-input" id="ord-filter-status" onchange="fetchAdminOrders(1)">
+              <option value="">All Statuses</option>
+              <option value="New Order">New Order</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Processing">Processing</option>
+              <option value="Ready to Ship">Ready to Ship</option>
+              <option value="Shipped">Shipped</option>
+              <option value="Out for Delivery">Out for Delivery</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Cancelled">Cancelled</option>
+              <option value="Return Requested">Return Requested</option>
+              <option value="Returned">Returned</option>
+            </select>
+          </div>
+          <div style="min-width:140px;">
+            <label class="form-label">Payment Status</label>
+            <select class="form-input" id="ord-filter-pay" onchange="fetchAdminOrders(1)">
+              <option value="">All Payments</option>
+              <option value="Pending">Pending</option>
+              <option value="Paid">Paid</option>
+              <option value="Failed">Failed</option>
+              <option value="Refunded">Refunded</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">From</label>
+            <input class="form-input" type="date" id="ord-date-from"/>
+          </div>
+          <div>
+            <label class="form-label">To</label>
+            <input class="form-input" type="date" id="ord-date-to"/>
+          </div>
+          <button class="btn" onclick="fetchAdminOrders(1)">Filter</button>
+          <button class="btn-outline" onclick="clearOrderFilters()">Reset</button>
+        </div>
+
         <div class="section-hd">
           <div class="section-title" id="orders-count">All Orders</div>
-          <button class="btn" onclick="openAddOrder()">+ New Order</button>
+          <button class="btn" onclick="openAddOrder()">+ New Offline Order</button>
         </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Order ID</th><th>Customer</th><th>Phone</th><th>Item</th><th>Amount / Cost</th><th>Payment</th><th>Status</th><th>Date</th><th>Action</th></tr></thead>
+            <thead><tr><th>Order ID</th><th>Customer</th><th>Phone</th><th>Item(s)</th><th>Total (INR)</th><th>Payment Status</th><th>Fulfilment</th><th>Date</th><th>Action</th></tr></thead>
             <tbody id="orders-body"><tr class="empty-row"><td colspan="9">Loading...</td></tr></tbody>
           </table>
+        </div>
+        <div id="orders-pagination" style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:12px;color:var(--silver-dim);">
+          <span id="ord-page-info">Page 1 of 1</span>
+          <div style="display:flex;gap:8px;">
+            <button class="btn-outline btn-sm" id="ord-prev-btn" onclick="changeOrderPage(-1)">Prev</button>
+            <button class="btn-outline btn-sm" id="ord-next-btn" onclick="changeOrderPage(1)">Next</button>
+          </div>
         </div>
       </div>
 
@@ -456,42 +522,242 @@ window._loadExtScript=function(src){
         </div>
       </div>
 
-      <!-- COUPONS PAGE -->
-      <div class="page" id="page-coupons">
-        <div class="page-title">Offers & Coupons</div>
+      <!-- PAYMENTS PAGE (Phase 3 Gateway-Independent Payment Ledger & Phase 3.3 Reconciliation) -->
+      <div class="page" id="page-payments">
+        <div class="page-title">Payments, Refunds &amp; Reconciliation</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;border-bottom:1px solid var(--border);padding-bottom:12px;">
+          <button type="button" class="af-btn active" id="pay-tab-ledger" onclick="switchPaymentsSubtab('ledger')">Payments &amp; Refunds</button>
+          <button type="button" class="af-btn" id="pay-tab-reconciliation" onclick="switchPaymentsSubtab('reconciliation')">
+            Late Payment Reconciliation <span id="rec-tab-badge" class="nav-badge" style="margin-left:6px;display:none;">0</span>
+          </button>
+        </div>
+
+        <div id="pay-panel-ledger">
+        <div id="pay-provider-banner" style="background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.3);padding:14px 18px;margin-bottom:20px;font-size:13px;color:var(--silver-dim);line-height:1.6;">
+          Payment Provider Status: <strong style="color:#c9a84c;" id="pay-provider-status">Checking...</strong> — Online payments cannot be manually marked as SUCCESS; verification requires a configured live provider (PayU future phase).
+        </div>
+        <div class="stats-row" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr));margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-label">Total Payments</div><div class="stat-value" id="pay-st-total">0</div></div>
+          <div class="stat-card"><div class="stat-label">Success</div><div class="stat-value" id="pay-st-success" style="color:var(--green);">0</div></div>
+          <div class="stat-card"><div class="stat-label">Created / Pending</div><div class="stat-value" id="pay-st-pending" style="color:#c9a84c;">0</div></div>
+          <div class="stat-card"><div class="stat-label">Failed / Cancelled</div><div class="stat-value" id="pay-st-failed" style="color:var(--red);">0</div></div>
+          <div class="stat-card"><div class="stat-label">Refund Pending (₹)</div><div class="stat-value" id="pay-st-pending-ref" style="color:#c9a84c;">₹0</div></div>
+          <div class="stat-card"><div class="stat-label">Reconciliation Held</div><div class="stat-value" id="pay-st-reconcil-held" style="color:var(--red);">₹0</div></div>
+          <div class="stat-card"><div class="stat-label">Completed Refunds</div><div class="stat-value" id="pay-st-refunded">0</div></div>
+          <div class="stat-card"><div class="stat-label">Net Collected</div><div class="stat-value" id="pay-st-net">₹0</div></div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;align-items:center;">
+          <input class="form-input" id="pay-search" placeholder="Search Payment ID, Order ID, Email, or Ref..." style="flex:1;min-width:220px;" oninput="filterPayments()"/>
+          <select class="form-input" id="pay-filter-status" style="width:210px;" onchange="filterPayments(true)">
+            <option value="">All Payment Statuses</option>
+            <option value="CREATED">CREATED</option>
+            <option value="INITIATED">INITIATED</option>
+            <option value="PENDING">PENDING</option>
+            <option value="SUCCESS">SUCCESS</option>
+            <option value="RECONCILIATION_REQUIRED">RECONCILIATION_REQUIRED</option>
+            <option value="FAILED">FAILED</option>
+            <option value="CANCELLED">CANCELLED</option>
+            <option value="REFUND_PENDING">REFUND_PENDING</option>
+            <option value="PARTIALLY_REFUNDED">PARTIALLY_REFUNDED</option>
+            <option value="REFUNDED">REFUNDED</option>
+          </select>
+          <input class="form-input" id="pay-date-from" type="date" style="width:150px;" onchange="filterPayments(true)" title="From Date"/>
+          <input class="form-input" id="pay-date-to" type="date" style="width:150px;" onchange="filterPayments(true)" title="To Date"/>
+          <button class="btn-outline btn-sm" onclick="resetPaymentFilters()">Reset</button>
+        </div>
         <div class="section-hd">
-          <div class="section-title" id="coupons-count">All Coupons</div>
-          <button class="btn" onclick="openAddCoupon()">+ New Offer</button>
+          <div class="section-title" id="payments-count">0 Payments</div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span id="pay-page-info" style="font-size:11px;color:var(--silver-dim);">Page 1 of 1</span>
+            <button class="btn-outline btn-sm" id="pay-prev-btn" onclick="changePaymentsPage(-1)">Prev</button>
+            <button class="btn-outline btn-sm" id="pay-next-btn" onclick="changePaymentsPage(1)">Next</button>
+          </div>
         </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Code</th><th>Discount</th><th>Min Order</th><th>Expiry</th><th>Uses</th><th>Status</th><th>Action</th></tr></thead>
-            <tbody id="coupons-body"><tr class="empty-row"><td colspan="7">Loading...</td></tr></tbody>
+            <thead>
+              <tr>
+                <th>Payment ID</th>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Amount (INR)</th>
+                <th>Provider / Method</th>
+                <th>Status</th>
+                <th>Provider Txn Ref</th>
+                <th>Created / Verified</th>
+                <th>Failure Reason</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="payments-body"><tr class="empty-row"><td colspan="10">No payments recorded yet</td></tr></tbody>
           </table>
+        </div>
+        </div>
+
+        <div id="pay-panel-reconciliation" style="display:none;">
+          <div style="background:rgba(224,85,85,.08);border:1px solid rgba(224,85,85,.35);padding:14px 18px;margin-bottom:20px;font-size:12.5px;color:#f3b5b5;line-height:1.6;">
+            <strong>Late Payment Reconciliation Warning:</strong> These payments succeeded at the gateway after their associated order was already cancelled or had reserved inventory released. Original orders <strong>remain Cancelled</strong> and cannot be reactivated automatically. Resolve by linking a refund or completing an audited manual review.
+          </div>
+          <div class="stats-row" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr));margin-bottom:20px;">
+            <div class="stat-card"><div class="stat-label">Pending Review</div><div class="stat-value" id="rec-st-pending" style="color:var(--red);">0</div></div>
+            <div class="stat-card"><div class="stat-label">Refund Pending</div><div class="stat-value" id="rec-st-refpend" style="color:#c9a84c;">0</div></div>
+            <div class="stat-card"><div class="stat-label">Refunded</div><div class="stat-value" id="rec-st-refunded" style="color:var(--green);">0</div></div>
+            <div class="stat-card"><div class="stat-label">Manually Resolved</div><div class="stat-value" id="rec-st-manual">0</div></div>
+            <div class="stat-card"><div class="stat-label">Open Exposure</div><div class="stat-value" id="rec-st-exposure">₹0</div></div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;align-items:center;">
+            <input class="form-input" id="rec-search" placeholder="Search Order ID, Payment ID, Txn ID, Email..." style="flex:1;min-width:220px;" oninput="filterReconciliations()"/>
+            <select class="form-input" id="rec-filter-status" style="width:210px;" onchange="filterReconciliations(true)">
+              <option value="">All Reconciliation Statuses</option>
+              <option value="PENDING_REVIEW">PENDING_REVIEW</option>
+              <option value="REFUND_PENDING">REFUND_PENDING</option>
+              <option value="REFUNDED">REFUNDED</option>
+              <option value="MANUALLY_RESOLVED">MANUALLY_RESOLVED</option>
+            </select>
+            <button class="btn-outline btn-sm" onclick="resetReconciliationFilters()">Reset</button>
+          </div>
+          <div class="section-hd">
+            <div class="section-title" id="rec-count">0 Reconciliation Cases</div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span id="rec-page-info" style="font-size:11px;color:var(--silver-dim);">Page 1 of 1</span>
+              <button class="btn-outline btn-sm" id="rec-prev-btn" onclick="changeReconciliationsPage(-1)">Prev</button>
+              <button class="btn-outline btn-sm" id="rec-next-btn" onclick="changeReconciliationsPage(1)">Next</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Reconciliation ID</th>
+                  <th>Payment / Txn ID</th>
+                  <th>Order ID</th>
+                  <th>Amount (INR)</th>
+                  <th>Rejected Reason</th>
+                  <th>Verified At</th>
+                  <th>Status</th>
+                  <th>Resolution</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="reconciliations-body"><tr class="empty-row"><td colspan="9">No late payment reconciliation cases</td></tr></tbody>
+            </table>
+          </div>
         </div>
       </div>
 
-      <!-- PIN RESETS PAGE -->
-      <div class="page" id="page-pinresets">
-        <div class="page-title">PIN Reset Requests</div>
-        <p style="font-size:13px;color:var(--silver-dim);margin-bottom:20px;line-height:1.7;">When a customer forgets their PIN, their request appears here with a <b style="color:var(--white);">6-digit code</b>. Click <b style="color:var(--white);">WhatsApp Code</b> to send it — the customer enters it on the website to set a new PIN. Code expires in 15 minutes.</p>
-        <div class="section-hd">
-          <div class="section-title" id="pinresets-count">Pending Requests</div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Customer</th><th>Phone</th><th>Requested</th><th>Code</th><th>Status</th><th>Actions</th></tr></thead>
-            <tbody id="pinresets-body"><tr class="empty-row"><td colspan="6">Loading...</td></tr></tbody>
-          </table>
+      <!-- RECONCILIATION DETAIL MODAL -->
+      <div class="modal-ov" id="modal-reconciliation-detail">
+        <div class="modal-box" style="max-width:780px;max-height:90vh;overflow-y:auto;">
+          <input type="hidden" id="rd-rec-id"/>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;">
+            <div>
+              <div class="modal-title" id="rd-title" style="margin-bottom:4px;">Reconciliation Case</div>
+              <div id="rd-subtitle" style="font-size:12px;color:var(--silver-dim);"></div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn-outline btn-sm" id="rd-open-pay-btn">Open Payment</button>
+              <button class="btn-outline btn-sm" id="rd-open-order-btn">Open Cancelled Order</button>
+            </div>
+          </div>
+          <div style="background:rgba(224,85,85,.1);border:1px solid rgba(224,85,85,.35);padding:11px 14px;margin-bottom:16px;font-size:12px;color:#f3b5b5;">
+            Notice: Original order remains <strong>Cancelled</strong> unless handled via a separate approved process. Never ship or reactivate cancelled orders from this screen.
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+            <div style="border:1px solid var(--border);padding:14px;">
+              <div class="form-label" style="margin-bottom:8px;">Verified Late Payment Details</div>
+              <div id="rd-info" style="font-size:12.5px;line-height:1.8;color:var(--silver);"></div>
+            </div>
+            <div style="border:1px solid var(--border);padding:14px;">
+              <div class="form-label" style="margin-bottom:8px;">Order &amp; Rejection Reason</div>
+              <div id="rd-order-info" style="font-size:12.5px;line-height:1.8;color:var(--silver);"></div>
+            </div>
+          </div>
+          <div style="border:1px solid var(--border);padding:14px;margin-bottom:16px;">
+            <div class="form-label" style="margin-bottom:6px;">Internal Admin Notes (Never Shown to Customer)</div>
+            <textarea class="form-input" id="rd-admin-notes" rows="2" placeholder="Record internal investigation notes, customer outreach, or bank reference checks..."></textarea>
+            <div style="margin-top:8px;">
+              <button type="button" class="btn-outline btn-sm" onclick="saveReconciliationNote()">Save Admin Note</button>
+            </div>
+          </div>
+          <div style="border:1px solid var(--border);padding:14px;margin-bottom:16px;">
+            <div class="form-label" style="margin-bottom:8px;">Linked Refund Records</div>
+            <div id="rd-refunds-list" style="margin-bottom:12px;"></div>
+            <div id="rd-refund-form" style="display:none;border-top:1px solid var(--border);padding-top:12px;">
+              <div class="form-label" style="margin-bottom:8px;">Link Manual Offline Refund Resolution (Ledger Only)</div>
+              <div class="form-row-2">
+                <div class="form-row"><label class="form-label">Refund Amount (₹)</label><input class="form-input" id="rd-ref-amount" type="number" step="0.01"/></div>
+                <div class="form-row"><label class="form-label">Refund Reason</label><input class="form-input" id="rd-ref-reason" placeholder="Late payment received after order cancellation"/></div>
+              </div>
+              <button type="button" class="btn btn-sm" onclick="submitReconciliationRefund()">Create Linked Refund Record</button>
+            </div>
+          </div>
+          <div id="rd-manual-form" style="display:none;border:1px solid var(--border);padding:14px;margin-bottom:16px;">
+            <div class="form-label" style="margin-bottom:8px;">Manual Resolution (Without Refund)</div>
+            <div class="form-row-2">
+              <div class="form-row"><label class="form-label">Reference (Optional)</label><input class="form-input" id="rd-manual-ref" placeholder="Ticket / Bank reconciliation ID"/></div>
+              <div class="form-row"><label class="form-label">Explanation (min 10 chars)</label><input class="form-input" id="rd-manual-reason" placeholder="Document approved business resolution..."/></div>
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--silver);margin-bottom:10px;cursor:pointer;">
+              <input type="checkbox" id="rd-manual-confirm"/>
+              I confirm manual resolution is approved and the original cancelled order remains cancelled
+            </label>
+            <button type="button" class="btn-outline btn-sm" onclick="submitReconciliationManualResolution()">Confirm Manual Resolution</button>
+          </div>
+          <div style="border:1px solid var(--border);padding:14px;margin-bottom:14px;">
+            <div class="form-label" style="margin-bottom:6px;">Audit Trail</div>
+            <div id="rd-history" style="font-size:11.5px;line-height:1.7;color:var(--silver-dim);"></div>
+          </div>
+          <div class="modal-actions">
+            <button class="btn-outline" onclick="closeModal('modal-reconciliation-detail')">Close</button>
+          </div>
         </div>
       </div>
 
-      <!-- RETURNS & EXCHANGES PAGE -->
+      <!-- PAYMENT DETAIL & REFUND MODAL -->
+      <div class="modal-ov" id="modal-payment-detail">
+        <div class="modal-box" style="max-width:760px;max-height:90vh;overflow-y:auto;">
+          <input type="hidden" id="pd-payment-id"/>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px;">
+            <div>
+              <div class="modal-title" id="pd-title" style="margin-bottom:4px;">Payment Details</div>
+              <div id="pd-subtitle" style="font-size:12px;color:var(--silver-dim);"></div>
+            </div>
+            <button class="btn-outline btn-sm" id="pd-open-order-btn">Open Associated Order</button>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px;">
+            <div style="border:1px solid var(--border);padding:14px;">
+              <div class="form-label" style="margin-bottom:8px;">Payment &amp; Gateway Info</div>
+              <div id="pd-info" style="font-size:12.5px;line-height:1.8;color:var(--silver);"></div>
+            </div>
+            <div style="border:1px solid var(--border);padding:14px;">
+              <div class="form-label" style="margin-bottom:8px;">Associated Order Summary</div>
+              <div id="pd-order-info" style="font-size:12.5px;line-height:1.8;color:var(--silver);"></div>
+            </div>
+          </div>
+          <div style="border:1px solid var(--border);padding:14px;margin-bottom:16px;">
+            <div class="form-label" style="margin-bottom:8px;">Refund Records (Full / Partial)</div>
+            <div id="pd-refunds-list" style="margin-bottom:14px;"></div>
+            <div id="pd-refund-form" style="display:none;border-top:1px solid var(--border);padding-top:12px;">
+              <div class="form-label" style="margin-bottom:8px;">Create Refund Record (Ledger Only — No Live Gateway Call)</div>
+              <div class="form-row-2">
+                <div class="form-row"><label class="form-label">Refund Amount (₹)</label><input class="form-input" id="pd-ref-amount" type="number" step="0.01"/></div>
+                <div class="form-row"><label class="form-label">Reason</label><input class="form-input" id="pd-ref-reason" placeholder="Customer cancellation / return"/></div>
+              </div>
+              <button class="btn btn-sm" onclick="submitAdminRefund()">Create Refund Record</button>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button class="btn-outline" onclick="closeModal('modal-payment-detail')">Close</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RETURNS & EXCHANGES PAGE (Unified read across returnRequests & historical returns) -->
       <div class="page" id="page-returns">
         <div class="page-title">Returns &amp; Exchanges</div>
-        <p style="font-size:13px;color:var(--silver-dim);margin-bottom:20px;line-height:1.7;">Customer return and exchange requests submitted from their order page. Contact the customer on WhatsApp to arrange pickup and resolution.</p>
+        <p style="font-size:13px;color:var(--silver-dim);margin-bottom:20px;line-height:1.7;">Unified view of customer return and exchange requests (preserving both historical <code>returns</code> and <code>returnRequests</code> records). Manage resolutions manually via WhatsApp/email.</p>
         <div class="section-hd">
-          <div class="section-title" id="returns-count">Pending Requests</div>
+          <div class="section-title" id="returns-count">Return Requests</div>
         </div>
         <div class="table-wrap">
           <table>
@@ -504,40 +770,16 @@ window._loadExtScript=function(src){
       <!-- REVIEWS PAGE -->
       <div class="page" id="page-reviews">
         <div class="page-title">Customer Reviews</div>
-
-        <!-- Overview Stats -->
         <div class="stats-row" id="rev-stats-row" style="margin-bottom:24px;">
-          <div class="stat-card">
-            <div class="stat-label">Total Reviews</div>
-            <div class="stat-value" id="rev-total">—</div>
-            <div class="stat-sub">all time</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">Average Rating</div>
-            <div class="stat-value" id="rev-avg" style="color:#c9a84c;">—</div>
-            <div class="stat-sub" id="rev-avg-stars">out of 5</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">Pending Approval</div>
-            <div class="stat-value" id="rev-pending">—</div>
-            <div class="stat-sub">awaiting review</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">Approved</div>
-            <div class="stat-value" id="rev-approved">—</div>
-            <div class="stat-sub">published</div>
-          </div>
+          <div class="stat-card"><div class="stat-label">Total Reviews</div><div class="stat-value" id="rev-total">—</div><div class="stat-sub">all time</div></div>
+          <div class="stat-card"><div class="stat-label">Average Rating</div><div class="stat-value" id="rev-avg" style="color:#c9a84c;">—</div><div class="stat-sub" id="rev-avg-stars">out of 5</div></div>
+          <div class="stat-card"><div class="stat-label">Pending Approval</div><div class="stat-value" id="rev-pending">—</div><div class="stat-sub">awaiting review</div></div>
+          <div class="stat-card"><div class="stat-label">Approved</div><div class="stat-value" id="rev-approved">—</div><div class="stat-sub">published</div></div>
         </div>
-
-        <!-- Star Distribution -->
         <div class="section-hd"><div class="section-title">Rating Distribution</div></div>
         <div id="rev-distribution" style="background:var(--surface);border:1px solid var(--border);padding:24px 28px;margin-bottom:28px;">
-          <div id="rev-dist-bars">
-            <div style="color:var(--text-dim);font-family:var(--fh);font-size:9px;letter-spacing:2px;">Loading...</div>
-          </div>
+          <div id="rev-dist-bars"><div style="color:var(--text-dim);font-family:var(--fh);font-size:9px;letter-spacing:2px;">Loading...</div></div>
         </div>
-
-        <!-- Reviews List -->
         <div class="section-hd">
           <div class="section-title" id="rev-list-title">All Reviews</div>
           <div style="display:flex;gap:8px;">
@@ -551,14 +793,14 @@ window._loadExtScript=function(src){
 
       <!-- SETTINGS PAGE -->
       <div class="page" id="page-settings">
-        <div class="page-title">Delivery Settings</div>
+        <div class="page-title">Delivery &amp; Business Settings</div>
 
         <div class="settings-section">
-          <div class="settings-section-title">Payment Methods</div>
+          <div class="settings-section-title">Payment &amp; Checkout Rules (Server-Enforced)</div>
           <div class="settings-row">
             <div class="settings-row-info">
-              <div class="settings-row-label">Online Payment</div>
-              <div class="settings-row-sub">UPI, cards, net banking via Razorpay</div>
+              <div class="settings-row-label">Online Payment Gateway (PayU — Integration Pending)</div>
+              <div class="settings-row-sub">Currency: INR · Gateway-independent architecture active · Made-to-order pieces require 100% advance payment</div>
             </div>
             <label class="toggle">
               <input type="checkbox" id="tog-online" checked disabled/>
@@ -568,35 +810,57 @@ window._loadExtScript=function(src){
           <div class="settings-row">
             <div class="settings-row-info">
               <div class="settings-row-label">Cash on Delivery (COD)</div>
-              <div class="settings-row-sub">Not available — online payment only</div>
+              <div class="settings-row-sub">Disabled storewide — online advance payment only</div>
             </div>
             <label class="toggle">
-              <input type="checkbox" id="tog-cod"/>
+              <input type="checkbox" id="tog-cod" disabled/>
               <span class="toggle-slider"></span>
             </label>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-row-label">Coupons &amp; Promotional Discounts</div>
+              <div class="settings-row-sub">Temporarily disabled for new orders (historical coupon records preserved)</div>
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-row-label">Founder Delivery (₹1,499 total)</div>
+              <div class="settings-row-sub" id="set-founder-status">Checking approved Kolkata PIN code list...</div>
+            </div>
           </div>
         </div>
 
         <div class="settings-section">
-          <div class="settings-section-title">Delivery Charge Rules</div>
+          <div class="settings-section-title">Authoritative Delivery Charge Rules (INR)</div>
           <div class="settings-field">
             <label class="settings-field-label">Free Delivery Above</label>
-            <div class="settings-field-desc">Orders at or above this amount get free delivery. Set to 0 to always charge.</div>
+            <div class="settings-field-desc">Merchandise totals at or above ₹2,999 receive free standard shipping.</div>
             <div class="settings-input-wrap">
               <span class="settings-input-prefix">₹</span>
-              <input class="settings-input" type="number" id="set-free-above" value="5000"/>
+              <input class="settings-input" type="number" id="set-free-above" value="2999" readonly/>
             </div>
           </div>
           <div class="settings-field" style="margin-top:24px;">
             <label class="settings-field-label">Standard Delivery Charge</label>
-            <div class="settings-field-desc">Charged when order is below the free delivery threshold.</div>
+            <div class="settings-field-desc">Applied below ₹2,999 (Founder Delivery replaces standard shipping when eligible).</div>
             <div class="settings-input-wrap">
               <span class="settings-input-prefix">₹</span>
-              <input class="settings-input" type="number" id="set-del-charge" value="300"/>
+              <input class="settings-input" type="number" id="set-del-charge" value="299" readonly/>
             </div>
           </div>
           <div class="settings-save-row">
-            <button class="btn" onclick="saveSettings()">Save Settings</button>
+            <button class="btn" onclick="saveSettings()">Sync Authoritative Settings to Firestore</button>
+          </div>
+        </div>
+
+        <div class="settings-section" style="max-width:960px;">
+          <div class="settings-section-title">Recent Admin Audit Log</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Timestamp</th><th>Admin</th><th>Action</th><th>Target</th><th>Summary</th></tr></thead>
+              <tbody id="audit-log-body"><tr class="empty-row"><td colspan="5">Loading audit trail...</td></tr></tbody>
+            </table>
           </div>
         </div>
       </div>
@@ -650,15 +914,25 @@ window._loadExtScript=function(src){
         </select>
       </div>
       <div class="form-row">
-        <label class="form-label">Status</label>
+        <label class="form-label">Fulfilment Status</label>
         <select class="form-input" id="o-status">
-          <option value="pending">Pending</option>
-          <option value="confirmed">Confirmed</option>
-          <option value="shipped">Shipped</option>
-          <option value="delivered">Delivered</option>
-          <option value="cancelled">Cancelled</option>
+          <option value="New Order">New Order</option>
+          <option value="Confirmed">Confirmed</option>
+          <option value="Processing">Processing</option>
+          <option value="Ready to Ship">Ready to Ship</option>
+          <option value="Shipped">Shipped</option>
+          <option value="Out for Delivery">Out for Delivery</option>
+          <option value="Delivered">Delivered</option>
+          <option value="Cancelled">Cancelled</option>
         </select>
       </div>
+    </div>
+    <div class="form-row">
+      <label class="form-label">Offline Payment Status</label>
+      <select class="form-input" id="o-paystatus">
+        <option value="Pending">Pending</option>
+        <option value="Paid">Paid</option>
+      </select>
     </div>
     <div class="form-row">
       <label class="form-label">Shipping Address</label>
@@ -670,59 +944,152 @@ window._loadExtScript=function(src){
     </div>
     <div class="modal-actions">
       <button class="btn-outline" onclick="closeModal('modal-add-order')">Cancel</button>
-      <button class="btn" onclick="saveOrder()">Save Order</button>
+      <button class="btn" onclick="saveOrder()">Save Offline Order</button>
     </div>
   </div>
 </div>
 
-<!-- EDIT ORDER STATUS MODAL -->
+<!-- COMPLETE ORDER DETAIL & MANUAL FULFILMENT MODAL -->
 <div class="modal-ov" id="modal-edit-order">
-  <div class="modal-box">
-    <div class="modal-title">Update Order</div>
+  <div class="modal-box" style="max-width:860px;max-height:90vh;overflow-y:auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;border-bottom:1px solid var(--border);padding-bottom:12px;">
+      <div>
+        <div class="modal-title" style="margin-bottom:4px;" id="od-title">Order Details</div>
+        <div style="font-size:12px;color:var(--silver-dim);" id="od-subtitle">—</div>
+      </div>
+      <button class="btn-outline btn-sm" onclick="closeModal('modal-edit-order')">Close</button>
+    </div>
     <input type="hidden" id="edit-order-id"/>
-    <div class="form-row">
-      <label class="form-label">Customer</label>
-      <input class="form-input" id="edit-o-name" readonly style="opacity:.5;"/>
+
+    <!-- Customer & Address -->
+    <div class="form-row-2" style="gap:16px;margin-bottom:16px;">
+      <div style="background:var(--surface2);border:1px solid var(--border);padding:14px;">
+        <div class="form-label" style="margin-bottom:8px;">Customer Information</div>
+        <div id="od-customer-info" style="font-size:13px;line-height:1.7;color:var(--white);">—</div>
+      </div>
+      <div style="background:var(--surface2);border:1px solid var(--border);padding:14px;">
+        <div class="form-label" style="margin-bottom:8px;">Address Information</div>
+        <div id="od-address-info" style="font-size:13px;line-height:1.7;color:var(--white);">—</div>
+      </div>
     </div>
-    <div class="form-row">
-      <label class="form-label">Item</label>
-      <input class="form-input" id="edit-o-item" readonly style="opacity:.5;"/>
+
+    <!-- Products Snapshot -->
+    <div style="background:var(--surface2);border:1px solid var(--border);padding:14px;margin-bottom:16px;">
+      <div class="form-label" style="margin-bottom:8px;">Product Snapshot (Order Time)</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Product</th><th>Product ID</th><th>Variant / Size</th><th>Qty</th><th>Unit Price</th><th>Subtotal</th></tr></thead>
+          <tbody id="od-items-body"></tbody>
+        </table>
+      </div>
     </div>
-    <div class="form-row">
-      <label class="form-label">Status</label>
-      <select class="form-input" id="edit-o-status">
-        <option value="pending">Pending</option>
-        <option value="confirmed">Confirmed</option>
-        <option value="shipped">Shipped</option>
-        <option value="delivered">Delivered</option>
-        <option value="cancelled">Cancelled</option>
-      </select>
+
+    <!-- Financial & Payment -->
+    <div style="background:var(--surface2);border:1px solid var(--border);padding:14px;margin-bottom:16px;">
+      <div class="form-label" style="margin-bottom:8px;">Financial &amp; Payment Details (INR)</div>
+      <div id="od-finance-info" style="font-size:13px;line-height:1.8;color:var(--white);">—</div>
+      <div id="od-offline-pay-box" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);">
+        <div class="form-row-2">
+          <div class="form-row" style="margin-bottom:0;">
+            <label class="form-label">Manual Offline Payment Status</label>
+            <select class="form-input" id="edit-o-paystatus">
+              <option value="Pending">Pending</option>
+              <option value="Paid">Paid</option>
+              <option value="Failed">Failed</option>
+              <option value="Refunded">Refunded</option>
+            </select>
+          </div>
+          <div class="form-row" style="margin-bottom:0;">
+            <label class="form-label">Offline Payment Reference</label>
+            <input class="form-input" id="edit-o-payref" placeholder="Cash / UPI ref"/>
+          </div>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:var(--silver-dim);cursor:pointer;">
+          <input type="checkbox" id="edit-o-confirm-offline-pay"/> Confirm manual offline payment verification (offline orders only)
+        </label>
+      </div>
     </div>
-    <div class="form-row">
-      <label class="form-label">Razorpay Payment Link (optional)</label>
-      <input class="form-input" id="edit-o-paylink" placeholder="https://rzp.io/..."/>
+
+    <!-- Manual Fulfilment & Delivery Controls -->
+    <div style="background:var(--surface2);border:1px solid var(--border);padding:14px;margin-bottom:16px;">
+      <div class="form-label" style="margin-bottom:10px;">Manual Fulfilment &amp; Delivery Management</div>
+      <div class="form-row-2">
+        <div class="form-row">
+          <label class="form-label">Fulfilment Status</label>
+          <select class="form-input" id="edit-o-status">
+            <option value="New Order">New Order</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Processing">Processing</option>
+            <option value="Ready to Ship">Ready to Ship</option>
+            <option value="Shipped">Shipped</option>
+            <option value="Out for Delivery">Out for Delivery</option>
+            <option value="Delivered">Delivered</option>
+            <option value="Cancelled">Cancelled</option>
+            <option value="Return Requested">Return Requested</option>
+            <option value="Returned">Returned</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Status Change Note (Optional Audit Note)</label>
+          <input class="form-input" id="edit-o-statusnote" placeholder="e.g. Packed and handed to courier"/>
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-row">
+          <label class="form-label">Courier Name (Manual)</label>
+          <select class="form-input" id="edit-o-courier">
+            <option value="">— Select Courier —</option>
+            <option value="delhivery">Delhivery</option>
+            <option value="bluedart">BlueDart</option>
+            <option value="indiapost">India Post</option>
+            <option value="dtdc">DTDC</option>
+            <option value="ekart">Ekart</option>
+            <option value="xpressbees">XpressBees</option>
+            <option value="founder">Founder Personal Delivery</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Tracking / AWB Number (Manual)</label>
+          <input class="form-input" id="edit-o-tracking" placeholder="e.g. 1234567890"/>
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-row">
+          <label class="form-label">Dispatch Date</label>
+          <input class="form-input" type="date" id="edit-o-dispatch"/>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Estimated Delivery Date</label>
+          <input class="form-input" type="date" id="edit-o-eta"/>
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-row">
+          <label class="form-label">Delivery Notes</label>
+          <textarea class="form-input" id="edit-o-delnotes" rows="2" placeholder="Delivery instructions / remarks"></textarea>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Internal Admin Notes (Hidden from Customer)</label>
+          <textarea class="form-input" id="edit-o-adminnotes" rows="2" placeholder="Internal team notes"></textarea>
+        </div>
+      </div>
+      <div class="modal-actions" style="margin-top:8px;">
+        <button class="btn-outline" onclick="generateInvoice(document.getElementById('edit-order-id').value)">Print Invoice</button>
+        <button class="btn" id="od-save-btn" onclick="updateOrder()">Save Fulfilment Update</button>
+      </div>
     </div>
-    <div class="form-row">
-      <label class="form-label">Courier (optional)</label>
-      <select class="form-input" id="edit-o-courier">
-        <option value="">— Select Courier —</option>
-        <option value="delhivery">Delhivery</option>
-        <option value="bluedart">BlueDart</option>
-        <option value="indiapost">India Post</option>
-        <option value="dtdc">DTDC</option>
-        <option value="shiprocket">Shiprocket</option>
-        <option value="ekart">Ekart</option>
-        <option value="xpressbees">XpressBees</option>
-        <option value="other">Other</option>
-      </select>
-    </div>
-    <div class="form-row">
-      <label class="form-label">Tracking Number (AWB)</label>
-      <input class="form-input" id="edit-o-tracking" placeholder="e.g. 1234567890"/>
-    </div>
-    <div class="modal-actions">
-      <button class="btn-outline" onclick="closeModal('modal-edit-order')">Cancel</button>
-      <button class="btn" onclick="updateOrder()">Update</button>
+
+    <!-- Order History & Linked Returns -->
+    <div class="form-row-2" style="gap:16px;">
+      <div style="background:var(--surface2);border:1px solid var(--border);padding:14px;">
+        <div class="form-label" style="margin-bottom:8px;">Fulfilment Status History</div>
+        <div id="od-history-list" style="font-size:12.5px;line-height:1.7;color:var(--silver-dim);max-height:220px;overflow-y:auto;">—</div>
+      </div>
+      <div style="background:var(--surface2);border:1px solid var(--border);padding:14px;">
+        <div class="form-label" style="margin-bottom:8px;">Customer Instructions &amp; Returns</div>
+        <div id="od-returns-list" style="font-size:12.5px;line-height:1.7;color:var(--silver-dim);max-height:220px;overflow-y:auto;">—</div>
+      </div>
     </div>
   </div>
 </div>
@@ -884,52 +1251,6 @@ window._loadExtScript=function(src){
   </div>
 </div>
 
-<!-- ADD COUPON MODAL -->
-<div class="modal-ov" id="modal-add-coupon">
-  <div class="modal-box">
-    <div class="modal-title" id="coupon-modal-title">New Offer / Coupon</div>
-    <input type="hidden" id="c-id"/>
-    <div class="form-row">
-      <label class="form-label">Coupon Code</label>
-      <input class="form-input" id="c-code" placeholder="e.g. ANSH20" style="text-transform:uppercase;"/>
-    </div>
-    <div class="form-row-2">
-      <div class="form-row">
-        <label class="form-label">Discount Type</label>
-        <select class="form-input" id="c-type">
-          <option value="percent">Percentage (%)</option>
-          <option value="fixed">Fixed Amount (₹)</option>
-        </select>
-      </div>
-      <div class="form-row">
-        <label class="form-label">Discount Value</label>
-        <input class="form-input" id="c-value" type="number" placeholder="e.g. 10 or 200"/>
-      </div>
-    </div>
-    <div class="form-row-2">
-      <div class="form-row">
-        <label class="form-label">Min Order Value (₹)</label>
-        <input class="form-input" id="c-minorder" type="number" placeholder="0 = no minimum"/>
-      </div>
-      <div class="form-row">
-        <label class="form-label">Expiry Date</label>
-        <input class="form-input" id="c-expiry" type="date"/>
-      </div>
-    </div>
-    <div class="form-row">
-      <label class="form-label">Status</label>
-      <select class="form-input" id="c-status">
-        <option value="active">Active</option>
-        <option value="inactive">Inactive</option>
-      </select>
-    </div>
-    <div class="modal-actions">
-      <button class="btn-outline" onclick="closeModal('modal-add-coupon')">Cancel</button>
-      <button class="btn" onclick="saveCoupon()">Save</button>
-    </div>
-  </div>
-</div>
-
 <!-- TOAST -->
 <div class="toast" id="toast"></div>
 
@@ -956,43 +1277,124 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-// ── AUTH ──
+// ── HELPERS ──
+function escHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+async function adminFetch(url, options = {}) {
+  const user = auth.currentUser;
+  if (!user) throw new Error('Not signed in');
+  const token = await user.getIdToken();
+  const headers = { ...(options.headers || {}), Authorization: 'Bearer ' + token };
+  if (options.body && !headers['Content-Type']) {
+    headers['Content-Type'] = 'application/json';
+  }
+  const res = await fetch(url, { ...options, headers });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data.message || data.error || `Request failed (${res.status})`);
+  }
+  return data;
+}
+
+let activeUnsubs = [];
+function detachRealtimeListeners() {
+  activeUnsubs.forEach(u => { try { if (typeof u === 'function') u(); } catch(_) {} });
+  activeUnsubs = [];
+}
+
+// ── AUTH (Custom Claim admin: true verified on ID token & backend APIs) ──
 window.doLogin = async function() {
   const email = document.getElementById('loginEmail').value.trim();
   const pass  = document.getElementById('loginPassword').value;
   const err   = document.getElementById('loginErr');
   err.textContent = '';
   try {
-    await signInWithEmailAndPassword(auth, email, pass);
+    const cred = await signInWithEmailAndPassword(auth, email, pass);
+    const tok = await cred.user.getIdTokenResult(true);
+    if (tok?.claims?.admin !== true) {
+      err.textContent = 'Access denied: admin custom claim (admin: true) is required for this portal.';
+      const sw = document.getElementById('switchAcctBtn');
+      if (sw) sw.style.display = 'block';
+    }
   } catch(e) {
     err.textContent = 'Invalid email or password.';
   }
 };
 
 window.doLogout = async function() {
+  detachRealtimeListeners();
   await signOut(auth);
 };
 
-onAuthStateChanged(auth, user => {
-  if(user) {
-    document.getElementById('login-screen').style.display = 'none';
-    document.getElementById('app').style.display = 'block';
-    document.getElementById('adminEmail').textContent = user.email;
-    startRealtimeListeners();
-    loadSettings();
-  } else {
+onAuthStateChanged(auth, async user => {
+  const err = document.getElementById('loginErr');
+  const sw  = document.getElementById('switchAcctBtn');
+  if (!user) {
+    detachRealtimeListeners();
     document.getElementById('login-screen').style.display = 'flex';
     document.getElementById('app').style.display = 'none';
+    if (sw) sw.style.display = 'none';
+    return;
   }
+
+  let isAdmin = false;
+  try {
+    const tokenResult = await user.getIdTokenResult(true);
+    isAdmin = tokenResult?.claims?.admin === true;
+  } catch(_) {
+    isAdmin = false;
+  }
+
+  if (!isAdmin) {
+    detachRealtimeListeners();
+    document.getElementById('login-screen').style.display = 'flex';
+    document.getElementById('app').style.display = 'none';
+    if (err) err.textContent = `Signed in as ${user.email || 'user'}, which does not have administrator privileges (admin: true claim missing).`;
+    if (sw) sw.style.display = 'block';
+    return;
+  }
+
+  if (err) err.textContent = '';
+  if (sw) sw.style.display = 'none';
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  document.getElementById('adminEmail').textContent = user.email || '';
+  initAdminPortal();
 });
+
+async function initAdminPortal() {
+  startRealtimeListeners();
+  await Promise.allSettled([
+    loadAdminOrders(1),
+    loadAdminPayments(1),
+    loadAdminProducts(),
+    loadAdminCustomers(),
+    loadAdminReturns(),
+    loadSettings()
+  ]);
+}
 
 // ── NAVIGATION ──
 window.showPage = function(name) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-  document.getElementById('page-' + name).classList.add('active');
-  event.currentTarget.classList.add('active');
-  if(name === 'analytics') loadAnalytics(analyticsDays);
+  const targetPage = document.getElementById('page-' + name);
+  if (targetPage) targetPage.classList.add('active');
+  if (typeof event !== 'undefined' && event?.currentTarget) {
+    event.currentTarget.classList.add('active');
+  }
+  if (name === 'analytics') loadAnalytics(analyticsDays);
+  if (name === 'orders') loadAdminOrders(currentOrderPage);
+  if (name === 'payments') loadAdminPayments(currentPaymentPage);
+  if (name === 'returns') loadAdminReturns();
+  if (name === 'settings') loadSettings();
 };
 
 // ── TOAST ──
@@ -1010,123 +1412,98 @@ window.closeModal = function(id) {
 
 // ── FORMAT ──
 function fmtDate(ts) {
-  if(!ts) return '—';
+  if (!ts) return '—';
   const d = ts.toDate ? ts.toDate() : new Date(ts);
-  return d.toLocaleDateString('en-IN', {day:'2-digit',month:'short',year:'numeric'});
+  return isNaN(d.getTime()) ? '—' : d.toLocaleDateString('en-IN', {day:'2-digit',month:'short',year:'numeric'});
+}
+function fmtDateTime(ts) {
+  if (!ts) return '—';
+  const d = ts.toDate ? ts.toDate() : new Date(ts);
+  return isNaN(d.getTime()) ? '—' : d.toLocaleString('en-IN', {day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+}
+function normFulfilment(s) {
+  const map = {
+    pending: 'New Order',
+    'new order': 'New Order',
+    confirmed: 'Confirmed',
+    processing: 'Processing',
+    'ready to ship': 'Ready to Ship',
+    shipped: 'Shipped',
+    'out for delivery': 'Out for Delivery',
+    delivered: 'Delivered',
+    cancelled: 'Cancelled',
+    'return requested': 'Return Requested',
+    returned: 'Returned'
+  };
+  const key = String(s || 'New Order').trim().toLowerCase();
+  return map[key] || s || 'New Order';
 }
 function fmtStatus(s) {
-  const map = {pending:'badge-pending',confirmed:'badge-confirmed',shipped:'badge-shipped',delivered:'badge-delivered',cancelled:'badge-cancelled'};
-  return `<span class="badge ${map[s]||'badge-pending'}">${s||'pending'}</span>`;
+  const label = normFulfilment(s);
+  const clsMap = {
+    'New Order': 'badge-pending',
+    'Confirmed': 'badge-confirmed',
+    'Processing': 'badge-confirmed',
+    'Ready to Ship': 'badge-confirmed',
+    'Shipped': 'badge-shipped',
+    'Out for Delivery': 'badge-shipped',
+    'Delivered': 'badge-delivered',
+    'Cancelled': 'badge-cancelled',
+    'Return Requested': 'badge-pending',
+    'Returned': 'badge-cancelled'
+  };
+  return `<span class="badge ${clsMap[label] || 'badge-pending'}">${escHtml(label)}</span>`;
+}
+function fmtPayStatus(s) {
+  const val = String(s || 'Pending').trim();
+  const low = val.toLowerCase();
+  if (low === 'paid') return '<span style="color:var(--green);font-size:10px;display:block;margin-top:4px;">✓ Paid</span>';
+  if (low === 'failed') return '<span style="color:var(--red);font-size:10px;display:block;margin-top:4px;">✕ Failed</span>';
+  if (low === 'refunded') return '<span style="color:#c9a84c;font-size:10px;display:block;margin-top:4px;">↺ Refunded</span>';
+  return '<span style="color:var(--silver-dim);font-size:10px;display:block;margin-top:4px;">Pending</span>';
 }
 
-// ── REAL-TIME LISTENERS ──
+// ── REAL-TIME LISTENERS (Enquiries & Reviews only; privileged collections use /api/admin/*) ──
 function startRealtimeListeners() {
-  // Orders — real-time
-  onSnapshot(query(collection(db,'orders'), orderBy('createdAt','desc')), snap => {
-    allOrders = snap.docs.map(d => ({id:d.id,...d.data()}));
-    renderOrders(allOrders);
-    updateDashboardStats();
-  });
-
-  // Products — real-time
-  onSnapshot(collection(db,'products'), snap => {
-    allProducts = snap.docs.map(d => ({id:d.id,...d.data()}));
-    renderProducts(allProducts);
-    document.getElementById('stat-products').textContent = allProducts.length;
-  });
-
-  // Customers — real-time
-  onSnapshot(collection(db,'customers'), snap => {
-    const customers = snap.docs.map(d => ({id:d.id,...d.data()}));
-    document.getElementById('stat-customers').textContent = customers.length;
-    if(document.getElementById('customers-count')) document.getElementById('customers-count').textContent = `${customers.length} Customer${customers.length!==1?'s':''}`;
-    renderCustomersData(customers);
-  });
-
-  // Coupons — real-time
-  onSnapshot(collection(db,'coupons'), snap => {
-    allCoupons = snap.docs.map(d => ({id:d.id,...d.data()}));
-    renderCoupons(allCoupons);
-  });
-
-  // Enquiries — real-time
-  onSnapshot(query(collection(db,'enquiries'), orderBy('createdAt','desc')), snap => {
-    allEnquiries = snap.docs.map(d => ({id:d.id,...d.data()}));
-    renderEnquiries(allEnquiries);
-    const newCount = allEnquiries.filter(eq => (eq.status||'new') === 'new').length;
-    document.getElementById('stat-enquiries').textContent = newCount;
-    const badge = document.getElementById('enq-badge');
-    if(newCount > 0){ badge.textContent = newCount; badge.style.display = 'inline'; }
-    else { badge.style.display = 'none'; }
-  });
-
-  // Reviews — real-time
-  startReviewsListener();
-
-  // PIN Resets — real-time
-  onSnapshot(query(collection(db,'pinResets'), orderBy('requestedAt','desc')), snap => {
-    const resets = snap.docs.map(d => ({id:d.id,...d.data()}));
-    renderPinResets(resets);
-    const pending = resets.filter(r => r.status === 'pending').length;
-    const badge = document.getElementById('pinreset-badge');
-    if(pending > 0){ badge.textContent = pending; badge.style.display = 'inline'; }
-    else badge.style.display = 'none';
-  });
-
-  // Returns & Exchanges — real-time
-  onSnapshot(query(collection(db,'returnRequests'), orderBy('createdAt','desc')), snap => {
-    const requests = snap.docs.map(d => ({id:d.id,...d.data()}));
-    renderReturnRequests(requests);
-    const pending = requests.filter(r => r.status === 'pending').length;
-    const badge = document.getElementById('returns-badge');
-    if(pending > 0){ badge.textContent = pending; badge.style.display = 'inline'; }
-    else badge.style.display = 'none';
-  });
-}
-
-function renderPinResets(resets) {
-  const tbody = document.getElementById('pinresets-body');
-  if(!tbody) return;
-  const count = document.getElementById('pinresets-count');
-  const pending = resets.filter(r => r.status === 'pending').length;
-  if(count) count.textContent = pending + ' Pending' + (resets.length > pending ? ' / ' + resets.length + ' Total' : '');
-  if(!resets.length){ tbody.innerHTML = '<tr class="empty-row"><td colspan="6">No reset requests yet.</td></tr>'; return; }
-  tbody.innerHTML = resets.map(r => {
-    const phone = (r.phone||'').replace(/\D/g,'');
-    const waNum = phone.startsWith('91') ? phone : phone ? '91' + phone : '';
-    const code = r.resetCode || '——';
-    const codeDisplay = r.status === 'pending'
-      ? `<span style="font-family:'Cinzel',serif;font-size:18px;letter-spacing:4px;color:#f5f5f5;font-weight:600;">${code}</span>`
-      : `<span style="font-family:'Cinzel',serif;font-size:15px;letter-spacing:3px;color:var(--silver-dim);">${code}</span>`;
-    const waMsg = encodeURIComponent('Hi ' + (r.name||'there') + ', your House of Ansh PIN reset code is: *' + code + '*. Go to houseofansh.in, click Sign In → Forgot PIN? → I have my code, and enter this code. It expires in 15 minutes.');
-    const waBtn = waNum ? `<a href="https://wa.me/${waNum}?text=${waMsg}" target="_blank" class="btn-icon" style="color:#25d366;border-color:#25d36644;" onclick="markResetSent('${r.id}')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px;flex-shrink:0;"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z"/></svg>WhatsApp Code</a>` : '<span style="font-size:11px;color:var(--silver-dim);">No phone on file</span>';
-    const statusBadge = r.status === 'pending'
-      ? '<span class="badge badge-pending">Pending</span>'
-      : r.status === 'sent' ? '<span class="badge badge-confirmed">Sent</span>'
-      : '<span class="badge badge-delivered">Used</span>';
-    return `<tr>
-      <td>${r.name||'—'}</td>
-      <td style="font-size:11px;">${r.phone||'—'}</td>
-      <td style="font-size:11px;">${r.requestedAt ? fmtDate(r.requestedAt) : '—'}</td>
-      <td>${codeDisplay}</td>
-      <td>${statusBadge}</td>
-      <td style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">${waBtn}</td>
-    </tr>`;
-  }).join('');
-}
-
-window.markResetSent = async function(id) {
+  detachRealtimeListeners();
   try {
-    await updateDoc(doc(db, 'pinResets', id), { status: 'sent' });
-    toast('Marked as sent.');
-  } catch(e) { toast('Error: ' + e.message); }
-};
+    const unsubEnq = onSnapshot(query(collection(db,'enquiries'), orderBy('createdAt','desc')), snap => {
+      allEnquiries = snap.docs.map(d => ({id:d.id,...d.data()}));
+      renderEnquiries(allEnquiries);
+      const newCount = allEnquiries.filter(eq => (eq.status||'new') === 'new').length;
+      document.getElementById('stat-enquiries').textContent = newCount;
+      const badge = document.getElementById('enq-badge');
+      if(newCount > 0){ badge.textContent = newCount; badge.style.display = 'inline'; }
+      else { badge.style.display = 'none'; }
+    });
+    activeUnsubs.push(unsubEnq);
+  } catch(_) {}
+  startReviewsListener();
+}
+
+// ── RETURNS & EXCHANGES (Unified via /api/admin/returns) ──
+let allReturns = [];
+async function loadAdminReturns() {
+  try {
+    const data = await adminFetch('/api/admin/returns');
+    allReturns = data.returns || [];
+    renderReturnRequests(allReturns);
+    const pending = allReturns.filter(r => (r.status || 'pending') === 'pending').length;
+    const badge = document.getElementById('returns-badge');
+    if (badge) {
+      if (pending > 0) { badge.textContent = pending; badge.style.display = 'inline'; }
+      else badge.style.display = 'none';
+    }
+  } catch(e) {
+    renderReturnRequests([]);
+  }
+}
 
 function renderReturnRequests(requests) {
   const tbody = document.getElementById('returns-body');
   if(!tbody) return;
   const count = document.getElementById('returns-count');
-  const pending = requests.filter(r => r.status === 'pending').length;
+  const pending = requests.filter(r => (r.status || 'pending') === 'pending').length;
   if(count) count.textContent = pending + ' Pending' + (requests.length > pending ? ' / ' + requests.length + ' Total' : '');
   if(!requests.length){ tbody.innerHTML = '<tr class="empty-row"><td colspan="9">No requests yet.</td></tr>'; return; }
   tbody.innerHTML = requests.map(r => {
@@ -1134,6 +1511,7 @@ function renderReturnRequests(requests) {
     const waNum = phone.startsWith('91') ? phone : phone ? '91'+phone : '';
     const typeLabel = r.type === 'exchange' ? 'Exchange' : 'Return';
     const typeColor = r.type === 'exchange' ? '#5b9bd5' : '#e08080';
+    const srcTag = r.sourceCollection === 'returns' ? '<br/><span style="font-size:9px;color:var(--text-dim);">legacy returns</span>' : '';
     const waMsg = encodeURIComponent(
       'Hi ' + (r.name||'there') + ', we received your ' + typeLabel.toLowerCase() + ' request for order #' + (r.orderDisplayId||'') +
       ' (' + (r.item||'') + '). Our team will get back to you shortly with the next steps.'
@@ -1148,20 +1526,22 @@ function renderReturnRequests(requests) {
       rejected:  '<span class="badge" style="color:#e05555;border-color:#e0555555;background:#e0555510;">Rejected</span>',
       completed: '<span class="badge badge-delivered">Completed</span>'
     }[r.status] || '<span class="badge badge-pending">Pending</span>';
-    const actionBtns = r.status === 'pending'
-      ? `<button class="btn-icon btn-sm" onclick="updateReturnStatus('${r.id}','in_review')">In Review</button>
-         <button class="btn-icon btn-sm" onclick="updateReturnStatus('${r.id}','approved')">Approve</button>
-         <button class="btn-icon btn-sm" onclick="updateReturnStatus('${r.id}','rejected')" style="color:#e05555;border-color:#e0555544;">Reject</button>`
-      : r.status === 'in_review' || r.status === 'approved'
-      ? `<button class="btn-icon btn-sm" onclick="updateReturnStatus('${r.id}','completed')">Mark Done</button>`
+    const srcCol = escHtml(r.sourceCollection || 'returnRequests');
+    const safeId = escHtml(r.id);
+    const actionBtns = (r.status || 'pending') === 'pending'
+      ? `<button class="btn-icon btn-sm" onclick="updateReturnStatus('${safeId}','in_review','${srcCol}')">In Review</button>
+         <button class="btn-icon btn-sm" onclick="updateReturnStatus('${safeId}','approved','${srcCol}')">Approve</button>
+         <button class="btn-icon btn-sm" onclick="updateReturnStatus('${safeId}','rejected','${srcCol}')" style="color:#e05555;border-color:#e0555544;">Reject</button>`
+      : (r.status === 'in_review' || r.status === 'approved')
+      ? `<button class="btn-icon btn-sm" onclick="updateReturnStatus('${safeId}','completed','${srcCol}')">Mark Done</button>`
       : '';
     return `<tr>
-      <td>${r.name||'—'}</td>
-      <td>${r.phone||'—'}</td>
-      <td style="font-family:var(--fh);font-size:11px;letter-spacing:1px;">#${r.orderDisplayId||'—'}</td>
-      <td style="font-size:12px;max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.item||'—'}</td>
+      <td>${escHtml(r.name||'—')}</td>
+      <td>${escHtml(r.phone||'—')}</td>
+      <td style="font-family:var(--fh);font-size:11px;letter-spacing:1px;">#${escHtml(r.orderDisplayId||'—')}${srcTag}</td>
+      <td style="font-size:12px;max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(r.item||'—')}</td>
       <td><span style="font-family:var(--fh);font-size:10px;letter-spacing:1px;color:${typeColor};">${typeLabel}</span></td>
-      <td style="font-size:12px;">${r.reason||'—'}${r.notes?'<br><span style="color:var(--silver-dim);font-size:11px;">'+r.notes+'</span>':''}</td>
+      <td style="font-size:12px;">${escHtml(r.reason||'—')}${r.notes?'<br><span style="color:var(--silver-dim);font-size:11px;">'+escHtml(r.notes)+'</span>':''}</td>
       <td style="font-size:11px;">${r.createdAt ? fmtDate(r.createdAt) : '—'}</td>
       <td>${statusBadge}</td>
       <td style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">${waBtn}${actionBtns}</td>
@@ -1169,232 +1549,944 @@ function renderReturnRequests(requests) {
   }).join('');
 }
 
-window.updateReturnStatus = async function(id, status) {
+window.updateReturnStatus = async function(id, status, sourceCollection = 'returnRequests') {
   try {
-    await updateDoc(doc(db,'returnRequests',id), { status });
-    toast('Request updated.');
+    await adminFetch('/api/admin/returns', {
+      method: 'PATCH',
+      body: JSON.stringify({ id, status, sourceCollection })
+    });
+    toast('Return request updated.');
+    await Promise.allSettled([loadAdminReturns(), loadAdminOrders(currentOrderPage)]);
   } catch(e) { toast('Error: ' + e.message); }
 };
 
-function updateDashboardStats() {
+function updateDashboardStats(summary, ordersList) {
+  const s = summary || {};
   const today    = new Date(); today.setHours(0,0,0,0);
-  const active   = allOrders.filter(o => o.status !== 'cancelled');
-  const todayOrd = allOrders.filter(o => {
-    const d = o.createdAt?.toDate ? o.createdAt.toDate() : new Date(o.createdAt||0);
+  const recentSrc = ordersList || allOrders;
+  const active   = recentSrc.filter(o => normFulfilment(o.fulfilmentStatus || o.status) !== 'Cancelled');
+  const todayOrd = recentSrc.filter(o => {
+    const src = o.createdAtIso || o.createdAt;
+    const d = src?.toDate ? src.toDate() : new Date(src||0);
     return d >= today;
   });
-  const pending   = allOrders.filter(o => o.status === 'pending').length;
-  const unpaid    = allOrders.filter(o => (o.paymentStatus||'unpaid') === 'unpaid' && o.status !== 'cancelled').length;
-  const founder   = allOrders.filter(o => o.founderDelivery === true).length;
-  const revenue   = active.reduce((s,o) => s+(Number(o.totalAmount||o.amount)||0), 0);
-  const cost      = active.reduce((s,o) => s+(Number(o.cost)||0), 0);
-  const profit    = revenue - cost;
-  const avg       = active.length ? Math.round(revenue/active.length) : 0;
+  const totalOrders = s.totalOrders ?? recentSrc.length;
+  const revenue     = s.revenue ?? active.reduce((acc,o) => acc+(Number(o.totalAmount||o.amount)||0), 0);
+  const cost        = s.cost ?? active.reduce((acc,o) => acc+(Number(o.cost)||0), 0);
+  const profit      = s.profit ?? (revenue - cost);
+  const activeCount = Math.max(0, totalOrders - (s.statusCounts?.Cancelled || 0));
+  const avg         = activeCount ? Math.round(revenue / activeCount) : 0;
+  const newCount    = s.statusCounts?.['New Order'] ?? recentSrc.filter(o => normFulfilment(o.fulfilmentStatus||o.status)==='New Order').length;
+  const unpaid      = s.pendingPayments ?? recentSrc.filter(o => String(o.paymentStatus||'Pending').toLowerCase()!=='paid' && normFulfilment(o.fulfilmentStatus||o.status)!=='Cancelled').length;
+  const founder     = s.founderCount ?? recentSrc.filter(o => o.founderDelivery === true).length;
 
-  document.getElementById('stat-orders').textContent  = allOrders.length;
+  document.getElementById('stat-orders').textContent  = totalOrders;
   document.getElementById('stat-today').textContent   = todayOrd.length;
-  document.getElementById('stat-revenue').textContent = '₹'+revenue.toLocaleString('en-IN');
-  document.getElementById('stat-avg').textContent     = '₹'+avg.toLocaleString('en-IN');
-  document.getElementById('stat-pending').textContent = pending;
+  document.getElementById('stat-revenue').textContent = '₹'+Number(revenue).toLocaleString('en-IN');
+  document.getElementById('stat-avg').textContent     = '₹'+Number(avg).toLocaleString('en-IN');
+  document.getElementById('stat-pending').textContent = newCount;
   document.getElementById('stat-unpaid').textContent  = unpaid;
   document.getElementById('stat-founder').textContent = founder;
-  document.getElementById('stat-cost').textContent    = '₹'+cost.toLocaleString('en-IN');
-  document.getElementById('stat-profit').textContent  = '₹'+profit.toLocaleString('en-IN');
+  document.getElementById('stat-cost').textContent    = '₹'+Number(cost).toLocaleString('en-IN');
+  document.getElementById('stat-profit').textContent  = '₹'+Number(profit).toLocaleString('en-IN');
   document.getElementById('stat-profit').style.color  = profit >= 0 ? 'var(--green)' : 'var(--red)';
 
-  const recent = allOrders.slice(0,8);
+  const counts = s.statusCounts || {};
+  const mapCard = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val ?? 0; };
+  mapCard('ord-st-total', s.totalOrders ?? totalOrders);
+  mapCard('ord-st-new', counts['New Order'] || 0);
+  mapCard('ord-st-confirmed', counts['Confirmed'] || 0);
+  mapCard('ord-st-processing', counts['Processing'] || 0);
+  mapCard('ord-st-ready', counts['Ready to Ship'] || 0);
+  mapCard('ord-st-shipped', (counts['Shipped'] || 0) + (counts['Out for Delivery'] || 0));
+  mapCard('ord-st-delivered', counts['Delivered'] || 0);
+  mapCard('ord-st-cancelled', counts['Cancelled'] || 0);
+  mapCard('ord-st-retreq', counts['Return Requested'] || 0);
+  mapCard('ord-st-returns', s.returnRequestsCount ?? allReturns.length);
+
+  const recent = recentSrc.slice(0,8);
   const tbody  = document.getElementById('recent-orders-body');
   if(!recent.length){ tbody.innerHTML='<tr class="empty-row"><td colspan="7">No orders yet</td></tr>'; return; }
   tbody.innerHTML = recent.map(o => {
-    const isPaid = (o.paymentStatus||'unpaid') === 'paid';
     const isFounder = o.founderDelivery === true;
     return `<tr>
-      <td style="font-size:11px;color:var(--silver-dim)">#${o.id.slice(-6).toUpperCase()}<br/><span style="font-size:9px;color:var(--text-dim)">${o.source==='offline'?'Offline':'Online'}</span></td>
-      <td>${o.customerName||'—'}<br/><span style="font-size:10px;color:var(--text-dim)">${o.phone||''}</span></td>
-      <td>${o.item||'—'}${isFounder?'<br/><span style="font-size:9px;color:#c9a84c;letter-spacing:1px;">★ Founder Delivery</span>':''}</td>
-      <td>₹${(o.totalAmount||o.amount||0).toLocaleString('en-IN')}</td>
-      <td>${isPaid?'<span style="color:var(--green);font-size:10px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-1px;margin-right:3px;"><path d="M20 6L9 17l-5-5"/></svg>Paid</span>':'<span style="color:var(--red);font-size:10px;">Unpaid</span>'}</td>
-      <td>${fmtStatus(o.status)}</td>
-      <td style="font-size:11px;color:var(--silver-dim)">${fmtDate(o.createdAt)}</td>
+      <td style="font-size:11px;color:var(--silver-dim)">#${escHtml(o.displayId || o.id.slice(-8).toUpperCase())}<br/><span style="font-size:9px;color:var(--text-dim)">${o.source==='offline'?'Offline':'Online'}</span></td>
+      <td>${escHtml(o.customerName||'—')}<br/><span style="font-size:10px;color:var(--text-dim)">${escHtml(o.phone||'')}</span></td>
+      <td>${escHtml(o.item||'—')}${isFounder?'<br/><span style="font-size:9px;color:#c9a84c;letter-spacing:1px;">★ Founder Delivery</span>':''}</td>
+      <td>₹${Number(o.totalAmount||o.amount||0).toLocaleString('en-IN')}</td>
+      <td>${fmtPayStatus(o.paymentStatus)}</td>
+      <td>${fmtStatus(o.fulfilmentStatus || o.status)}</td>
+      <td style="font-size:11px;color:var(--silver-dim)">${fmtDate(o.createdAtIso || o.createdAt)}</td>
     </tr>`;
   }).join('');
 }
 
-// kept for compatibility — now a no-op since onSnapshot drives updates
-async function loadDashboard() {}
+async function loadDashboard() { await loadAdminOrders(currentOrderPage); }
 
-
-// ── ORDERS ──
+// ── ORDERS (Server-Authoritative Paginated API) ──
 let allOrders = [];
-async function loadOrders() {} // driven by onSnapshot
+let latestOrderSummary = null;
+let currentOrderPage = 1;
+let totalOrderPages = 1;
+let filterTimer = null;
+
+window.filterOrders = function(immediate) {
+  clearTimeout(filterTimer);
+  filterTimer = setTimeout(() => loadAdminOrders(1), immediate ? 0 : 250);
+};
+window.filterOrdersByCard = function(status) {
+  const sel = document.getElementById('ord-filter-status');
+  if (sel) sel.value = status || '';
+  loadAdminOrders(1);
+};
+window.resetOrderFilters = function() {
+  ['ord-search','ord-filter-status','ord-filter-pay','ord-date-from','ord-date-to'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  loadAdminOrders(1);
+};
+window.changeOrdersPage = function(delta) {
+  const next = currentOrderPage + delta;
+  if (next >= 1 && next <= totalOrderPages) loadAdminOrders(next);
+};
+
+async function loadAdminOrders(page = 1) {
+  try {
+    currentOrderPage = page;
+    const qs = new URLSearchParams({ page: String(page), limit: '20' });
+    const search = document.getElementById('ord-search')?.value.trim();
+    const status = document.getElementById('ord-filter-status')?.value;
+    const pay    = document.getElementById('ord-filter-pay')?.value;
+    const dFrom  = document.getElementById('ord-date-from')?.value;
+    const dTo    = document.getElementById('ord-date-to')?.value;
+    if (search) qs.set('search', search);
+    if (status) qs.set('status', status);
+    if (pay)    qs.set('paymentStatus', pay);
+    if (dFrom)  qs.set('dateFrom', dFrom);
+    if (dTo)    qs.set('dateTo', dTo);
+
+    const data = await adminFetch('/api/admin/orders?' + qs.toString());
+    allOrders = data.items || [];
+    latestOrderSummary = data.summary || {};
+    const pg = data.pagination || { page: 1, totalPages: 1, totalFiltered: allOrders.length };
+    currentOrderPage = pg.page || 1;
+    totalOrderPages = pg.totalPages || 1;
+
+    const totalCount = pg.totalFiltered ?? pg.total ?? allOrders.length;
+    document.getElementById('orders-count').textContent = `${totalCount} Matching Order${totalCount !== 1 ? 's' : ''}`;
+    const infoEl = document.getElementById('ord-page-info');
+    if (infoEl) infoEl.textContent = `Page ${currentOrderPage} of ${totalOrderPages}`;
+    const prevBtn = document.getElementById('ord-prev-btn');
+    const nextBtn = document.getElementById('ord-next-btn');
+    if (prevBtn) prevBtn.disabled = currentOrderPage <= 1;
+    if (nextBtn) nextBtn.disabled = currentOrderPage >= totalOrderPages;
+
+    renderOrders(allOrders);
+    updateDashboardStats(latestOrderSummary, allOrders);
+  } catch(e) {
+    toast('Failed to load orders: ' + e.message);
+  }
+}
+async function loadOrders() { await loadAdminOrders(currentOrderPage); }
+
 function renderOrders(orders) {
-  document.getElementById('orders-count').textContent = `${orders.length} Order${orders.length!==1?'s':''}`;
   const tbody = document.getElementById('orders-body');
   if(!orders.length){
-    tbody.innerHTML = '<tr class="empty-row"><td colspan="9">No orders yet</td></tr>';
+    tbody.innerHTML = '<tr class="empty-row"><td colspan="9">No matching orders found</td></tr>';
     return;
   }
   tbody.innerHTML = orders.map(o => {
     const isOffline   = o.source === 'offline';
     const isFounder   = o.founderDelivery === true;
-    const isPaid      = (o.paymentStatus||'unpaid') === 'paid';
     const srcBadge    = isOffline
       ? `<br/><span style="font-size:9px;letter-spacing:1px;color:var(--text-dim);font-family:var(--fh);text-transform:uppercase;">Offline</span>`
       : `<br/><span style="font-size:9px;letter-spacing:1px;color:var(--silver-dim);font-family:var(--fh);text-transform:uppercase;">Online</span>`;
     const costCell    = o.cost ? `<br/><span style="font-size:11px;color:var(--text-dim)">cost ₹${Number(o.cost).toLocaleString('en-IN')}</span>` : '';
-    const addrCell    = o.address ? `<br/><span style="font-size:10px;color:var(--text-dim);line-height:1.5;">${o.address.replace(/\n/g,', ')}</span>` : '';
-    const founderBadge = isFounder ? `<br/><span style="font-size:9px;color:#c9a84c;letter-spacing:1px;font-family:var(--fh);">★ FOUNDER DELIVERY · ₹${(o.founderDeliveryCharge||1499).toLocaleString('en-IN')}</span>` : '';
-    const payStatus   = isPaid
-      ? `<span style="color:var(--green);font-size:10px;display:block;margin-top:4px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-1px;margin-right:3px;"><path d="M20 6L9 17l-5-5"/></svg>Paid</span>`
-      : `<span style="color:var(--red);font-size:10px;display:block;margin-top:4px;">Unpaid</span>`;
-    const markPaidBtn = !isPaid
-      ? `<button class="btn-outline btn-sm" onclick="markPaid('${o.id}')" style="color:var(--green);border-color:var(--green)">Mark Paid</button>`
+    const addrCell    = o.address ? `<br/><span style="font-size:10px;color:var(--text-dim);line-height:1.5;">${escHtml(o.address).replace(/\n/g,', ')}</span>` : '';
+    const founderBadge = isFounder ? `<br/><span style="font-size:9px;color:#c9a84c;letter-spacing:1px;font-family:var(--fh);">★ FOUNDER DELIVERY · ₹${Number(o.founderDeliveryCharge||1499).toLocaleString('en-IN')}</span>` : '';
+    const trackingTag = (o.courier || o.trackingNumber || o.tracking)
+      ? `<br/><span style="font-size:10px;color:var(--silver-dim);">${escHtml(o.courier || '')}${o.courier && (o.trackingNumber||o.tracking) ? ' · ' : ''}${escHtml(o.trackingNumber || o.tracking || '')}</span>`
       : '';
     return `<tr>
-      <td style="font-size:11px;color:var(--silver-dim)">#${o.id.slice(-6).toUpperCase()}${srcBadge}</td>
-      <td>${o.customerName||'—'}${addrCell}</td>
-      <td style="font-size:12px;color:var(--silver-dim)">${o.phone||'—'}</td>
-      <td>${o.item||'—'}${founderBadge}</td>
-      <td>₹${(o.totalAmount||o.amount||0).toLocaleString('en-IN')}${costCell}</td>
-      <td style="font-size:12px;color:var(--silver-dim)">${o.paymentMethod||'—'}${payStatus}</td>
-      <td>${fmtStatus(o.status)}</td>
-      <td style="font-size:11px;color:var(--silver-dim)">${fmtDate(o.createdAt)}</td>
+      <td style="font-size:11px;color:var(--silver-dim)">#${escHtml(o.displayId || o.orderNumber || o.id.slice(-8).toUpperCase())}${srcBadge}</td>
+      <td>${escHtml(o.customerName||'—')}${addrCell}</td>
+      <td style="font-size:12px;color:var(--silver-dim)">${escHtml(o.phone||'—')}${o.email?'<br/><span style="font-size:10px;">'+escHtml(o.email)+'</span>':''}</td>
+      <td>${escHtml(o.item||'—')}${founderBadge}</td>
+      <td>₹${Number(o.totalAmount||o.amount||0).toLocaleString('en-IN')}${costCell}</td>
+      <td style="font-size:12px;color:var(--silver-dim)">${escHtml(o.paymentMethod||'—')}${fmtPayStatus(o.paymentStatus)}</td>
+      <td>${fmtStatus(o.fulfilmentStatus || o.status)}${trackingTag}</td>
+      <td style="font-size:11px;color:var(--silver-dim)">${fmtDate(o.createdAtIso || o.createdAt)}</td>
       <td style="display:flex;gap:6px;flex-wrap:wrap;">
-        ${markPaidBtn}
-        <button class="btn-outline btn-sm" onclick="editOrder('${o.id}')">Edit</button>
-        <button class="btn-outline btn-sm" onclick="generateInvoice('${o.id}')" style="color:var(--silver)">Invoice</button>
+        <button class="btn-outline btn-sm" onclick="editOrder('${escHtml(o.id)}')">Manage</button>
+        <button class="btn-outline btn-sm" onclick="generateInvoice('${escHtml(o.id)}')" style="color:var(--silver)">Invoice</button>
       </td>
     </tr>`;
   }).join('');
 }
 
-window.markPaid = async function(id) {
-  try {
-    await updateDoc(doc(db,'orders',id), { paymentStatus: 'paid' });
-    toast('Order marked as paid.');
-  } catch(e){ toast('Error updating payment status.'); }
-};
-
 window.openAddOrder = function() {
-  ['o-name','o-phone','o-email','o-item','o-amount','o-cost','o-address','o-notes'].forEach(id => document.getElementById(id).value='');
-  document.getElementById('o-status').value  = 'pending';
+  ['o-name','o-phone','o-email','o-item','o-amount','o-cost','o-address','o-notes'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  document.getElementById('o-status').value  = 'New Order';
+  document.getElementById('o-paystatus').value = 'Pending';
   document.getElementById('o-payment').value = 'Cash';
   document.getElementById('modal-add-order').classList.add('open');
 };
 
 window.saveOrder = async function() {
-  const name  = document.getElementById('o-name').value.trim();
-  const email = document.getElementById('o-email').value.trim();
-  const phone = document.getElementById('o-phone').value.trim();
-  const data = {
-    customerName:  name,
-    phone,
-    email,
-    item:          document.getElementById('o-item').value.trim(),
-    amount:        Number(document.getElementById('o-amount').value)||0,
-    cost:          Number(document.getElementById('o-cost').value)||0,
-    paymentMethod: document.getElementById('o-payment').value,
-    status:        document.getElementById('o-status').value,
-    address:       document.getElementById('o-address').value.trim(),
-    notes:         document.getElementById('o-notes').value.trim(),
-    source:        'offline',
-    createdAt:     serverTimestamp()
+  const payload = {
+    customerName:     document.getElementById('o-name').value.trim(),
+    phone:            document.getElementById('o-phone').value.trim(),
+    email:            document.getElementById('o-email').value.trim(),
+    item:             document.getElementById('o-item').value.trim(),
+    amount:           Number(document.getElementById('o-amount').value) || 0,
+    cost:             Number(document.getElementById('o-cost').value) || 0,
+    paymentMethod:    document.getElementById('o-payment').value,
+    paymentStatus:    document.getElementById('o-paystatus').value || 'Pending',
+    fulfilmentStatus: document.getElementById('o-status').value || 'New Order',
+    address:          document.getElementById('o-address').value.trim(),
+    notes:            document.getElementById('o-notes').value.trim()
   };
-  if(!name || !data.item){ toast('Name and item are required.'); return; }
+  if (!payload.customerName || !payload.item) { toast('Customer name and item are required.'); return; }
   try {
-    await addDoc(collection(db,'orders'), data);
-    // auto-add or update customer record
-    if(email) {
-      const cSnap = await getDocs(query(collection(db,'customers'), where('email','==',email)));
-      if(cSnap.empty) {
-        await addDoc(collection(db,'customers'), {name, email, phone, address:data.address, orderCount:1, createdAt:serverTimestamp()});
-      } else {
-        await updateDoc(doc(db,'customers',cSnap.docs[0].id), {orderCount: (cSnap.docs[0].data().orderCount||0)+1});
-      }
-    }
+    await adminFetch('/api/admin/orders', { method: 'POST', body: JSON.stringify(payload) });
     closeModal('modal-add-order');
-    toast('Order saved.');
-  } catch(e){ toast('Error saving order.'); }
+    toast('Offline order saved.');
+    await Promise.allSettled([loadAdminOrders(1), loadAdminCustomers()]);
+  } catch(e) { toast('Error saving order: ' + e.message); }
 };
 
-window.editOrder = function(id) {
-  const o = allOrders.find(x => x.id === id);
-  if(!o) return;
-  document.getElementById('edit-order-id').value    = id;
-  document.getElementById('edit-o-name').value      = o.customerName||'';
-  document.getElementById('edit-o-item').value      = o.item||'';
-  document.getElementById('edit-o-status').value    = o.status||'pending';
-  document.getElementById('edit-o-paylink').value   = o.paymentLink||'';
-  document.getElementById('edit-o-courier').value   = o.courier||'';
-  document.getElementById('edit-o-tracking').value  = o.tracking||'';
-  document.getElementById('modal-edit-order').classList.add('open');
+function renderOrderDetailModal(o, linkedReturns = []) {
+  document.getElementById('edit-order-id').value = o.id;
+  document.getElementById('od-title').textContent = `Order #${o.displayId || o.orderNumber || o.id.slice(-8).toUpperCase()}`;
+  document.getElementById('od-subtitle').textContent = `${o.source === 'offline' ? 'Offline Order' : 'Online Order'} · Created ${fmtDateTime(o.createdAtIso || o.createdAt)} · Doc ID: ${o.id}`;
+
+  document.getElementById('od-customer-info').innerHTML = [
+    `<strong>Name:</strong> ${escHtml(o.customerName || '—')}`,
+    `<strong>Email:</strong> ${escHtml(o.email || '—')}`,
+    `<strong>Phone:</strong> ${escHtml(o.phone || '—')}`,
+    `<strong>Customer UID:</strong> ${escHtml(o.customerUid || o.uid || 'Guest / Unlinked')}`
+  ].join('<br/>');
+
+  const sa = o.shippingAddress || {};
+  const addrLines = [
+    sa.addr1 || sa.line1 || o.address || '—',
+    [sa.city || o.city, sa.state || o.state, sa.pin || o.pin].filter(Boolean).join(', '),
+    sa.country || 'India'
+  ].filter(Boolean);
+  if (o.billingAddress && (o.billingAddress.addr1 || o.billingAddress.line1) && (o.billingAddress.addr1 || o.billingAddress.line1) !== (sa.addr1 || sa.line1)) {
+    addrLines.push(`<strong>Billing:</strong> ${escHtml([o.billingAddress.addr1 || o.billingAddress.line1, o.billingAddress.city, o.billingAddress.pin].filter(Boolean).join(', '))}`);
+  }
+  if (o.deliveryInstructions) {
+    addrLines.push(`<strong>Customer Note:</strong> ${escHtml(o.deliveryInstructions)}`);
+  }
+  document.getElementById('od-address-info').innerHTML = addrLines.map(x => String(x).startsWith('<strong>') ? x : escHtml(x)).join('<br/>');
+
+  const items = Array.isArray(o.items) && o.items.length ? o.items : [{
+    productId: o.productId || '—',
+    name: o.item || 'Jewellery Piece',
+    variant: o.variant || '',
+    size: o.size || '',
+    qty: o.qty || 1,
+    unitPrice: o.merchandiseSubtotal || o.totalAmount || o.amount || 0,
+    lineSubtotal: o.merchandiseSubtotal || o.totalAmount || o.amount || 0
+  }];
+  document.getElementById('od-items-body').innerHTML = items.map(it => {
+    const attrs = [it.variant, it.size].filter(Boolean).join(' · ') || 'Standard';
+    const sub = it.lineSubtotal ?? it.lineTotal ?? ((it.unitPrice || it.price || 0) * (it.qty || 1));
+    return `<tr>
+      <td>${escHtml(it.name || 'Item')}</td>
+      <td style="font-family:monospace;font-size:10px;color:var(--silver-dim);">${escHtml(it.productId || 'legacy')}</td>
+      <td style="font-size:11px;color:var(--silver-dim);">${escHtml(attrs)}</td>
+      <td>${Number(it.qty || 1)}</td>
+      <td>₹${Number(it.unitPrice || it.price || 0).toLocaleString('en-IN')}</td>
+      <td>₹${Number(sub).toLocaleString('en-IN')}</td>
+    </tr>`;
+  }).join('');
+
+  const finLines = [
+    `<strong>Merchandise Subtotal:</strong> ₹${Number(o.merchandiseSubtotal ?? o.subtotal ?? o.amount ?? 0).toLocaleString('en-IN')}`,
+    `<strong>Shipping Charge:</strong> ${o.shippingCharge ? '₹' + Number(o.shippingCharge).toLocaleString('en-IN') : '₹0 (Free)'}`
+  ];
+  const discAmt = Number(o.discount ?? o.discountAmount ?? 0);
+  if (discAmt > 0 || o.couponCode) {
+    finLines.push(`<strong>Historical Coupon Discount (${escHtml(o.couponCode || 'Legacy')}):</strong> −₹${discAmt.toLocaleString('en-IN')}`);
+  }
+  if (o.founderDelivery) {
+    finLines.push(`<strong style="color:#c9a84c;">★ Founder Delivery (PIN ${escHtml(o.founderDeliveryPin || sa.pin || o.pin || '—')}):</strong> ₹${Number(o.founderDeliveryCharge || 1499).toLocaleString('en-IN')}`);
+  }
+  finLines.push(`<strong>Final Order Total:</strong> ₹${Number(o.totalAmount || o.amount || 0).toLocaleString('en-IN')} ${escHtml(o.currency || 'INR')}`);
+  finLines.push(`<strong>Payment Method:</strong> ${escHtml(o.paymentMethod || 'Pending')}`);
+  finLines.push(`<strong>Payment Status:</strong> ${escHtml(o.paymentStatus || 'Pending')} <span style="color:var(--text-dim);font-size:10px;">(Verified independently of fulfilment)</span>`);
+  if (o.paymentReference || o.razorpayPaymentId) {
+    finLines.push(`<strong>Payment Reference:</strong> ${escHtml(o.paymentReference || o.razorpayPaymentId)}`);
+  }
+  document.getElementById('od-finance-info').innerHTML = finLines.join('<br/>');
+
+  const offBox = document.getElementById('od-offline-pay-box');
+  if (o.source === 'offline') {
+    offBox.style.display = 'block';
+    document.getElementById('edit-o-paystatus').value = o.paymentStatus || 'Pending';
+    document.getElementById('edit-o-payref').value    = o.paymentReference || '';
+    document.getElementById('edit-o-confirm-offline-pay').checked = false;
+  } else {
+    offBox.style.display = 'none';
+  }
+
+  document.getElementById('edit-o-status').value     = normFulfilment(o.fulfilmentStatus || o.status);
+  document.getElementById('edit-o-statusnote').value = '';
+  document.getElementById('edit-o-courier').value    = o.courier || '';
+  document.getElementById('edit-o-tracking').value   = o.trackingNumber || o.tracking || '';
+  document.getElementById('edit-o-dispatch').value   = o.dispatchDate || '';
+  document.getElementById('edit-o-eta').value        = o.estimatedDeliveryDate || '';
+  document.getElementById('edit-o-delnotes').value   = o.deliveryNotes || '';
+  document.getElementById('edit-o-adminnotes').value = o.adminNotes || '';
+
+  const hist = Array.isArray(o.statusHistory) ? o.statusHistory : [];
+  document.getElementById('od-history-list').innerHTML = hist.length
+    ? hist.slice().reverse().map(h => `<div style="padding:8px 10px;border-bottom:1px solid var(--border);font-size:11px;line-height:1.6;">
+        <span style="color:var(--white);">${escHtml(h.previousStatus ? `${h.previousStatus} → ${h.newStatus}` : h.newStatus)}</span>
+        <span style="color:var(--text-dim);margin-left:8px;">${fmtDateTime(h.timestamp)}</span>
+        ${h.adminEmail ? `<span style="color:var(--silver-dim);margin-left:8px;">by ${escHtml(h.adminEmail)}</span>` : ''}
+        ${h.note ? `<div style="color:var(--silver);margin-top:2px;">Note: ${escHtml(h.note)}</div>` : ''}
+      </div>`).join('')
+    : '<div style="font-size:11px;color:var(--text-dim);">No recorded status changes yet.</div>';
+
+  document.getElementById('od-returns-list').innerHTML = linkedReturns.length
+    ? linkedReturns.map(r => `<div style="padding:8px 10px;border:1px solid var(--border);margin-bottom:6px;font-size:11px;">
+        <strong>${escHtml((r.type || 'return').toUpperCase())}</strong> · Status: ${escHtml(r.status || 'pending')} · ${fmtDate(r.createdAt)}
+        <div>Reason: ${escHtml(r.reason || '—')} ${r.notes ? '— ' + escHtml(r.notes) : ''}</div>
+      </div>`).join('')
+    : '<div style="font-size:11px;color:var(--text-dim);">No return or exchange requests for this order.</div>';
+}
+
+window.editOrder = async function(id) {
+  try {
+    const data = await adminFetch('/api/admin/orders/' + encodeURIComponent(id));
+    if (!data.order) return;
+    renderOrderDetailModal(data.order, data.linkedReturns || []);
+    document.getElementById('modal-edit-order').classList.add('open');
+  } catch(e) {
+    toast('Could not load order details: ' + e.message);
+  }
 };
 
 window.updateOrder = async function() {
-  const id       = document.getElementById('edit-order-id').value;
-  const newStatus= document.getElementById('edit-o-status').value;
-  const courier  = document.getElementById('edit-o-courier').value;
-  const tracking = document.getElementById('edit-o-tracking').value.trim();
-  try {
-    // Capture old status and order data BEFORE updating Firestore
-    const order     = allOrders.find(o => o.id === id);
-    const oldStatus = order?.status;
-    const custEmail = order?.email;
-    const custName  = order?.customerName || 'Valued Customer';
-    const item      = order?.item || 'your item';
-    const orderId   = id.slice(-8).toUpperCase();
-    await updateDoc(doc(db,'orders',id), {
-      status:      newStatus,
-      paymentLink: document.getElementById('edit-o-paylink').value.trim(),
-      courier, tracking
-    });
-    closeModal('modal-edit-order');
-    toast('Order updated.');
-    loadOrders(); loadDashboard();
-    if(custEmail && window.emailjs && window._ejsReady && window._ejsCustTpl && oldStatus !== newStatus) {
-      const statusMessages = {
+  const id = document.getElementById('edit-order-id').value;
+  if (!id) return;
+  const oldOrder  = allOrders.find(o => o.id === id);
+  const oldStatus = oldOrder ? normFulfilment(oldOrder.fulfilmentStatus || oldOrder.status) : '';
+  const newStatus = document.getElementById('edit-o-status').value;
+  const courier   = document.getElementById('edit-o-courier').value.trim();
+  const tracking  = document.getElementById('edit-o-tracking').value.trim();
 
-        confirmed: {
+  const body = {
+    fulfilmentStatus:      newStatus,
+    statusNote:            document.getElementById('edit-o-statusnote').value.trim(),
+    courier,
+    tracking,
+    dispatchDate:          document.getElementById('edit-o-dispatch').value,
+    estimatedDeliveryDate: document.getElementById('edit-o-eta').value,
+    deliveryNotes:         document.getElementById('edit-o-delnotes').value.trim(),
+    adminNotes:            document.getElementById('edit-o-adminnotes').value.trim()
+  };
+
+  const offBox = document.getElementById('od-offline-pay-box');
+  if (offBox && offBox.style.display !== 'none' && document.getElementById('edit-o-confirm-offline-pay').checked) {
+    body.paymentStatus = document.getElementById('edit-o-paystatus').value;
+    body.paymentReference = document.getElementById('edit-o-payref').value.trim();
+    body.confirmOfflineManualPayment = true;
+  }
+
+  const saveBtn = document.getElementById('od-save-btn');
+  if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = 'Saving…'; }
+  try {
+    const res = await adminFetch('/api/admin/orders/' + encodeURIComponent(id), {
+      method: 'PATCH',
+      body: JSON.stringify(body)
+    });
+    if (res.order) {
+      renderOrderDetailModal(res.order, []);
+    }
+    closeModal('modal-edit-order');
+    toast('Order updated cleanly.');
+    await loadAdminOrders(currentOrderPage);
+
+    const custEmail = res.order?.email || oldOrder?.email;
+    const custName  = res.order?.customerName || oldOrder?.customerName || 'Valued Customer';
+    const item      = res.order?.item || oldOrder?.item || 'your item';
+    const orderId   = res.order?.displayId || res.order?.orderNumber || id.slice(-8).toUpperCase();
+    if (custEmail && window.emailjs && window._ejsReady && window._ejsCustTpl && oldStatus && oldStatus !== newStatus) {
+      const statusMessages = {
+        Confirmed: {
           subject: 'Order Confirmed — #' + orderId + ' | House of Ansh',
-          message: 'Great news! Your order has been confirmed and is being prepared.\n\nOrder ID: #' + orderId + '\nItem: ' + item + '\n\nWe\'ll share a payment link on WhatsApp at +91-74390-49616 shortly.'
+          message: 'Great news! Your order has been confirmed and is being prepared.\n\nOrder ID: #' + orderId + '\nItem: ' + item
         },
-        processing: {
+        Processing: {
           subject: 'Order in Processing — #' + orderId + ' | House of Ansh',
           message: 'Your order is being processed and will be ready for dispatch soon.\n\nOrder ID: #' + orderId + '\nItem: ' + item
         },
-        shipped: {
+        Shipped: {
           subject: 'Your Order is on Its Way — #' + orderId + ' | House of Ansh',
           message: 'Your order has been shipped!\n\nOrder ID: #' + orderId + '\nItem: ' + item +
             (courier ? '\nCourier: ' + courier : '') +
-            (tracking ? '\nTracking No: ' + tracking + '\n\nTrack your shipment using the tracking number above.' : '')
+            (tracking ? '\nTracking No: ' + tracking : '')
         },
-        delivered: {
+        Delivered: {
           subject: 'Order Delivered — #' + orderId + ' | House of Ansh',
-          message: 'Your order has been delivered. We hope you love it!\n\nOrder ID: #' + orderId + '\nItem: ' + item + '\n\nIf you have any questions or concerns, please WhatsApp us at +91-74390-49616.'
+          message: 'Your order has been delivered. We hope you love it!\n\nOrder ID: #' + orderId + '\nItem: ' + item
         },
-        cancelled: {
+        Cancelled: {
           subject: 'Order Cancelled — #' + orderId + ' | House of Ansh',
-          message: 'Your order has been cancelled.\n\nOrder ID: #' + orderId + '\nItem: ' + item + '\n\nIf you believe this is an error or have questions, please WhatsApp us at +91-74390-49616.'
+          message: 'Your order has been cancelled.\n\nOrder ID: #' + orderId + '\nItem: ' + item
         }
       };
       const tpl = statusMessages[newStatus];
-      if(tpl) {
+      if (tpl) {
         try {
           emailjs.send(window._ejsSvc, window._ejsCustTpl, {
-            to_email:      custEmail,
-            customer_name: custName,
-            subject:       tpl.subject,
-            message:       tpl.message
+            to_email: custEmail, customer_name: custName, subject: tpl.subject, message: tpl.message
           }, window._ejsKey);
-        } catch(e2) {}
+        } catch(_) {}
       }
     }
-  } catch(e){ toast('Error updating order.'); }
+  } catch(e) {
+    toast('Error updating order: ' + e.message);
+  } finally {
+    if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = 'Save Changes'; }
+  }
 };
 
-// ── PRODUCTS ──
+// ── PAYMENTS & REFUNDS LEDGER (Gateway-Independent Phase 3 API) ──
+let allPayments = [];
+let currentPaymentPage = 1;
+let totalPaymentPages = 1;
+let paymentFilterTimer = null;
+
+function fmtGatewayStatusBadge(s) {
+  const st = String(s || 'CREATED').toUpperCase();
+  const clsMap = {
+    CREATED: 'badge-pending',
+    INITIATED: 'badge-confirmed',
+    PENDING: 'badge-pending',
+    SUCCESS: 'badge-delivered',
+    RECONCILIATION_REQUIRED: 'badge-cancelled',
+    FAILED: 'badge-cancelled',
+    CANCELLED: 'badge-cancelled',
+    REFUND_PENDING: 'badge-confirmed',
+    PARTIALLY_REFUNDED: 'badge-shipped',
+    REFUNDED: 'badge-cancelled'
+  };
+  return `<span class="badge ${clsMap[st] || 'badge-pending'}">${escHtml(st)}</span>`;
+}
+
+function fmtReconciliationStatusBadge(s) {
+  const st = String(s || 'PENDING_REVIEW').toUpperCase();
+  const clsMap = {
+    PENDING_REVIEW: 'badge-cancelled',
+    REFUND_PENDING: 'badge-confirmed',
+    REFUNDED: 'badge-delivered',
+    MANUALLY_RESOLVED: 'badge-shipped'
+  };
+  return `<span class="badge ${clsMap[st] || 'badge-pending'}">${escHtml(st)}</span>`;
+}
+
+function renderRefundLedgerHtml(refunds, recIdContext = '') {
+  if (!refunds || !refunds.length) {
+    return '<div style="font-size:11.5px;color:var(--text-dim);">No refund records linked yet.</div>';
+  }
+  return refunds.map(r => `<div style="padding:10px 12px;border-bottom:1px solid var(--border);font-size:11.5px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+      <div>
+        <strong>${escHtml(r.refundId)}</strong> · ₹${Number(r.amount || 0).toLocaleString('en-IN')} · <span class="badge">${escHtml(r.refundStatus)}</span>
+        <span style="font-size:10px;color:#c9a84c;margin-left:6px;">Manual Ledger Record</span>
+      </div>
+      ${r.providerRefundReference ? `<span style="font-family:monospace;font-size:10px;color:var(--silver-dim);">Ref: ${escHtml(r.providerRefundReference)}</span>` : ''}
+    </div>
+    <div style="color:var(--silver-dim);font-size:11px;margin-bottom:6px;">Reason: ${escHtml(r.originalReason || r.reason)} · Created by: ${escHtml(r.adminEmail || r.adminUid || '—')}</div>
+    ${r.refundStatus === 'PENDING'
+      ? `<div style="background:rgba(255,255,255,.02);border:1px solid var(--border);padding:8px 10px;margin-top:6px;">
+          <div style="font-size:10.5px;color:#c9a84c;margin-bottom:6px;">Notice: Website does not automatically send refund money. Confirm only after processing externally.</div>
+          <input class="form-input" id="ref-ext-${escHtml(r.refundId)}" placeholder="External Refund / Bank / UTR Reference (min 4 chars)" style="margin-bottom:6px;padding:7px 10px;font-size:11px;"/>
+          <label style="display:flex;align-items:center;gap:8px;font-size:11px;color:var(--silver);margin-bottom:8px;cursor:pointer;">
+            <input type="checkbox" id="ref-confirm-${escHtml(r.refundId)}"/>
+            I confirm this refund was already processed outside this website
+          </label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-outline btn-sm" onclick="updateRefundRecordStatus('${escHtml(r.refundId)}','COMPLETED','${escHtml(r.paymentId)}','${escHtml(recIdContext)}')">Confirm Manual Refund Completed</button>
+            <button class="btn-outline btn-sm" onclick="updateRefundRecordStatus('${escHtml(r.refundId)}','FAILED','${escHtml(r.paymentId)}','${escHtml(recIdContext)}')" style="color:var(--red);border-color:rgba(224,85,85,.3);">Mark Failed</button>
+          </div>
+        </div>`
+      : ''}
+  </div>`).join('');
+}
+
+window.filterPayments = function(immediate) {
+  clearTimeout(paymentFilterTimer);
+  paymentFilterTimer = setTimeout(() => loadAdminPayments(1), immediate ? 0 : 250);
+};
+window.resetPaymentFilters = function() {
+  ['pay-search','pay-filter-status','pay-date-from','pay-date-to'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  loadAdminPayments(1);
+};
+window.changePaymentsPage = function(delta) {
+  const next = currentPaymentPage + delta;
+  if (next >= 1 && next <= totalPaymentPages) loadAdminPayments(next);
+};
+
+async function loadAdminPayments(page = 1) {
+  try {
+    currentPaymentPage = page;
+    const qs = new URLSearchParams({ page: String(page), limit: '20' });
+    const search = document.getElementById('pay-search')?.value.trim();
+    const status = document.getElementById('pay-filter-status')?.value;
+    const dFrom  = document.getElementById('pay-date-from')?.value;
+    const dTo    = document.getElementById('pay-date-to')?.value;
+    if (search) qs.set('search', search);
+    if (status) qs.set('paymentStatus', status);
+    if (dFrom)  qs.set('dateFrom', dFrom);
+    if (dTo)    qs.set('dateTo', dTo);
+
+    const data = await adminFetch('/api/admin/payments?' + qs.toString());
+    allPayments = data.items || [];
+    const pg = data.pagination || { page: 1, totalPages: 1, totalFiltered: allPayments.length };
+    currentPaymentPage = pg.page || 1;
+    totalPaymentPages = pg.totalPages || 1;
+
+    const psEl = document.getElementById('pay-provider-status');
+    if (psEl && data.providerStatus) {
+      psEl.textContent = data.providerStatus.configured
+        ? `${String(data.providerStatus.activeProvider || '').toUpperCase()} (ACTIVE)`
+        : 'NOT_CONFIGURED (Online gateway integration pending — PayU planned)';
+    }
+
+    const s = data.summary || {};
+    const c = s.statusCounts || {};
+    const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    setVal('pay-st-total', s.totalPayments ?? allPayments.length);
+    setVal('pay-st-success', c.SUCCESS || 0);
+    setVal('pay-st-pending', (c.CREATED || 0) + (c.INITIATED || 0) + (c.PENDING || 0));
+    setVal('pay-st-failed', (c.FAILED || 0) + (c.CANCELLED || 0));
+    setVal('pay-st-pending-ref', '₹' + Number(s.pendingRefundsInr || 0).toLocaleString('en-IN'));
+    setVal('pay-st-reconcil-held', '₹' + Number(s.reconciliationHeldInr || 0).toLocaleString('en-IN'));
+    setVal('pay-st-refunded', (c.PARTIALLY_REFUNDED || 0) + (c.REFUNDED || 0));
+    setVal('pay-st-net', '₹' + Number(s.netCollectedInr || 0).toLocaleString('en-IN'));
+
+    const totalCount = pg.totalFiltered ?? allPayments.length;
+    setVal('payments-count', `${totalCount} Matching Payment${totalCount !== 1 ? 's' : ''}`);
+    setVal('pay-page-info', `Page ${currentPaymentPage} of ${totalPaymentPages}`);
+    const prevBtn = document.getElementById('pay-prev-btn');
+    const nextBtn = document.getElementById('pay-next-btn');
+    if (prevBtn) prevBtn.disabled = currentPaymentPage <= 1;
+    if (nextBtn) nextBtn.disabled = currentPaymentPage >= totalPaymentPages;
+
+    renderPayments(allPayments);
+    loadAdminReconciliations(currentRecPage);
+  } catch(e) {
+    renderPayments([]);
+  }
+}
+
+function renderPayments(list) {
+  const tbody = document.getElementById('payments-body');
+  if (!tbody) return;
+  if (!list.length) {
+    tbody.innerHTML = '<tr class="empty-row"><td colspan="10">No matching payments found</td></tr>';
+    return;
+  }
+  tbody.innerHTML = list.map(p => `<tr>
+    <td style="font-family:monospace;font-size:11px;color:var(--silver-dim)">${escHtml(p.paymentId)}</td>
+    <td><button type="button" class="btn-outline btn-sm" onclick="editOrder('${escHtml(p.orderId)}')">#${escHtml(p.orderDisplayId || p.orderId.slice(-8).toUpperCase())}</button></td>
+    <td>${escHtml(p.customerName || '—')}<br/><span style="font-size:10px;color:var(--silver-dim);">${escHtml(p.customerEmail || '—')}</span></td>
+    <td>₹${Number(p.amount || 0).toLocaleString('en-IN')}<br/><span style="font-size:10px;color:var(--text-dim);">${escHtml(p.currency || 'INR')}</span></td>
+    <td style="font-size:11px;">${escHtml(p.provider || 'none')}${p.paymentMethod ? '<br/><span style="color:var(--silver-dim);">' + escHtml(p.paymentMethod) + '</span>' : ''}</td>
+    <td>${fmtGatewayStatusBadge(p.paymentStatus)}${p.refundedAmount > 0 ? '<br/><span style="font-size:10px;color:#c9a84c;">Refunded ₹' + Number(p.refundedAmount).toLocaleString('en-IN') + '</span>' : ''}</td>
+    <td style="font-family:monospace;font-size:10px;color:var(--silver-dim);">${escHtml(p.providerTransactionId || '—')}</td>
+    <td style="font-size:11px;color:var(--silver-dim);">${fmtDateTime(p.createdAtIso)}${p.verifiedAtIso ? '<br/><span style="color:var(--green);">Verified: ' + fmtDateTime(p.verifiedAtIso) + '</span>' : ''}</td>
+    <td style="font-size:11px;color:var(--red);">${escHtml(p.failureReason || '—')}</td>
+    <td><button class="btn-outline btn-sm" onclick="viewPayment('${escHtml(p.paymentId)}')">Details</button></td>
+  </tr>`).join('');
+}
+
+window.viewPayment = async function(paymentId) {
+  try {
+    const data = await adminFetch('/api/admin/payments/' + encodeURIComponent(paymentId));
+    const p = data.payment;
+    if (!p) return;
+    document.getElementById('pd-payment-id').value = p.paymentId;
+    document.getElementById('pd-title').textContent = `Payment ${p.paymentId}`;
+    document.getElementById('pd-subtitle').textContent = `Order #${p.orderDisplayId} · Created ${fmtDateTime(p.createdAtIso)}`;
+
+    const openOrdBtn = document.getElementById('pd-open-order-btn');
+    if (openOrdBtn) {
+      openOrdBtn.onclick = () => { closeModal('modal-payment-detail'); editOrder(p.orderId); };
+    }
+
+    const rec = data.reconciliation || null;
+    const recStatus = rec ? String(rec.reconciliationStatus || '').toUpperCase() : '';
+    document.getElementById('pd-info').innerHTML = [
+      `<strong>Status:</strong> ${escHtml(p.paymentStatus)}`,
+      `<strong>Amount:</strong> ₹${Number(p.amount || 0).toLocaleString('en-IN')} ${escHtml(p.currency || 'INR')} (${Number(p.amountPaise || 0)} paise)`,
+      `<strong>Refunded Amount:</strong> ₹${Number(p.refundedAmount || 0).toLocaleString('en-IN')}`,
+      `<strong>Pending Refunds:</strong> ₹${Number(p.pendingRefunds || 0).toLocaleString('en-IN')}`,
+      `<strong>Provider:</strong> ${escHtml(p.provider || 'none')}`,
+      `<strong>Method:</strong> ${escHtml(p.paymentMethod || '—')}`,
+      `<strong>Provider Txn Ref:</strong> ${escHtml(p.providerTransactionId || '—')}`,
+      `<strong>Verified At:</strong> ${p.verifiedAtIso ? fmtDateTime(p.verifiedAtIso) : 'Not verified'}`,
+      p.reconciliationId ? `<strong>Reconciliation Case:</strong> <button type="button" class="btn-outline btn-sm" onclick="closeModal('modal-payment-detail');viewReconciliation('${escHtml(p.reconciliationId)}')">${escHtml(p.reconciliationId)}</button>${recStatus ? ' · ' + fmtReconciliationStatusBadge(recStatus) : ''}` : '',
+      p.failureReason ? `<strong style="color:var(--red);">Failure Reason:</strong> ${escHtml(p.failureReason)}` : ''
+    ].filter(Boolean).join('<br/>');
+
+    const ord = data.order;
+    document.getElementById('pd-order-info').innerHTML = ord
+      ? [
+          `<strong>Order ID:</strong> #${escHtml(ord.displayId)}`,
+          `<strong>Customer:</strong> ${escHtml(ord.customerName || '—')}`,
+          `<strong>Email:</strong> ${escHtml(ord.customerEmail || '—')}`,
+          `<strong>Order Total:</strong> ₹${Number(ord.totalAmount || 0).toLocaleString('en-IN')}`,
+          `<strong>Order Payment Status:</strong> ${escHtml(ord.paymentStatus || 'Pending')}`,
+          `<strong>Fulfilment Status:</strong> ${escHtml(ord.fulfilmentStatus || 'New Order')}`
+        ].join('<br/>')
+      : 'Order record unavailable.';
+
+    const refunds = data.refunds || [];
+    document.getElementById('pd-refunds-list').innerHTML = renderRefundLedgerHtml(refunds, p.reconciliationId || '');
+
+    const refForm = document.getElementById('pd-refund-form');
+    const remPaise = Math.max(0, (p.amountPaise || 0) - (p.refundedAmountPaise || 0) - (p.pendingRefundsPaise || 0));
+    const recBlocksRefund = ['MANUALLY_RESOLVED', 'REFUNDED', 'REFUND_PENDING'].includes(recStatus);
+    const refundable = !recBlocksRefund && ['SUCCESS', 'PARTIALLY_REFUNDED', 'REFUND_PENDING', 'RECONCILIATION_REQUIRED'].includes(p.paymentStatus) && remPaise > 0;
+    refForm.style.display = refundable ? 'block' : 'none';
+    const existingNotice = document.getElementById('pd-rec-closed-notice');
+    if (existingNotice) existingNotice.remove();
+    if (recBlocksRefund) {
+      const n = document.createElement('div');
+      n.id = 'pd-rec-closed-notice';
+      n.style.cssText = 'font-size:11.5px;color:#c9a84c;padding-top:8px;border-top:1px solid var(--border);';
+      n.textContent = `Refund form disabled: linked reconciliation is currently ${recStatus}.`;
+      refForm.parentElement?.appendChild(n);
+    }
+    if (refundable) {
+      document.getElementById('pd-ref-amount').value = (remPaise / 100).toFixed(2);
+      document.getElementById('pd-ref-reason').value = '';
+    }
+
+    document.getElementById('modal-payment-detail').classList.add('open');
+  } catch(e) {
+    toast('Failed to load payment details: ' + e.message);
+  }
+};
+
+window.submitAdminRefund = async function() {
+  const paymentId = document.getElementById('pd-payment-id').value;
+  const amount = Number(document.getElementById('pd-ref-amount').value);
+  const reason = document.getElementById('pd-ref-reason').value.trim();
+  if (!paymentId || !Number.isFinite(amount) || amount <= 0 || reason.length < 4) {
+    toast('Enter positive refund amount and a reason (min 4 chars).');
+    return;
+  }
+  const idempotencyKey = 'ref_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+  try {
+    await adminFetch('/api/admin/refunds', {
+      method: 'POST',
+      body: JSON.stringify({ paymentId, amount, reason, idempotencyKey })
+    });
+    toast('Manual refund record created (PENDING).');
+    await Promise.allSettled([viewPayment(paymentId), loadAdminPayments(currentPaymentPage)]);
+  } catch(e) {
+    toast('Refund error: ' + e.message);
+  }
+};
+
+window.updateRefundRecordStatus = async function(refundId, refundStatus, targetPayId = '', targetRecId = '') {
+  const paymentId = targetPayId || document.getElementById('pd-payment-id')?.value || '';
+  const payload = { refundStatus };
+  if (refundStatus === 'COMPLETED') {
+    const extRef = (document.getElementById('ref-ext-' + refundId)?.value || '').trim();
+    const confirmed = Boolean(document.getElementById('ref-confirm-' + refundId)?.checked);
+    if (!confirmed) {
+      toast('Please check the confirmation box verifying external refund completion.');
+      return;
+    }
+    if (extRef.length < 4) {
+      toast('Enter the external refund transaction/UTR reference (min 4 chars).');
+      return;
+    }
+    payload.confirmManualRefund = true;
+    payload.providerRefundReference = extRef;
+  }
+  try {
+    await adminFetch('/api/admin/refunds/' + encodeURIComponent(refundId), {
+      method: 'PATCH',
+      body: JSON.stringify(payload)
+    });
+    toast('Manual refund record updated cleanly.');
+    const tasks = [loadAdminPayments(currentPaymentPage), loadAdminReconciliations(currentRecPage), loadAdminOrders(currentOrderPage)];
+    if (paymentId && document.getElementById('modal-payment-detail')?.classList.contains('open')) tasks.push(viewPayment(paymentId));
+    if (targetRecId && document.getElementById('modal-reconciliation-detail')?.classList.contains('open')) tasks.push(viewReconciliation(targetRecId));
+    await Promise.allSettled(tasks);
+  } catch(e) {
+    toast('Error updating refund: ' + e.message);
+  }
+};
+
+// ── LATE PAYMENT RECONCILIATION (Phase 3.3 Admin API) ──
+let allReconciliations = [];
+let currentRecPage = 1;
+let totalRecPages = 1;
+let recFilterTimer = null;
+
+window.switchPaymentsSubtab = function(tab) {
+  const isRec = tab === 'reconciliation';
+  const ledgerBtn = document.getElementById('pay-tab-ledger');
+  const recBtn = document.getElementById('pay-tab-reconciliation');
+  const ledgerPanel = document.getElementById('pay-panel-ledger');
+  const recPanel = document.getElementById('pay-panel-reconciliation');
+  if (ledgerBtn) ledgerBtn.classList.toggle('active', !isRec);
+  if (recBtn) recBtn.classList.toggle('active', isRec);
+  if (ledgerPanel) ledgerPanel.style.display = isRec ? 'none' : 'block';
+  if (recPanel) recPanel.style.display = isRec ? 'block' : 'none';
+  if (isRec) loadAdminReconciliations(currentRecPage);
+};
+
+window.filterReconciliations = function(immediate) {
+  clearTimeout(recFilterTimer);
+  recFilterTimer = setTimeout(() => loadAdminReconciliations(1), immediate ? 0 : 250);
+};
+window.resetReconciliationFilters = function() {
+  ['rec-search','rec-filter-status'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  loadAdminReconciliations(1);
+};
+window.changeReconciliationsPage = function(delta) {
+  const next = currentRecPage + delta;
+  if (next >= 1 && next <= totalRecPages) loadAdminReconciliations(next);
+};
+
+async function loadAdminReconciliations(page = 1) {
+  try {
+    currentRecPage = page;
+    const qs = new URLSearchParams({ page: String(page), limit: '20' });
+    const search = document.getElementById('rec-search')?.value.trim();
+    const status = document.getElementById('rec-filter-status')?.value;
+    if (search) qs.set('search', search);
+    if (status) qs.set('reconciliationStatus', status);
+
+    const data = await adminFetch('/api/admin/reconciliations?' + qs.toString());
+    allReconciliations = data.items || [];
+    const pg = data.pagination || { page: 1, totalPages: 1, totalFiltered: allReconciliations.length };
+    currentRecPage = pg.page || 1;
+    totalRecPages = pg.totalPages || 1;
+
+    const s = data.summary || {};
+    const c = s.statusCounts || {};
+    const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    setVal('rec-st-pending', c.PENDING_REVIEW || 0);
+    setVal('rec-st-refpend', c.REFUND_PENDING || 0);
+    setVal('rec-st-refunded', c.REFUNDED || 0);
+    setVal('rec-st-manual', c.MANUALLY_RESOLVED || 0);
+    setVal('rec-st-exposure', '₹' + Number(s.pendingAmountInr || 0).toLocaleString('en-IN'));
+
+    const openCount = (c.PENDING_REVIEW || 0) + (c.REFUND_PENDING || 0);
+    const tabBadge = document.getElementById('rec-tab-badge');
+    if (tabBadge) {
+      tabBadge.textContent = String(openCount);
+      tabBadge.style.display = openCount > 0 ? 'inline-block' : 'none';
+    }
+
+    const totalCount = pg.totalFiltered ?? allReconciliations.length;
+    setVal('rec-count', `${totalCount} Reconciliation Case${totalCount !== 1 ? 's' : ''}`);
+    setVal('rec-page-info', `Page ${currentRecPage} of ${totalRecPages}`);
+    const prevBtn = document.getElementById('rec-prev-btn');
+    const nextBtn = document.getElementById('rec-next-btn');
+    if (prevBtn) prevBtn.disabled = currentRecPage <= 1;
+    if (nextBtn) nextBtn.disabled = currentRecPage >= totalRecPages;
+
+    renderReconciliations(allReconciliations);
+  } catch(e) {
+    renderReconciliations([]);
+  }
+}
+
+function renderReconciliations(list) {
+  const tbody = document.getElementById('reconciliations-body');
+  if (!tbody) return;
+  if (!list.length) {
+    tbody.innerHTML = '<tr class="empty-row"><td colspan="9">No reconciliation cases found</td></tr>';
+    return;
+  }
+  tbody.innerHTML = list.map(r => `<tr>
+    <td style="font-family:monospace;font-size:11px;color:var(--silver-dim)">${escHtml(r.reconciliationId)}</td>
+    <td style="font-size:11px;">${escHtml(r.paymentId)}<br/><span style="font-family:monospace;color:var(--silver-dim);font-size:10px;">${escHtml(r.providerTransactionId || '—')}</span></td>
+    <td><button type="button" class="btn-outline btn-sm" onclick="editOrder('${escHtml(r.orderId)}')">#${escHtml(r.orderDisplayId || '—')}</button></td>
+    <td>₹${Number(r.amount || 0).toLocaleString('en-IN')} ${escHtml(r.currency || 'INR')}</td>
+    <td style="font-size:11px;color:#f3b5b5;">${escHtml(r.reason || '—')}</td>
+    <td style="font-size:11px;color:var(--silver-dim);">${fmtDateTime(r.verifiedAtIso)}</td>
+    <td>${fmtReconciliationStatusBadge(r.reconciliationStatus)}</td>
+    <td style="font-size:11px;color:var(--silver-dim);">${escHtml(r.resolutionType || 'Pending')}</td>
+    <td><button class="btn-outline btn-sm" onclick="viewReconciliation('${escHtml(r.reconciliationId)}')">Review</button></td>
+  </tr>`).join('');
+}
+
+window.viewReconciliation = async function(reconciliationId) {
+  try {
+    const data = await adminFetch('/api/admin/reconciliations/' + encodeURIComponent(reconciliationId));
+    const r = data.reconciliation;
+    if (!r) return;
+    document.getElementById('rd-rec-id').value = r.reconciliationId;
+    document.getElementById('rd-title').textContent = `Reconciliation ${r.reconciliationId}`;
+    document.getElementById('rd-subtitle').textContent = `Order #${r.orderDisplayId} · Verified ${fmtDateTime(r.verifiedAtIso)}`;
+
+    const openPayBtn = document.getElementById('rd-open-pay-btn');
+    if (openPayBtn) openPayBtn.onclick = () => { closeModal('modal-reconciliation-detail'); viewPayment(r.paymentId); };
+    const openOrdBtn = document.getElementById('rd-open-order-btn');
+    if (openOrdBtn) openOrdBtn.onclick = () => { closeModal('modal-reconciliation-detail'); editOrder(r.orderId); };
+
+    document.getElementById('rd-info').innerHTML = [
+      `<strong>Status:</strong> ${escHtml(r.reconciliationStatus)}`,
+      `<strong>Amount:</strong> ₹${Number(r.amount || 0).toLocaleString('en-IN')} ${escHtml(r.currency || 'INR')} (${Number(r.amountPaise || 0)} paise)`,
+      `<strong>Provider:</strong> ${escHtml(r.provider || 'none')}`,
+      `<strong>Provider Txn ID:</strong> ${escHtml(r.providerTransactionId || '—')}`,
+      `<strong>Source:</strong> ${escHtml(r.source || '—')}`,
+      `<strong>Customer:</strong> ${escHtml(r.customerEmail || r.customerUid || '—')}`,
+      r.resolvedAtIso ? `<strong>Resolved At:</strong> ${fmtDateTime(r.resolvedAtIso)} (${escHtml(r.resolvedBy?.email || r.resolvedBy?.uid || '')})` : ''
+    ].filter(Boolean).join('<br/>');
+
+    const ord = data.order;
+    document.getElementById('rd-order-info').innerHTML = [
+      `<strong>Reason:</strong> ${escHtml(r.reason)}`,
+      `<strong>Detail:</strong> ${escHtml(r.reasonDetail || '—')}`,
+      `<strong>Order Status Now:</strong> ${escHtml(ord?.fulfilmentStatus || r.originalOrderStatus || 'Cancelled')}`,
+      `<strong>Order Payment Status:</strong> ${escHtml(ord?.paymentStatus || r.originalPaymentStatus || 'Pending')}`,
+      ord?.inventoryReleasedAtIso ? `<strong>Inventory Released:</strong> ${fmtDateTime(ord.inventoryReleasedAtIso)}` : ''
+    ].filter(Boolean).join('<br/>');
+
+    document.getElementById('rd-admin-notes').value = r.adminNotes || '';
+    const refunds = data.refunds || [];
+    document.getElementById('rd-refunds-list').innerHTML = renderRefundLedgerHtml(refunds, r.reconciliationId);
+
+    const pay = data.payment || {};
+    const remPaise = Math.max(0, (pay.amountPaise || r.amountPaise || 0) - (pay.refundedAmountPaise || 0) - (pay.pendingRefundsPaise || 0));
+    const isResolved = ['REFUNDED', 'MANUALLY_RESOLVED'].includes(r.reconciliationStatus);
+    const canCreateRefund = !isResolved && r.reconciliationStatus !== 'REFUND_PENDING' && remPaise > 0;
+    const refForm = document.getElementById('rd-refund-form');
+    if (refForm) {
+      refForm.style.display = canCreateRefund ? 'block' : 'none';
+      if (canCreateRefund) {
+        document.getElementById('rd-ref-amount').value = (remPaise / 100).toFixed(2);
+        document.getElementById('rd-ref-reason').value = '';
+      }
+    }
+
+    const manualForm = document.getElementById('rd-manual-form');
+    if (manualForm) {
+      manualForm.style.display = !isResolved && r.reconciliationStatus !== 'REFUND_PENDING' ? 'block' : 'none';
+      document.getElementById('rd-manual-ref').value = '';
+      document.getElementById('rd-manual-reason').value = '';
+      document.getElementById('rd-manual-confirm').checked = false;
+    }
+
+    document.getElementById('rd-history').innerHTML = (r.history || []).length
+      ? r.history.map(h => `<div>• <strong>${escHtml(h.action)}</strong> (${escHtml(h.status || '')}) — ${fmtDateTime(h.timestamp)} · ${escHtml(h.actorEmail || h.actorUid || 'system')}${h.note ? ' — ' + escHtml(h.note) : ''}</div>`).join('')
+      : 'No history events recorded.';
+
+    document.getElementById('modal-reconciliation-detail').classList.add('open');
+  } catch(e) {
+    toast('Failed to load reconciliation case: ' + e.message);
+  }
+};
+
+window.saveReconciliationNote = async function() {
+  const reconciliationId = document.getElementById('rd-rec-id').value;
+  const adminNotes = document.getElementById('rd-admin-notes').value.trim();
+  if (!reconciliationId || !adminNotes) {
+    toast('Enter an internal admin note first.');
+    return;
+  }
+  try {
+    await adminFetch('/api/admin/reconciliations/' + encodeURIComponent(reconciliationId), {
+      method: 'PATCH',
+      body: JSON.stringify({ action: 'ADD_NOTE', adminNotes })
+    });
+    toast('Admin note saved.');
+    await viewReconciliation(reconciliationId);
+  } catch(e) {
+    toast('Error saving note: ' + e.message);
+  }
+};
+
+window.submitReconciliationRefund = async function() {
+  const reconciliationId = document.getElementById('rd-rec-id').value;
+  const amount = Number(document.getElementById('rd-ref-amount').value);
+  const reason = document.getElementById('rd-ref-reason').value.trim();
+  if (!reconciliationId || !Number.isFinite(amount) || amount <= 0 || reason.length < 4) {
+    toast('Enter positive refund amount and reason (min 4 chars).');
+    return;
+  }
+  const idempotencyKey = 'rec_ref_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+  try {
+    await adminFetch('/api/admin/reconciliations/' + encodeURIComponent(reconciliationId), {
+      method: 'PATCH',
+      body: JSON.stringify({ action: 'REFUND', amount, reason, idempotencyKey })
+    });
+    toast('Linked refund record created (PENDING). Confirm externally once paid.');
+    await Promise.allSettled([viewReconciliation(reconciliationId), loadAdminReconciliations(currentRecPage), loadAdminPayments(currentPaymentPage)]);
+  } catch(e) {
+    toast('Refund link error: ' + e.message);
+  }
+};
+
+window.submitReconciliationManualResolution = async function() {
+  const reconciliationId = document.getElementById('rd-rec-id').value;
+  const resolutionReference = document.getElementById('rd-manual-ref').value.trim();
+  const reason = document.getElementById('rd-manual-reason').value.trim();
+  const confirmManualResolution = Boolean(document.getElementById('rd-manual-confirm').checked);
+  if (!confirmManualResolution) {
+    toast('Check the confirmation box verifying manual resolution.');
+    return;
+  }
+  if (reason.length < 10) {
+    toast('Provide an explanation (at least 10 characters).');
+    return;
+  }
+  try {
+    await adminFetch('/api/admin/reconciliations/' + encodeURIComponent(reconciliationId), {
+      method: 'PATCH',
+      body: JSON.stringify({
+        action: 'MANUAL_REVIEW_RESOLUTION',
+        confirmManualResolution: true,
+        resolutionReference,
+        reason
+      })
+    });
+    toast('Reconciliation marked MANUALLY_RESOLVED.');
+    await Promise.allSettled([viewReconciliation(reconciliationId), loadAdminReconciliations(currentRecPage), loadAdminPayments(currentPaymentPage)]);
+  } catch(e) {
+    toast('Manual resolution error: ' + e.message);
+  }
+};
+
+// ── PRODUCTS (Server-Authoritative API) ──
 let allProducts = [];
-async function loadProducts() {} // driven by onSnapshot
+async function loadAdminProducts() {
+  try {
+    const data = await adminFetch('/api/admin/products');
+    allProducts = data.products || [];
+    renderProducts(allProducts);
+    document.getElementById('stat-products').textContent = allProducts.length;
+  } catch(e) {
+    renderProducts([]);
+  }
+}
+async function loadProducts() { await loadAdminProducts(); }
 function renderProducts(products) {
   document.getElementById('products-count').textContent = `${products.length} Product${products.length!==1?'s':''}`;
   const tbody = document.getElementById('products-body');
@@ -1407,32 +2499,33 @@ function renderProducts(products) {
   tbody.innerHTML = products.map(p => {
     const cols = Array.isArray(p.categories) ? p.categories : (p.category ? [p.category] : []);
     const colLabels = {forher:'For Her',forhim:'For Him',virasat:'Virasat'};
-    const colTags = cols.map(c => `<span style="${tagStyle}background:rgba(201,168,76,.15);color:#c9a84c;border:1px solid rgba(201,168,76,.3);">${colLabels[c]||c}</span>`).join('');
+    const colTags = cols.map(c => `<span style="${tagStyle}background:rgba(201,168,76,.15);color:#c9a84c;border:1px solid rgba(201,168,76,.3);">${escHtml(colLabels[c]||c)}</span>`).join('');
     const ptypes = Array.isArray(p.productTypes) ? p.productTypes : (p.productType ? [p.productType] : []);
-    const typeTag = ptypes.map(t => TYPE_LABELS[t]||t).filter(Boolean).map(l => `<span style="${tagStyle}background:rgba(180,180,180,.1);color:var(--silver-dim);border:1px solid rgba(180,180,180,.2);">${l}</span>`).join('');
-    const occTags=(Array.isArray(p.occasions)&&p.occasions.length)?'<span style="'+tagStyle+'color:#c49ac4;">'+(p.occasions.join(', '))+'</span>':'';
+    const typeTag = ptypes.map(t => TYPE_LABELS[t]||t).filter(Boolean).map(l => `<span style="${tagStyle}background:rgba(180,180,180,.1);color:var(--silver-dim);border:1px solid rgba(180,180,180,.2);">${escHtml(l)}</span>`).join('');
+    const occTags=(Array.isArray(p.occasions)&&p.occasions.length)?'<span style="'+tagStyle+'color:#c49ac4;">'+escHtml(p.occasions.join(', '))+'</span>':'';
+    const safeId = escHtml(p.id);
     return `<tr>
       <td>
-        ${p.imageUrl ? `<img class="prod-img-cell" src="${p.imageUrl}" alt="${(p.name||'Product').replace(/"/g,'&quot;')}" style="float:left;margin-right:10px;"/>` : ''}
-        <div class="prod-name-cell">${p.name||'—'}</div>
-        <div class="prod-meta">${p.description||''}</div>
+        ${p.imageUrl ? `<img class="prod-img-cell" src="${escHtml(p.imageUrl)}" alt="${escHtml(p.name||'Product')}" style="float:left;margin-right:10px;"/>` : ''}
+        <div class="prod-name-cell">${escHtml(p.name||'—')}</div>
+        <div class="prod-meta">${escHtml(p.description||'')}</div>
       </td>
       <td>${colTags}${typeTag ? '<br/>'+typeTag : ''}${occTags ? '<br/>'+occTags : ''}</td>
-      <td>₹${p.price||0}</td>
-      <td><select class="avail-select ${p.availability==='made-to-order'?'avail-mto':(p.availability==='out-of-stock'?'avail-oos':'avail-stock')}" onchange="setAvailability('${p.id}',this.value)">
+      <td>₹${Number(p.price||0).toLocaleString('en-IN')}</td>
+      <td><select class="avail-select ${p.availability==='made-to-order'?'avail-mto':(p.availability==='out-of-stock'?'avail-oos':'avail-stock')}" onchange="setAvailability('${safeId}',this.value)">
         <option value="in-stock" ${(!p.availability||p.availability==='in-stock')?'selected':''}>In Stock</option>
         <option value="made-to-order" ${p.availability==='made-to-order'?'selected':''}>Made to Order</option>
         <option value="out-of-stock" ${p.availability==='out-of-stock'?'selected':''}>Out of Stock</option>
       </select></td>
       <td style="display:flex;gap:8px;">
-        <button class="btn-outline btn-sm" onclick="editProduct('${p.id}')">Edit</button>
-        <button class="btn btn-sm btn-red" onclick="deleteProduct('${p.id}')">Del</button>
+        <button class="btn-outline btn-sm" onclick="editProduct('${safeId}')">Edit</button>
+        <button class="btn btn-sm btn-red" onclick="deleteProduct('${safeId}')">Del</button>
       </td>
     </tr>`;
   }).join('');
 }
 
-function makeImgRow(val,isFirst){return'<div class="p-img-row" style="display:flex;gap:8px;margin-bottom:6px;"><input class="form-input p-img-input" placeholder="https://...'+(isFirst?' (main image)':'')+'" style="flex:1;" value="'+(val||'')+'"/><button type="button" onclick="removeImageRow(this)" style="background:none;border:1px solid var(--border2);color:var(--silver-dim);padding:0 10px;cursor:pointer;font-size:16px;flex-shrink:0;" title="Remove">&#215;</button></div>';}
+function makeImgRow(val,isFirst){return'<div class="p-img-row" style="display:flex;gap:8px;margin-bottom:6px;"><input class="form-input p-img-input" placeholder="https://...'+(isFirst?' (main image)':'')+'" style="flex:1;" value="'+escHtml(val||'')+'"/><button type="button" onclick="removeImageRow(this)" style="background:none;border:1px solid var(--border2);color:var(--silver-dim);padding:0 10px;cursor:pointer;font-size:16px;flex-shrink:0;" title="Remove">&#215;</button></div>';}
 window.addImageRow=function(){var list=document.getElementById('p-images-list');if(list.querySelectorAll('.p-img-row').length>=5){toast('Max 5 images per product.');return;}list.insertAdjacentHTML('beforeend',makeImgRow('',false));};
 window.removeImageRow=function(btn){var list=document.getElementById('p-images-list');if(list.querySelectorAll('.p-img-row').length<=1){btn.closest('.p-img-row').querySelector('.p-img-input').value='';return;}btn.closest('.p-img-row').remove();};
 function resetImageList(){document.getElementById('p-images-list').innerHTML=makeImgRow('',true);}
@@ -1462,7 +2555,6 @@ window.editProduct = function(id) {
   document.querySelectorAll('.p-type-cb').forEach(cb => cb.checked = ptypes.includes(cb.value));
   document.getElementById('p-desc').value          = p.description||'';
   populateImageList(p);
-  // collections — support both old single 'category' field and new 'categories' array
   const cols = Array.isArray(p.categories) ? p.categories : (p.category ? [p.category] : []);
   ['p-col-forher','p-col-forhim','p-col-virasat'].forEach(eid => {
     document.getElementById(eid).checked = cols.includes(document.getElementById(eid).value);
@@ -1495,56 +2587,68 @@ window.saveProduct = async function() {
   if(!categories.length){ toast('Please select at least one collection.'); return; }
   try {
     if(id) {
-      await updateDoc(doc(db,'products',id), data);
+      await adminFetch('/api/admin/products/' + encodeURIComponent(id), { method: 'PATCH', body: JSON.stringify(data) });
       toast('Product updated.');
     } else {
-      data.createdAt = serverTimestamp();
-      await addDoc(collection(db,'products'), data);
+      await adminFetch('/api/admin/products', { method: 'POST', body: JSON.stringify(data) });
       toast('Product added.');
     }
     closeModal('modal-add-product');
-    loadProducts(); loadDashboard();
-  } catch(e){ toast('Error saving product.'); }
+    await loadAdminProducts();
+  } catch(e){ toast('Error saving product: ' + e.message); }
 };
 
 window.deleteProduct = async function(id) {
   if(!confirm('Delete this product?')) return;
   try {
-    await deleteDoc(doc(db,'products',id));
+    await adminFetch('/api/admin/products/' + encodeURIComponent(id), { method: 'DELETE' });
     toast('Product deleted.');
-    loadProducts(); loadDashboard();
-  } catch(e){ toast('Error deleting product.'); }
+    await loadAdminProducts();
+  } catch(e){ toast('Error deleting product: ' + e.message); }
 };
 
 window.setAvailability = async function(id, next) {
   const labels = {'in-stock':'In Stock','made-to-order':'Made to Order','out-of-stock':'Out of Stock'};
   try {
-    await updateDoc(doc(db,'products',id), { availability: next });
+    await adminFetch('/api/admin/products/' + encodeURIComponent(id), { method: 'PATCH', body: JSON.stringify({ availability: next }) });
     toast('Marked as ' + (labels[next]||next) + '.');
-    loadProducts();
-  } catch(e){ toast('Error updating availability.'); }
+    await loadAdminProducts();
+  } catch(e){ toast('Error updating availability: ' + e.message); }
 };
 
 window.removeDemoProducts = async function() {
-  // Real products are always saved with a `categories` array + `productTypes` array (see saveProduct above).
-  // The old dev-only seeder wrote a `page` field instead, which saveProduct never writes — so any product
-  // that has a `page` field is provably leftover demo data, never something the owner added by hand.
   const btn = document.getElementById('sync-btn');
   btn.disabled = true; btn.textContent = 'Checking…';
   try {
-    const snap = await getDocs(collection(db,'products'));
-    const toRemove = snap.docs.filter(d => d.data().page !== undefined);
-    for(const d of toRemove) { await deleteDoc(doc(db,'products',d.id)); }
+    await loadAdminProducts();
+    const toRemove = allProducts.filter(p => p.page !== undefined);
+    for (const p of toRemove) {
+      await adminFetch('/api/admin/products/' + encodeURIComponent(p.id), { method: 'DELETE' });
+    }
     toast(toRemove.length > 0
       ? `Removed ${toRemove.length} demo product${toRemove.length>1?'s':''}.`
       : 'No demo products found — your catalogue is already clean.');
-    loadProducts(); loadDashboard();
-  } catch(e){ toast('Cleanup failed.'); }
+    await loadAdminProducts();
+  } catch(e){ toast('Cleanup failed: ' + e.message); }
   finally { btn.disabled=false; btn.textContent='Remove Demo Products'; }
 };
 
-// ── CUSTOMERS ──
-async function loadCustomers() {} // driven by onSnapshot
+// ── CUSTOMERS (Server-Authoritative API) ──
+let allCustomers = [];
+async function loadAdminCustomers() {
+  try {
+    const data = await adminFetch('/api/admin/customers');
+    allCustomers = data.customers || [];
+    document.getElementById('stat-customers').textContent = allCustomers.length;
+    if (document.getElementById('customers-count')) {
+      document.getElementById('customers-count').textContent = `${allCustomers.length} Customer${allCustomers.length !== 1 ? 's' : ''}`;
+    }
+    renderCustomersData(allCustomers);
+  } catch(e) {
+    renderCustomersData([]);
+  }
+}
+async function loadCustomers() { await loadAdminCustomers(); }
 
 function renderCustomersData(customers) {
   const tbody = document.getElementById('customers-body');
@@ -1552,24 +2656,24 @@ function renderCustomersData(customers) {
     : Object.values(allOrders.reduce((acc, o) => {
         const key = o.email||o.customerName;
         if(!acc[key]) acc[key]={name:o.customerName,email:o.email,phone:o.phone,address:o.address,createdAt:o.createdAt,orders:[],spent:0};
-        if(o.status!=='cancelled') acc[key].spent+=(Number(o.totalAmount||o.amount)||0);
+        if(normFulfilment(o.fulfilmentStatus||o.status)!=='Cancelled') acc[key].spent+=(Number(o.totalAmount||o.amount)||0);
         acc[key].orders.push(o);
         return acc;
       }, {}));
 
   if(!list.length){ tbody.innerHTML='<tr class="empty-row"><td colspan="7">No customers yet</td></tr>'; return; }
 
-  // Compute spent from orders for customers collection entries
   tbody.innerHTML = list.map(c => {
-    const myOrders = allOrders.filter(o => o.email===c.email||o.customerName===c.name);
-    const spent    = myOrders.filter(o=>o.status!=='cancelled').reduce((s,o)=>s+(Number(o.totalAmount||o.amount)||0),0);
+    const myOrders = allOrders.filter(o => (c.uid && o.customerUid === c.uid) || (c.email && o.email === c.email) || o.customerName === c.name);
+    const spent    = myOrders.filter(o=>normFulfilment(o.fulfilmentStatus||o.status)!=='Cancelled').reduce((s,o)=>s+(Number(o.totalAmount||o.amount)||0),0);
+    const addr     = c.address || (c.addr1 ? [c.addr1, c.city, c.state, c.pin].filter(Boolean).join(', ') : '—');
     return `<tr>
-      <td>${c.name||'—'}</td>
-      <td style="font-size:12px;color:var(--silver-dim)">${c.email||'—'}</td>
-      <td style="font-size:12px;color:var(--silver-dim)">${c.phone||'—'}</td>
-      <td style="font-size:12px;color:var(--silver-dim)">${c.address || (c.addr1 ? [c.addr1, c.city, c.state, c.pin].filter(Boolean).join(', ') : '—')}</td>
+      <td>${escHtml(c.name||'—')}</td>
+      <td style="font-size:12px;color:var(--silver-dim)">${escHtml(c.email||'—')}</td>
+      <td style="font-size:12px;color:var(--silver-dim)">${escHtml(c.phone||'—')}</td>
+      <td style="font-size:12px;color:var(--silver-dim)">${escHtml(addr)}</td>
       <td>${c.orderCount||myOrders.length||0}</td>
-      <td>₹${spent.toLocaleString('en-IN')}</td>
+      <td>₹${Number(c.totalSpent ?? spent).toLocaleString('en-IN')}</td>
       <td style="font-size:11px;color:var(--silver-dim)">${fmtDate(c.createdAt)}</td>
     </tr>`;
   }).join('');
@@ -1584,19 +2688,20 @@ let analyticsDays = 30;
 async function loadAnalytics(days) {
   analyticsDays = days;
   try {
-    const oSnap = await getDocs(collection(db,'orders'));
-    const allOrders = oSnap.docs.map(d => ({id:d.id,...d.data()}));
+    const data = await adminFetch('/api/admin/orders?page=1&limit=all');
+    const ordersAll = data.items || allOrders || [];
 
     const now = new Date();
     const cutoff = days === 0 ? null : new Date(now.getTime() - days*24*60*60*1000);
     const orders = cutoff
-      ? allOrders.filter(o => {
-          const d = o.createdAt?.toDate ? o.createdAt.toDate() : new Date(o.createdAt||0);
+      ? ordersAll.filter(o => {
+          const src = o.createdAtIso || o.createdAt;
+          const d = src?.toDate ? src.toDate() : new Date(src||0);
           return d >= cutoff;
         })
-      : allOrders;
+      : ordersAll;
 
-    const active = orders.filter(o => o.status !== 'cancelled');
+    const active = orders.filter(o => normFulfilment(o.fulfilmentStatus||o.status) !== 'Cancelled');
     const revenue = active.reduce((s,o) => s+(Number(o.totalAmount||o.amount)||0), 0);
     const avg = active.length ? Math.round(revenue/active.length) : 0;
     const uniqueC = new Set(orders.map(o => o.email||o.customerName)).size;
@@ -1668,7 +2773,7 @@ async function loadAnalytics(days) {
 
     // New vs returning
     const allCounts = {};
-    allOrders.forEach(o => { const k=o.email||o.customerName; allCounts[k]=(allCounts[k]||0)+1; });
+    ordersAll.forEach(o => { const k=o.email||o.customerName; allCounts[k]=(allCounts[k]||0)+1; });
     let newC=0, retC=0;
     new Set(orders.map(o=>o.email||o.customerName)).forEach(k => {
       allCounts[k] > 1 ? retC++ : newC++;
@@ -1688,104 +2793,7 @@ window.setAnalyticsDays = function(days, btn) {
   loadAnalytics(days);
 };
 
-// ── COUPONS ──
-let allCoupons = [];
-
-async function loadCoupons() {
-  try {
-    const snap = await getDocs(collection(db,'coupons'));
-    allCoupons = snap.docs.map(d => ({id:d.id,...d.data()}));
-    renderCoupons(allCoupons);
-  } catch(e){ renderCoupons([]); }
-}
-
-function renderCoupons(coupons) {
-  document.getElementById('coupons-count').textContent = `${coupons.length} Coupon${coupons.length!==1?'s':''}`;
-  const tbody = document.getElementById('coupons-body');
-  if(!coupons.length){
-    tbody.innerHTML = '<tr class="empty-row"><td colspan="7">No coupons yet</td></tr>';
-    return;
-  }
-  tbody.innerHTML = coupons.map(c => {
-    const discLabel = c.type === 'percent' ? `${c.value}% off` : `₹${c.value} off`;
-    const minLabel  = c.minOrder > 0 ? `₹${Number(c.minOrder).toLocaleString('en-IN')}` : 'None';
-    const expLabel  = c.expiry || '—';
-    const expired   = c.expiry && new Date(c.expiry) < new Date();
-    const statusBadge = (c.status === 'active' && !expired)
-      ? `<span class="badge badge-delivered">Active</span>`
-      : `<span class="badge badge-cancelled">${expired ? 'Expired' : 'Inactive'}</span>`;
-    return `<tr>
-      <td style="font-family:monospace;letter-spacing:2px;font-size:13px;">${c.code||'—'}</td>
-      <td>${discLabel}</td>
-      <td style="font-size:12px;color:var(--silver-dim)">${minLabel}</td>
-      <td style="font-size:12px;color:var(--silver-dim)">${expLabel}</td>
-      <td style="font-size:12px;color:var(--silver-dim)">${c.uses||0}</td>
-      <td>${statusBadge}</td>
-      <td style="display:flex;gap:8px;">
-        <button class="btn-outline btn-sm" onclick="editCoupon('${c.id}')">Edit</button>
-        <button class="btn btn-sm btn-red" onclick="deleteCoupon('${c.id}')">Del</button>
-      </td>
-    </tr>`;
-  }).join('');
-}
-
-window.openAddCoupon = function() {
-  document.getElementById('coupon-modal-title').textContent = 'New Offer / Coupon';
-  ['c-id','c-code','c-value','c-minorder','c-expiry'].forEach(id => document.getElementById(id).value='');
-  document.getElementById('c-type').value   = 'percent';
-  document.getElementById('c-status').value = 'active';
-  document.getElementById('modal-add-coupon').classList.add('open');
-};
-
-window.editCoupon = function(id) {
-  const c = allCoupons.find(x => x.id === id);
-  if(!c) return;
-  document.getElementById('coupon-modal-title').textContent = 'Edit Coupon';
-  document.getElementById('c-id').value       = id;
-  document.getElementById('c-code').value     = c.code||'';
-  document.getElementById('c-type').value     = c.type||'percent';
-  document.getElementById('c-value').value    = c.value||'';
-  document.getElementById('c-minorder').value = c.minOrder||'';
-  document.getElementById('c-expiry').value   = c.expiry||'';
-  document.getElementById('c-status').value   = c.status||'active';
-  document.getElementById('modal-add-coupon').classList.add('open');
-};
-
-window.saveCoupon = async function() {
-  const id   = document.getElementById('c-id').value;
-  const code = document.getElementById('c-code').value.trim().toUpperCase();
-  if(!code){ toast('Coupon code is required.'); return; }
-  const data = {
-    code,
-    type:     document.getElementById('c-type').value,
-    value:    Number(document.getElementById('c-value').value),
-    minOrder: Number(document.getElementById('c-minorder').value)||0,
-    expiry:   document.getElementById('c-expiry').value,
-    status:   document.getElementById('c-status').value,
-    uses:     id ? (allCoupons.find(x=>x.id===id)?.uses||0) : 0
-  };
-  try {
-    if(id) {
-      await updateDoc(doc(db,'coupons',id), data);
-      toast('Coupon updated.');
-    } else {
-      data.createdAt = serverTimestamp();
-      await addDoc(collection(db,'coupons'), data);
-      toast('Coupon created.');
-    }
-    closeModal('modal-add-coupon');
-    loadCoupons();
-  } catch(e){ toast('Error saving coupon.'); }
-};
-
-window.deleteCoupon = async function(id) {
-  if(!confirm('Delete this coupon?')) return;
-  try {
-    await deleteDoc(doc(db,'coupons',id));
-    toast('Coupon deleted.');
-    loadCoupons();
-  } catch(e){ toast('Error deleting coupon.'); }
-};
+// Coupons module temporarily disabled in Phase 2 (historical coupons collection preserved intact in Firestore).
 
 // ── ENQUIRIES ──
 let allEnquiries = [];
@@ -1839,38 +2847,32 @@ window.openAddCustomer = function() {
 };
 
 window.saveCustomer = async function() {
-  const name  = document.getElementById('cust-name').value.trim();
-  const email = document.getElementById('cust-email').value.trim();
-  if(!name){ toast('Customer name is required.'); return; }
+  const payload = {
+    name:    document.getElementById('cust-name').value.trim(),
+    email:   document.getElementById('cust-email').value.trim(),
+    phone:   document.getElementById('cust-phone').value.trim(),
+    address: document.getElementById('cust-address').value.trim(),
+    notes:   document.getElementById('cust-notes').value.trim()
+  };
+  if(!payload.name){ toast('Customer name is required.'); return; }
   try {
-    if(email) {
-      const cSnap = await getDocs(query(collection(db,'customers'), where('email','==',email)));
-      if(!cSnap.empty){ toast('A customer with this email already exists.'); return; }
-    }
-    await addDoc(collection(db,'customers'), {
-      name,
-      email,
-      phone:      document.getElementById('cust-phone').value.trim(),
-      address:    document.getElementById('cust-address').value.trim(),
-      notes:      document.getElementById('cust-notes').value.trim(),
-      orderCount: 0,
-      source:     'manual',
-      createdAt:  serverTimestamp()
-    });
+    await adminFetch('/api/admin/customers', { method: 'POST', body: JSON.stringify(payload) });
     closeModal('modal-add-customer');
     toast('Customer saved.');
-  } catch(e){ toast('Error saving customer.'); }
+    await loadAdminCustomers();
+  } catch(e){ toast('Error saving customer: ' + e.message); }
 };
 
 // ── INVOICE ──
 window.generateInvoice = function(id) {
   const o = allOrders.find(x => x.id === id);
   if(!o){ toast('Order not found.'); return; }
-  const invNo   = 'HOA-' + o.id.slice(-6).toUpperCase();
-  const dt      = o.createdAt?.toDate ? o.createdAt.toDate() : new Date(o.createdAt||Date.now());
+  const invNo   = 'HOA-' + (o.displayId || o.orderNumber || o.id.slice(-8).toUpperCase());
+  const srcDate = o.createdAtIso || o.createdAt;
+  const dt      = srcDate?.toDate ? srcDate.toDate() : new Date(srcDate||Date.now());
   const dateStr = dt.toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'});
   const amount  = Number(o.totalAmount||o.amount)||0;
-  const statusLabel = (o.status||'pending').charAt(0).toUpperCase()+(o.status||'pending').slice(1);
+  const statusLabel = normFulfilment(o.fulfilmentStatus || o.status);
 
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/>
 <title>Invoice ${invNo} - House of Ansh</title>
@@ -1975,35 +2977,44 @@ window.generateInvoice = function(id) {
   w.document.close();
 };
 
-// ── SETTINGS ──
+// ── SETTINGS & AUDIT LOGS (Authoritative API) ──
 async function loadSettings() {
   try {
-    const snap = await getDocs(collection(db,'settings'));
-    if(!snap.empty) {
-      const s = snap.docs[0].data();
-      document.getElementById('set-free-above').value  = s.freeDeliveryAbove ?? 5000;
-      document.getElementById('set-del-charge').value  = s.deliveryCharge ?? 300;
-      document.getElementById('tog-cod').checked       = s.codEnabled ?? false;
+    const data = await adminFetch('/api/admin/settings');
+    const s = data.settings || {};
+    document.getElementById('set-free-above').value  = s.freeShippingThreshold ?? 2999;
+    document.getElementById('set-del-charge').value  = s.standardShippingFee ?? 299;
+    document.getElementById('tog-cod').checked       = false;
+    const founderEl = document.getElementById('set-founder-status');
+    if (founderEl) {
+      founderEl.value = s.founderDeliveryConfigured
+        ? `Enabled (${(s.founderEligiblePins || []).length} approved PIN codes configured)`
+        : 'Awaiting owner PIN list (FOUNDER_DELIVERY_PIN_CODES)';
+    }
+    const auditBody = document.getElementById('audit-log-body');
+    if (auditBody) {
+      const logs = data.auditLogs || [];
+      auditBody.innerHTML = logs.length
+        ? logs.map(l => `<tr>
+            <td style="font-size:11px;color:var(--silver-dim)">${fmtDateTime(l.timestamp)}</td>
+            <td style="font-size:11px;">${escHtml(l.adminEmail || l.adminUid || '—')}</td>
+            <td style="font-family:monospace;font-size:11px;color:var(--white);">${escHtml(l.action || '—')}</td>
+            <td style="font-size:11px;color:var(--silver-dim)">${escHtml(l.targetType || '')} ${escHtml(l.targetId || '')}</td>
+          </tr>`).join('')
+        : '<tr class="empty-row"><td colspan="4">No audit events recorded yet</td></tr>';
     }
   } catch(e){}
 }
 
 window.saveSettings = async function() {
-  const data = {
-    freeDeliveryAbove: Number(document.getElementById('set-free-above').value),
-    deliveryCharge:    Number(document.getElementById('set-del-charge').value),
-    codEnabled:        document.getElementById('tog-cod').checked,
-    onlineEnabled:     true
-  };
   try {
-    const snap = await getDocs(collection(db,'settings'));
-    if(!snap.empty) {
-      await updateDoc(doc(db,'settings',snap.docs[0].id), data);
-    } else {
-      await addDoc(collection(db,'settings'), data);
-    }
-    toast('Settings saved.');
-  } catch(e){ toast('Error saving settings.'); }
+    await adminFetch('/api/admin/settings', {
+      method: 'PUT',
+      body: JSON.stringify({ codEnabled: false, onlineEnabled: true })
+    });
+    toast('Store rules synced cleanly.');
+    await loadSettings();
+  } catch(e){ toast('Error saving settings: ' + e.message); }
 };
 
 // ── REVIEWS ──
@@ -2011,15 +3022,18 @@ let allReviews = [];
 let revFilter = 'all';
 
 function startReviewsListener() {
-  onSnapshot(query(collection(db,'reviews'), orderBy('createdAt','desc')), snap => {
-    allReviews = snap.docs.map(d => ({id:d.id,...d.data()}));
-    renderReviews(allReviews);
-    updateReviewStats();
-    const pending = allReviews.filter(r => (r.status||'pending')==='pending').length;
-    const badge = document.getElementById('rev-badge');
-    if(pending > 0){ badge.textContent=pending; badge.style.display='inline'; }
-    else { badge.style.display='none'; }
-  });
+  try {
+    const unsubRev = onSnapshot(query(collection(db,'reviews'), orderBy('createdAt','desc')), snap => {
+      allReviews = snap.docs.map(d => ({id:d.id,...d.data()}));
+      renderReviews(allReviews);
+      updateReviewStats();
+      const pending = allReviews.filter(r => (r.status||'pending')==='pending').length;
+      const badge = document.getElementById('rev-badge');
+      if(pending > 0){ badge.textContent=pending; badge.style.display='inline'; }
+      else { badge.style.display='none'; }
+    });
+    activeUnsubs.push(unsubRev);
+  } catch(_) {}
 }
 
 function updateReviewStats() {
@@ -2158,15 +3172,21 @@ window.runExport = async function() {
     fromDate.setHours(0,0,0,0);
   }
 
-  const getD  = item => item.createdAt?.toDate ? item.createdAt.toDate() : new Date(item.createdAt||0);
+  const getD  = item => { const src = item.createdAtIso || item.createdAt; return src?.toDate ? src.toDate() : new Date(src||0); };
   const inRange = item => { const d=getD(item); return !fromDate || (d>=fromDate && d<=toDate); };
   const fmt   = d => d ? d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}) : '—';
   const fmtAmt = n => Number(n)||0;
 
-  const orders    = allOrders.filter(inRange);
+  let sourceOrders = allOrders;
+  try {
+    const expData = await adminFetch('/api/admin/orders?page=1&limit=all&export=1');
+    if (Array.isArray(expData.items)) sourceOrders = expData.items;
+  } catch(_) {}
+
+  const orders    = sourceOrders.filter(inRange);
   const enquiries = allEnquiries.filter(inRange);
 
-  const active   = orders.filter(o => o.status !== 'cancelled');
+  const active   = orders.filter(o => normFulfilment(o.fulfilmentStatus||o.status) !== 'Cancelled');
   const revenue  = active.reduce((s,o) => s+fmtAmt(o.totalAmount||o.amount), 0);
   const cost     = active.reduce((s,o) => s+fmtAmt(o.cost), 0);
   const profit   = revenue - cost;
@@ -2211,30 +3231,33 @@ window.runExport = async function() {
 
   // ── SHEET 2: ORDERS ──
   const orderRows = orders.map(o => ({
-    'Order ID':       '#'+o.id.slice(-6).toUpperCase(),
-    'Date':           fmt(getD(o)),
-    'Customer':       o.customerName||'—',
-    'Phone':          o.phone||'—',
-    'Email':          o.email||'—',
-    'Item':           o.item||'—',
-    'Selling Price':  fmtAmt(o.totalAmount||o.amount),
-    'Cost':           fmtAmt(o.cost),
-    'Profit':         fmtAmt(o.totalAmount||o.amount) - fmtAmt(o.cost),
-    'Payment Method': o.paymentMethod||'—',
-    'Status':         o.status||'—',
-    'Source':         o.source==='offline' ? 'Offline' : 'Online',
-    'Address':        o.address||'—',
-    'Notes':          o.notes||'',
+    'Order ID':         '#'+(o.displayId || o.orderNumber || o.id.slice(-8).toUpperCase()),
+    'Date':             fmt(getD(o)),
+    'Customer':         o.customerName||'—',
+    'Phone':            o.phone||'—',
+    'Email':            o.email||'—',
+    'Item':             o.item||'—',
+    'Selling Price':    fmtAmt(o.totalAmount||o.amount),
+    'Cost':             fmtAmt(o.cost),
+    'Profit':           fmtAmt(o.totalAmount||o.amount) - fmtAmt(o.cost),
+    'Payment Method':   o.paymentMethod||'—',
+    'Payment Status':   o.paymentStatus||'Pending',
+    'Fulfilment Status':normFulfilment(o.fulfilmentStatus||o.status),
+    'Courier':          o.courier||'—',
+    'Tracking':         o.trackingNumber||o.tracking||'—',
+    'Source':           o.source==='offline' ? 'Offline' : 'Online',
+    'Address':          o.address||'—',
+    'Notes':            o.notes||'',
   }));
   const wsOrd = XLSX.utils.json_to_sheet(orderRows.length ? orderRows : [{'No orders in period':''}]);
-  wsOrd['!cols'] = [{wch:12},{wch:14},{wch:20},{wch:16},{wch:26},{wch:28},{wch:14},{wch:10},{wch:10},{wch:16},{wch:12},{wch:10},{wch:30},{wch:24}];
+  wsOrd['!cols'] = [{wch:12},{wch:14},{wch:20},{wch:16},{wch:26},{wch:28},{wch:14},{wch:10},{wch:10},{wch:16},{wch:14},{wch:18},{wch:16},{wch:18},{wch:10},{wch:30},{wch:24}];
 
   // ── SHEET 3: CUSTOMERS (all customers) ──
-  const custRows = allOrders.reduce((acc, o) => {
+  const custRows = sourceOrders.reduce((acc, o) => {
     const key = o.email||o.customerName||'';
     if(!key) return acc;
     if(!acc[key]) acc[key]={name:o.customerName||'—',email:o.email||'—',phone:o.phone||'—',address:o.address||'—',orders:0,spent:0,first:getD(o)};
-    if(o.status!=='cancelled') acc[key].spent += fmtAmt(o.totalAmount||o.amount);
+    if(normFulfilment(o.fulfilmentStatus||o.status)!=='Cancelled') acc[key].spent += fmtAmt(o.totalAmount||o.amount);
     acc[key].orders++;
     const d=getD(o); if(d<acc[key].first) acc[key].first=d;
     return acc;

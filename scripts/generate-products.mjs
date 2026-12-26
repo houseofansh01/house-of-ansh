@@ -296,7 +296,7 @@ function renderProductPage(p, slug) {
       }).join('')}</div>`
     : '';
 
-  const checkoutUrl = `/checkout?product=${encodeURIComponent(p.id)}&name=${encodeURIComponent(name)}&price=${encodeURIComponent(String(price))}&img=${encodeURIComponent(mainImageAbs)}`;
+  const checkoutUrl = `/checkout?id=${encodeURIComponent(p.id)}&product=${encodeURIComponent(name)}&price=${encodeURIComponent(String(price))}&availability=${encodeURIComponent(p.availability || 'in-stock')}&img=${encodeURIComponent(mainImageAbs)}`;
   const interactiveUrl = `/product?id=${encodeURIComponent(p.id)}&name=${encodeURIComponent(name)}&cat=${encodeURIComponent(catLabel)}&price=${encodeURIComponent(String(price))}&avail=${encodeURIComponent(p.availability || 'in-stock')}&from=${encodeURIComponent(catPath)}&img=${encodeURIComponent(mainImageAbs)}`;
   const waText = encodeURIComponent(`Hi House of Ansh, I would like to know more about "${name}" (${sku}, ₹${price.toLocaleString('en-IN')}). ${canonical}`);
 

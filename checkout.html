@@ -210,26 +210,20 @@ textarea.form-input{resize:vertical;min-height:80px;}
       </div>
     </div>
 
-    <!-- FOUNDER DELIVERY — shown only when city = Kolkata -->
+    <!-- FOUNDER DELIVERY — gated strictly by owner-approved Kolkata PIN codes -->
     <div id="founder-delivery-section" style="display:none;margin-bottom:28px;">
       <div style="border:1px solid rgba(121,11,19,.35);background:rgba(121,11,19,.05);padding:20px 22px;">
         <div style="display:flex;align-items:flex-start;gap:16px;">
           <input type="checkbox" id="founder-chk" onchange="toggleFounderDelivery()" style="width:18px;height:18px;margin-top:3px;accent-color:#790B13;cursor:pointer;flex-shrink:0;"/>
           <div>
-            <div style="font-family:var(--font-body,'DM Sans',sans-serif);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#790B13;font-weight:600;margin-bottom:6px;">Founder's Personal Delivery &nbsp;·&nbsp; ₹1,499</div>
-            <div style="font-family:var(--font-body,'DM Sans',sans-serif);font-size:14.5px;color:#4A2326;line-height:1.7;">Have Anushree, founder of House of Ansh, personally deliver your order to you. A rare and intimate experience — available exclusively in Kolkata.</div>
+            <div style="font-family:var(--font-body,'DM Sans',sans-serif);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#790B13;font-weight:600;margin-bottom:6px;">Founder's Personal Delivery &nbsp;·&nbsp; ₹1,499 total</div>
+            <div id="founder-desc" style="font-family:var(--font-body,'DM Sans',sans-serif);font-size:14.5px;color:#4A2326;line-height:1.7;">Have Anushree, founder of House of Ansh, personally deliver your order to you. Available exclusively for approved Kolkata PIN codes (standard shipping waived).</div>
           </div>
         </div>
       </div>
     </div>
-
-    <div class="form-section">
-      <div class="form-section-title">Coupon Code</div>
-      <div class="coupon-row">
-        <input class="form-input" id="coupon-input" placeholder="Enter coupon code"/>
-        <button class="coupon-btn" onclick="applyCoupon()">Apply</button>
-      </div>
-      <div class="coupon-msg" id="coupon-msg"></div>
+    <div id="founder-awaiting-note" style="display:none;margin-bottom:24px;padding:12px 16px;border:1px solid rgba(121,11,19,.2);background:rgba(121,11,19,.03);font-family:var(--font-body,'DM Sans',sans-serif);font-size:12.5px;color:#6b4b4d;line-height:1.6;">
+      Founder Delivery (₹1,499) is currently unavailable — awaiting approved Kolkata PIN code list configuration.
     </div>
 
     <div class="form-section">
@@ -248,21 +242,29 @@ textarea.form-input{resize:vertical;min-height:80px;}
         <div class="summary-product-cat" id="sum-cat">—</div>
       </div>
     </div>
-    <div class="summary-line"><span>Product Price</span><span id="sum-price">—</span></div>
-    <div class="summary-line discount" id="sum-discount-row" style="display:none;"><span id="sum-coupon-label">Coupon</span><span id="sum-discount">—</span></div>
-    <div class="summary-line" id="sum-delivery-row"><span>Delivery</span><span id="sum-delivery">—</span></div>
-    <div class="summary-line" id="sum-founder-row" style="display:none;color:#790B13;"><span>Founder's Delivery</span><span id="sum-founder">₹1,499</span></div>
+    <div class="summary-line"><span>Merchandise Subtotal</span><span id="sum-price">—</span></div>
+    <div class="summary-line" id="sum-delivery-row"><span>Shipping</span><span id="sum-delivery">—</span></div>
+    <div class="summary-line" id="sum-founder-row" style="display:none;color:#790B13;"><span>Founder's Delivery (total shipping)</span><span id="sum-founder">₹1,499</span></div>
     <div class="summary-line" id="sum-dispatch-row"><span>Dispatch</span><span id="sum-dispatch">—</span></div>
-    <div class="summary-line total"><span>Total</span><span id="sum-total">—</span></div>
+    <div class="summary-line total"><span>Total (INR)</span><span id="sum-total">—</span></div>
     <div id="cod-notice" style="background:rgba(196,196,196,.07);border:1px solid rgba(196,196,196,.2);border-left:3px solid #d8d8d8;padding:14px 16px;margin-bottom:16px;transition:border-left-color .3s;">
       <div id="checkout-ship-inner">
-        <div style="font-family:'Cinzel',serif;font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:#d8d8d8;margin-bottom:6px;">&#9432; Shipping</div>
+        <div style="font-family:'Cinzel',serif;font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:#d8d8d8;margin-bottom:6px;">&#9432; Shipping &amp; Payment</div>
         <p style="font-family:'Cormorant Garamond',Georgia,serif;font-size:14px;color:#d8d8d8;line-height:1.7;margin:0;">Calculating...</p>
       </div>
     </div>
-    <button class="place-btn" id="place-btn" onclick="placeOrder()">Place Order</button>
+    <div id="online-payment-box" style="border:1px solid rgba(196,196,196,.25);background:rgba(255,255,255,.02);padding:14px 16px;margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span style="font-family:'Cinzel',serif;font-size:8.5px;letter-spacing:2.5px;text-transform:uppercase;color:#d8d8d8;">Online Payment (INR)</span>
+        <span id="payment-gateway-badge" style="font-family:'Cinzel',serif;font-size:7.5px;letter-spacing:1.5px;text-transform:uppercase;padding:3px 8px;border:1px solid rgba(224,140,70,.4);color:#e0a850;">Checking...</span>
+      </div>
+      <div id="payment-box-amount" style="font-family:'Cormorant Garamond',Georgia,serif;font-size:15px;color:#f5f5f5;margin-bottom:6px;">Payable Total: —</div>
+      <div id="payment-gateway-msg" style="font-family:'Cormorant Garamond',Georgia,serif;font-size:13.5px;color:#e0a850;line-height:1.6;">Online payments are temporarily unavailable. Please try again later.</div>
+    </div>
+    <button class="place-btn" id="place-btn" onclick="placeOrder()">Save Unpaid Order (Payment Awaited)</button>
+    <div id="checkout-error" style="display:none;margin-top:12px;padding:10px 14px;background:rgba(224,85,85,.12);border:1px solid rgba(224,85,85,.4);color:#e05555;font-size:13px;line-height:1.5;"></div>
     <div style="font-size:11px;color:var(--silver-dim);text-align:center;margin-top:14px;line-height:1.6;">
-      We will send you a payment link on WhatsApp within 1 hour of placing your order.
+      Online advance payment only (COD is disabled storewide; made-to-order and custom pieces require 100% advance payment). Exact totals are calculated and verified server-side.
     </div>
     <div style="font-size:11px;color:#a07840;background:#0e0a04;border:1px solid #5a3a1040;border-radius:4px;text-align:center;margin-top:10px;padding:10px 14px;line-height:1.7;">
       Please record an unboxing video when opening your parcel. A continuous unboxing video is required to process any return or exchange claim.
@@ -273,20 +275,20 @@ textarea.form-input{resize:vertical;min-height:80px;}
 <!-- SUCCESS -->
 <div id="success-screen">
   <div class="success-icon" style="display:flex;justify-content:center;"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></div>
-  <div class="success-title">Order Placed</div>
-  <div class="success-body">Thank you. Your order has been received.</div>
-  <div class="success-sub">Tap the button below to send your order details to us on WhatsApp. We will confirm your order and share a payment link within 1 hour.</div>
+  <div class="success-title">Order Recorded — Payment Pending</div>
+  <div class="success-body">Your order is saved with Payment Status: <strong id="success-pay-status">Pending (Unpaid)</strong>. It is NOT yet paid or confirmed for dispatch.</div>
+  <div class="success-sub" id="success-payment-note">Online payments are temporarily unavailable. Please try again later. You can view your unpaid order status anytime in <a href="/my-orders" style="text-decoration:underline;">My Orders</a> or tap below to connect with us on WhatsApp.</div>
   <div class="success-id" id="success-id"></div>
+  <div class="success-id" id="success-pay-id" style="margin-top:-20px;color:var(--text-dim);"></div>
   <a id="wa-confirm-btn" href="#" target="_blank" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#25d366;color:#fff;text-decoration:none;padding:15px 32px;font-size:11px;letter-spacing:3px;text-transform:uppercase;margin:0 auto 16px;max-width:320px;width:100%;text-align:center;">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="M2 7l10 6 10-6"/></svg> Send Order on WhatsApp
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="M2 7l10 6 10-6"/></svg> Contact on WhatsApp
   </a>
-  <a href="/" class="back-btn">Continue Shopping</a>
+  <a href="/my-orders" class="back-btn">View My Orders</a>
 </div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
-import { getFirestore, collection, addDoc, getDocs, doc, getDoc, setDoc, updateDoc, query,
-  where, serverTimestamp, increment }
+import { getFirestore, collection, getDocs, doc, getDoc, query, where }
   from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 import { getAuth, onAuthStateChanged }
   from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
@@ -305,11 +307,13 @@ const db   = getFirestore(app);
 const auth = getAuth(app);
 
 let currentUser = null;
+const checkoutIdempotencyKey = (window.crypto && crypto.randomUUID)
+  ? crypto.randomUUID()
+  : ('ord_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10));
 
 // ── AUTH GATE: must be logged in to checkout ──
 onAuthStateChanged(auth, user => {
   if(!user) {
-    // Save full current URL and redirect to login
     window.location.href = '/login?next=' + encodeURIComponent(location.href);
   } else {
     currentUser = user;
@@ -319,10 +323,17 @@ onAuthStateChanged(auth, user => {
 
 async function loadProfile(user) {
   try {
-    // Try loading saved profile by UID
-    const snap = await getDoc(doc(db, 'customers', user.uid));
-    if(snap.exists()) {
-      const p = snap.data();
+    let p = null;
+    try {
+      const token = await user.getIdToken();
+      const res = await fetch('/api/customers/profile', { headers: { Authorization: 'Bearer ' + token } });
+      if(res.ok) { const j = await res.json(); p = j.profile; }
+    } catch(_) {}
+    if(!p) {
+      const snap = await getDoc(doc(db, 'customers', user.uid));
+      if(snap.exists()) p = snap.data();
+    }
+    if(p) {
       if(p.name)  document.getElementById('c-name').value  = p.name;
       if(p.phone) document.getElementById('c-phone').value = p.phone;
       else if(user.phoneNumber) document.getElementById('c-phone').value = user.phoneNumber;
@@ -332,14 +343,11 @@ async function loadProfile(user) {
       if(p.city)  document.getElementById('c-city').value  = p.city;
       if(p.state) document.getElementById('c-state').value = p.state;
       if(p.pin)   document.getElementById('c-pin').value   = p.pin;
-      // Trigger Kolkata check for founder delivery
-      document.getElementById('c-city').dispatchEvent(new Event('input'));
+      document.getElementById('c-pin').dispatchEvent(new Event('input'));
     } else {
-      // Pre-fill from auth at minimum
       if(user.phoneNumber) document.getElementById('c-phone').value = user.phoneNumber;
       if(user.email) document.getElementById('c-email').value = user.email;
     }
-    // Show the pre-fill banner
     document.getElementById('profile-banner').style.display = 'block';
     const nameVal = document.getElementById('c-name').value;
     if(nameVal) document.getElementById('profile-banner-text').textContent = '✓ Welcome back, ' + nameVal.split(' ')[0] + '! Your details are pre-filled.';
@@ -352,77 +360,146 @@ window.toggleGiftMode = function() {
   const on = document.getElementById('gift-toggle').checked;
   document.getElementById('gift-note').style.display = on ? 'block' : 'none';
   if(on) {
-    // Clear name & address so they fill in recipient's
     document.getElementById('c-name').value  = '';
     document.getElementById('c-addr1').value = '';
     document.getElementById('c-city').value  = '';
     document.getElementById('c-state').value = '';
     document.getElementById('c-pin').value   = '';
+    document.getElementById('c-pin').dispatchEvent(new Event('input'));
     document.getElementById('c-name').focus();
   } else {
-    // Restore their own profile
     if(currentUser) loadProfile(currentUser);
   }
 };
 
-// ── URL PARAMS / CART ──
+// ── CANONICAL LINE ITEMS (UI preview only; server recalculates authoritative prices from Firestore) ──
 const params   = new URLSearchParams(location.search);
 const fromCart = params.get('from') === 'cart';
-const cartItems= fromCart ? JSON.parse(localStorage.getItem('hoaCart')||'[]') : [];
+let resolvedItems = [];
 
-const productName = fromCart
-  ? (cartItems.length > 1 ? cartItems.map(i=>i.name).join(', ') : (cartItems[0]?.name||'House of Ansh Jewellery'))
-  : (params.get('product') || 'House of Ansh Jewellery');
-const productPrice= fromCart
-  ? cartItems.reduce((s,i)=>s+(Number(i.price)||0)*i.qty, 0)
-  : Number(params.get('price')) || 0;
-const productImg  = params.get('img')  || '';
-const productCat  = fromCart ? (cartItems[0]?.category||'') : (params.get('category') || '');
-const productId   = params.get('id')   || '';
-const availability = fromCart
-  ? (cartItems.some(i => i.availability === 'made-to-order') ? 'made-to-order' : 'in-stock')
-  : (params.get('availability') || 'in-stock');
+const rawCart  = fromCart ? JSON.parse(localStorage.getItem('hoaCart') || '[]') : [];
+const legacyNamedUrl = !params.get('id') && !!params.get('name');
+const urlPid   = (params.get('id') || (legacyNamedUrl ? (params.get('product') || '') : '')).trim();
+const urlProd  = (params.get('name') || params.get('product') || 'House of Ansh Jewellery').trim();
+const urlCat   = params.get('category') || '';
+const urlImg   = params.get('img') || '';
 
-// ── DELIVERY SETTINGS ──
-let freeAbove    = 5000;
-let deliveryFee  = 300;
-let appliedCoupon= null;
-let discountAmt  = 0;
+let displaySubtotal = 0;
+let displayName = 'House of Ansh Jewellery';
+let displayCat = '';
+let displayAvail = 'in-stock';
 
-async function init() {
-  try {
-    const snap = await getDocs(collection(db,'settings'));
-    if(!snap.empty) {
-      const s = snap.docs[0].data();
-      freeAbove   = s.freeDeliveryAbove ?? 2999;
-      deliveryFee = s.deliveryCharge    ?? 299;
+const FREE_ABOVE   = 2999;
+const DELIVERY_FEE = 299;
+let founderPinsConfigured = false;
+let founderEligiblePins = [];
+let founderDeliveryAmt = 0;
+let paymentProviderConfigured = false;
+let paymentProviderMessage = 'Online payments are temporarily unavailable. Please try again later.';
+
+function recomputePreviewState() {
+  displaySubtotal = resolvedItems.reduce((s, i) => s + (Number(i.previewPrice) || 0) * (Number(i.qty) || 1), 0);
+  displayName = resolvedItems.length > 1
+    ? resolvedItems.map(i => (i.qty > 1 ? `${i.name} × ${i.qty}` : i.name)).join(', ')
+    : (resolvedItems[0] ? (resolvedItems[0].qty > 1 ? `${resolvedItems[0].name} × ${resolvedItems[0].qty}` : resolvedItems[0].name) : urlProd);
+  displayCat = resolvedItems[0]?.category || urlCat || '';
+  displayAvail = resolvedItems.some(i => i.availability === 'made-to-order') ? 'made-to-order' : (resolvedItems[0]?.availability || params.get('availability') || 'in-stock');
+}
+
+async function resolveAuthoritativePreviewItems() {
+  const candidates = fromCart
+    ? rawCart.map(c => ({
+        productId: String(c.productId || c.id || '').trim(),
+        name: String(c.name || '').trim(),
+        qty: Math.max(1, parseInt(c.qty, 10) || 1),
+        variant: String(c.variant || ''),
+        size: String(c.size || ''),
+        category: String(c.category || '')
+      }))
+    : [{
+        productId: String(urlPid).trim(),
+        name: String(urlProd).trim(),
+        qty: Math.max(1, parseInt(params.get('qty') || '1', 10) || 1),
+        variant: String(params.get('variant') || ''),
+        size: String(params.get('size') || ''),
+        category: String(urlCat).trim()
+      }];
+
+  resolvedItems = [];
+  let cartMigrated = false;
+
+  for (const c of candidates) {
+    let pDoc = null;
+    if (c.productId) {
+      try {
+        const snap = await getDoc(doc(db, 'products', c.productId));
+        if (snap.exists()) pDoc = { id: snap.id, ...snap.data() };
+      } catch(_) {}
     }
-  } catch(e){}
-
-  document.getElementById('sum-name').textContent = productName;
-  document.getElementById('sum-cat').textContent  = productCat;
-  document.getElementById('sum-price').textContent= '₹' + productPrice.toLocaleString('en-IN');
-  if(productImg) document.getElementById('sum-img').src = productImg;
-  else document.getElementById('sum-img').style.display = 'none';
-
-  updateSummary();
-
-  const dispEl = document.getElementById('sum-dispatch');
-  if(dispEl) {
-    if(availability === 'made-to-order') {
-      dispEl.textContent = '5 Business Days';
-      dispEl.style.color = 'var(--silver-dim)';
-    } else {
-      dispEl.textContent = 'Immediate';
-      dispEl.style.color = 'var(--green)';
+    if (!pDoc && c.name && c.name !== 'House of Ansh Jewellery') {
+      try {
+        const qSnap = await getDocs(query(collection(db, 'products'), where('name', '==', c.name)));
+        if (!qSnap.empty) {
+          pDoc = { id: qSnap.docs[0].id, ...qSnap.docs[0].data() };
+          cartMigrated = true;
+        }
+      } catch(_) {}
+    }
+    if (pDoc) {
+      resolvedItems.push({
+        productId: pDoc.id,
+        name: pDoc.name || c.name,
+        previewPrice: Number(pDoc.price) || 0,
+        qty: c.qty,
+        variant: c.variant,
+        size: c.size,
+        availability: pDoc.availability || 'in-stock',
+        category: Array.isArray(pDoc.categories) ? pDoc.categories.join(', ') : (pDoc.category || c.category)
+      });
     }
   }
 
-  document.getElementById('loading').style.display = 'none';
-  document.getElementById('checkout-wrap').style.display = 'grid';
+  // Self-heal legacy hoaCart items without canonical productId
+  if (fromCart && cartMigrated && resolvedItems.length) {
+    try {
+      const updatedCart = resolvedItems.map(i => ({
+        id: i.productId,
+        productId: i.productId,
+        name: i.name,
+        price: i.previewPrice,
+        category: i.category,
+        availability: i.availability,
+        qty: i.qty
+      }));
+      localStorage.setItem('hoaCart', JSON.stringify(updatedCart));
+    } catch(_) {}
+  }
+
+  recomputePreviewState();
 }
 
-let founderDeliveryAmt = 0;
+function updateFounderEligibilityUI() {
+  const pinVal = (document.getElementById('c-pin').value || '').trim();
+  const sec = document.getElementById('founder-delivery-section');
+  const waitNote = document.getElementById('founder-awaiting-note');
+  const chk = document.getElementById('founder-chk');
+  const isEligible = founderPinsConfigured && /^\d{6}$/.test(pinVal) && founderEligiblePins.includes(pinVal);
+
+  if (isEligible) {
+    if (sec) sec.style.display = 'block';
+    if (waitNote) waitNote.style.display = 'none';
+  } else {
+    if (sec) sec.style.display = 'none';
+    if (chk) chk.checked = false;
+    founderDeliveryAmt = 0;
+    const row = document.getElementById('sum-founder-row');
+    if (row) row.style.display = 'none';
+    if (waitNote) {
+      waitNote.style.display = !founderPinsConfigured ? 'block' : 'none';
+    }
+  }
+  updateSummary();
+}
 
 window.toggleFounderDelivery = function() {
   const chk = document.getElementById('founder-chk');
@@ -432,96 +509,137 @@ window.toggleFounderDelivery = function() {
   updateSummary();
 };
 
-// Show/hide founder delivery section based on city
-document.addEventListener('DOMContentLoaded', function() {
-  const cityInput = document.getElementById('c-city');
-  if(cityInput) {
-    cityInput.addEventListener('input', function() {
-      const sec = document.getElementById('founder-delivery-section');
-      const isKolkata = /kolkata/i.test(cityInput.value.trim());
-      if(sec) sec.style.display = isKolkata ? 'block' : 'none';
-      if(!isKolkata) {
-        const chk = document.getElementById('founder-chk');
-        if(chk) chk.checked = false;
-        founderDeliveryAmt = 0;
-        const row = document.getElementById('sum-founder-row');
-        if(row) row.style.display = 'none';
-        updateSummary();
-      }
-    });
-  }
-});
-
 function updateSummary() {
-  const subtotal = productPrice - discountAmt;
-  const del = subtotal >= freeAbove ? 0 : deliveryFee;
-  const total = subtotal + del + founderDeliveryAmt;
+  const subtotal = displaySubtotal;
+  // Standard shipping applies only when Founder Delivery is NOT chosen (never stacked)
+  const standardDel = subtotal >= FREE_ABOVE ? 0 : DELIVERY_FEE;
+  const shippingTotal = founderDeliveryAmt > 0 ? founderDeliveryAmt : standardDel;
+  const total = subtotal + shippingTotal;
 
-  if(del === 0) {
-    document.getElementById('sum-delivery').textContent = 'FREE';
-    document.getElementById('sum-delivery').style.color = 'var(--green)';
+  if (founderDeliveryAmt > 0) {
+    document.getElementById('sum-delivery-row').style.display = 'none';
   } else {
-    document.getElementById('sum-delivery').textContent = '₹' + del.toLocaleString('en-IN');
-    document.getElementById('sum-delivery').style.color = '';
+    document.getElementById('sum-delivery-row').style.display = 'flex';
+    if(standardDel === 0) {
+      document.getElementById('sum-delivery').textContent = 'FREE';
+      document.getElementById('sum-delivery').style.color = 'var(--green)';
+    } else {
+      document.getElementById('sum-delivery').textContent = '₹' + standardDel.toLocaleString('en-IN');
+      document.getElementById('sum-delivery').style.color = '';
+    }
   }
   document.getElementById('sum-total').textContent = '₹' + total.toLocaleString('en-IN');
+  const payAmtEl = document.getElementById('payment-box-amount');
+  if (payAmtEl) payAmtEl.textContent = `Payable Total: ₹${total.toLocaleString('en-IN')} INR`;
 
-  // Update shipping notice
   const notice = document.getElementById('cod-notice');
   const inner  = document.getElementById('checkout-ship-inner');
   if(notice && inner) {
-    if(del === 0) {
+    if(founderDeliveryAmt > 0) {
+      notice.style.borderLeftColor = '#790B13';
+      inner.innerHTML = '<div style="font-family:var(--font-body,\'DM Sans\',sans-serif);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#790B13;font-weight:600;margin-bottom:5px;">Founder\'s Delivery Selected</div>'
+        + '<p style="font-family:var(--font-body,\'DM Sans\',sans-serif);font-size:13.5px;color:#4A2326;line-height:1.6;margin:0;">₹1,499 total delivery (standard shipping not added on top).</p>';
+    } else if(standardDel === 0) {
       notice.style.borderLeftColor = '#0F7B46';
       inner.innerHTML = '<div style="font-family:var(--font-body,\'DM Sans\',sans-serif);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#0F7B46;font-weight:600;margin-bottom:5px;">&#10003; Free Shipping</div>'
-        + '<p style="font-family:var(--font-body,\'DM Sans\',sans-serif);font-size:13.5px;color:#0F7B46;line-height:1.6;margin:0;">Your order qualifies for free shipping!</p>';
+        + '<p style="font-family:var(--font-body,\'DM Sans\',sans-serif);font-size:13.5px;color:#0F7B46;line-height:1.6;margin:0;">Your order qualifies for free shipping (₹2,999+).</p>';
     } else {
-      const rem = freeAbove - subtotal;
+      const rem = Math.max(0, FREE_ABOVE - subtotal);
       notice.style.borderLeftColor = '#790B13';
       inner.innerHTML = '<div style="font-family:var(--font-body,\'DM Sans\',sans-serif);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#790B13;font-weight:600;margin-bottom:6px;">&#9432; Shipping</div>'
-        + '<p style="font-family:var(--font-body,\'DM Sans\',sans-serif);font-size:13.5px;color:#4A2326;line-height:1.6;margin:0 0 8px;">Add &#x20B9;' + rem.toLocaleString('en-IN') + ' more for free shipping. &#x20B9;' + deliveryFee + ' delivery fee applies.</p>'
-        + '<div style="height:3px;background:rgba(121,11,19,.14);border-radius:2px;overflow:hidden;"><div style="height:100%;width:' + Math.min(95,Math.round(subtotal/freeAbove*100)) + '%;background:#790B13;border-radius:2px;"></div></div>';
+        + '<p style="font-family:var(--font-body,\'DM Sans\',sans-serif);font-size:13.5px;color:#4A2326;line-height:1.6;margin:0 0 8px;">Add &#x20B9;' + rem.toLocaleString('en-IN') + ' more for free shipping. &#x20B9;' + DELIVERY_FEE + ' delivery fee applies.</p>'
+        + '<div style="height:3px;background:rgba(121,11,19,.14);border-radius:2px;overflow:hidden;"><div style="height:100%;width:' + Math.min(95,Math.round(subtotal/FREE_ABOVE*100)) + '%;background:#790B13;border-radius:2px;"></div></div>';
     }
   }
 }
 
-// ── COUPON ──
-window.applyCoupon = async function() {
-  const code = document.getElementById('coupon-input').value.trim().toUpperCase();
-  const msg  = document.getElementById('coupon-msg');
-  if(!code){ msg.textContent = ''; return; }
+function updatePaymentBoxUI() {
+  const badge = document.getElementById('payment-gateway-badge');
+  const msgEl = document.getElementById('payment-gateway-msg');
+  const btn   = document.getElementById('place-btn');
+  if (paymentProviderConfigured) {
+    if (badge) { badge.textContent = 'Ready'; badge.style.color = 'var(--green)'; badge.style.borderColor = 'var(--green)'; }
+    if (msgEl) { msgEl.textContent = 'Secure server-verified online payment ready.'; msgEl.style.color = 'var(--silver)'; }
+    if (btn) { btn.textContent = 'Proceed to Online Payment'; btn.disabled = false; }
+  } else {
+    if (badge) { badge.textContent = 'Unavailable'; badge.style.color = '#e0a850'; badge.style.borderColor = 'rgba(224,140,70,.4)'; }
+    if (msgEl) { msgEl.textContent = paymentProviderMessage || 'Online payments are temporarily unavailable. Please try again later.'; msgEl.style.color = '#e0a850'; }
+    if (btn) { btn.textContent = 'Online Payments Unavailable'; btn.disabled = true; }
+  }
+}
 
+async function init() {
   try {
-    const snap = await getDocs(query(collection(db,'coupons'), where('code','==',code)));
-    if(snap.empty){ msg.className='coupon-msg coupon-err'; msg.textContent='Invalid coupon code.'; return; }
-
-    const c = snap.docs[0].data();
-    const cid = snap.docs[0].id;
-
-    if(c.status !== 'active'){ msg.className='coupon-msg coupon-err'; msg.textContent='This coupon is inactive.'; return; }
-    if(c.expiry && new Date(c.expiry) < new Date()){ msg.className='coupon-msg coupon-err'; msg.textContent='This coupon has expired.'; return; }
-    if(c.minOrder > 0 && productPrice < c.minOrder){
-      msg.className='coupon-msg coupon-err';
-      msg.textContent=`Minimum order ₹${c.minOrder.toLocaleString('en-IN')} required.`;
-      return;
+    const res = await fetch('/api/health');
+    if (res.ok) {
+      const j = await res.json();
+      founderPinsConfigured = Boolean(j.rules?.founderDeliveryConfigured);
+      founderEligiblePins = Array.isArray(j.rules?.founderEligiblePins) ? j.rules.founderEligiblePins : [];
+      if (j.rules?.paymentProvider) {
+        paymentProviderConfigured = Boolean(j.rules.paymentProvider.configured);
+        paymentProviderMessage = j.rules.paymentProvider.message || paymentProviderMessage;
+      }
     }
+  } catch(_) {}
 
-    discountAmt = c.type === 'percent'
-      ? Math.round(productPrice * c.value / 100)
-      : Math.min(c.value, productPrice);
+  updatePaymentBoxUI();
+  await resolveAuthoritativePreviewItems();
 
-    appliedCoupon = { id: cid, code, ...c };
+  const errEl = document.getElementById('checkout-error');
+  if (!resolvedItems.length) {
+    document.getElementById('place-btn').disabled = true;
+    errEl.style.display = 'block';
+    errEl.textContent = 'We could not resolve canonical product IDs for your item(s). Please re-add from our collection pages before checking out.';
+  } else if (resolvedItems.some(i => i.availability === 'out-of-stock')) {
+    document.getElementById('place-btn').disabled = true;
+    errEl.style.display = 'block';
+    errEl.textContent = 'One or more items in your selection are currently sold out.';
+  }
 
-    document.getElementById('sum-discount-row').style.display = 'flex';
-    document.getElementById('sum-coupon-label').textContent   = `Coupon (${code})`;
-    document.getElementById('sum-discount').textContent       = '-₹' + discountAmt.toLocaleString('en-IN');
-    msg.className='coupon-msg coupon-ok';
-    msg.textContent=`✓ Coupon applied — ₹${discountAmt.toLocaleString('en-IN')} off`;
-    updateSummary();
-  } catch(e){ msg.className='coupon-msg coupon-err'; msg.textContent='Error checking coupon.'; }
-};
+  document.getElementById('sum-name').textContent = displayName;
+  document.getElementById('sum-cat').textContent  = displayCat;
+  document.getElementById('sum-price').textContent= '₹' + displaySubtotal.toLocaleString('en-IN');
+  if(urlImg) document.getElementById('sum-img').src = urlImg;
+  else document.getElementById('sum-img').style.display = 'none';
 
-// ── PLACE ORDER ──
+  updateFounderEligibilityUI();
+
+  const dispEl = document.getElementById('sum-dispatch');
+  if(dispEl) {
+    if(displayAvail === 'made-to-order') {
+      dispEl.textContent = 'Made to Order (100% advance)';
+      dispEl.style.color = 'var(--silver-dim)';
+    } else {
+      dispEl.textContent = '2–3 business days';
+      dispEl.style.color = 'var(--green)';
+    }
+  }
+
+  document.getElementById('loading').style.display = 'none';
+  document.getElementById('checkout-wrap').style.display = 'grid';
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  const pinInput = document.getElementById('c-pin');
+  const cityInput = document.getElementById('c-city');
+  if(pinInput) pinInput.addEventListener('input', updateFounderEligibilityUI);
+  if(cityInput) cityInput.addEventListener('input', updateFounderEligibilityUI);
+});
+
+// ── SERVER-AUTHORITATIVE ORDER CREATION ──
 window.placeOrder = async function() {
+  const errEl = document.getElementById('checkout-error');
+  errEl.style.display = 'none';
+  errEl.textContent = '';
+
+  if (!paymentProviderConfigured) {
+    const btnEl = document.getElementById('place-btn');
+    if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'Online Payments Unavailable'; }
+    errEl.style.display = 'block';
+    errEl.textContent = paymentProviderMessage || 'Online payments are temporarily unavailable. Please try again later.';
+    return;
+  }
+
   const name  = document.getElementById('c-name').value.trim();
   const phone = document.getElementById('c-phone').value.trim();
   const email = document.getElementById('c-email').value.trim();
@@ -530,146 +648,114 @@ window.placeOrder = async function() {
   const state = document.getElementById('c-state').value.trim();
   const pin   = document.getElementById('c-pin').value.trim();
   const notes = document.getElementById('c-notes').value.trim();
+  const giftMode = Boolean(document.getElementById('gift-toggle')?.checked);
+  const founderDelivery = Boolean(document.getElementById('founder-chk')?.checked);
 
-  if(!name || !phone || !addr1 || !city || !pin){
-    alert('Please fill in all required fields — name, phone, address, city and PIN.');
+  if(!name || !phone || !email || !addr1 || !city || !state || !/^\d{6}$/.test(pin)){
+    errEl.style.display = 'block';
+    errEl.textContent = 'Please complete name, phone, email, address, city, state, and a valid 6-digit PIN code.';
+    return;
+  }
+  if(!currentUser) {
+    window.location.href = '/login?next=' + encodeURIComponent(location.href);
+    return;
+  }
+  if(!resolvedItems.length) {
+    errEl.style.display = 'block';
+    errEl.textContent = 'No valid product selected. Please return to the shop and add your item again.';
     return;
   }
 
   const btn = document.getElementById('place-btn');
   btn.disabled = true;
-  btn.textContent = 'Placing Order...';
-
-  const del    = (productPrice - discountAmt) >= freeAbove ? 0 : deliveryFee;
-  const total  = productPrice - discountAmt + del + founderDeliveryAmt;
-  const address= `${addr1}, ${city}, ${state} — ${pin}`;
+  btn.textContent = 'Verifying & Placing Order...';
 
   try {
-    // Save order
-    const orderRef = await addDoc(collection(db,'orders'), {
-      customerName:  name,
-      phone,
-      email,
-      address,
-      item:          productName,
-      productId,
-      category:      productCat,
-      amount:        productPrice,
-      discount:      discountAmt,
-      deliveryCharge:del,
-      founderDelivery: founderDeliveryAmt > 0,
-      founderDeliveryCharge: founderDeliveryAmt,
-      totalAmount:   total,
-      couponCode:    appliedCoupon?.code || '',
-      notes,
-      availability,
-      status:        'pending',
-      paymentStatus: 'unpaid',
-      createdAt:     serverTimestamp()
+    const idToken = await currentUser.getIdToken();
+    const res = await fetch('/api/orders/create', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer ' + idToken
+      },
+      body: JSON.stringify({
+        items: resolvedItems.map(i => ({
+          productId: i.productId,
+          qty: i.qty,
+          variant: i.variant || '',
+          size: i.size || ''
+        })),
+        customerName: name,
+        phone,
+        email,
+        shippingAddress: { addr1, city, state, pin, country: 'India' },
+        giftMode,
+        founderDelivery,
+        notes,
+        idempotencyKey: checkoutIdempotencyKey
+      })
     });
 
-    // Save/update customer profile by UID for fast pre-fill next time
-    const isGift = document.getElementById('gift-toggle') && document.getElementById('gift-toggle').checked;
-    if(currentUser) {
-      const custRef = doc(db, 'customers', currentUser.uid);
-      const custSnap = await getDoc(custRef);
-      const profileName  = isGift ? (custSnap.exists() ? custSnap.data().name  : name)  : name;
-      const profilePhone = isGift ? (custSnap.exists() ? custSnap.data().phone : phone) : phone;
-      const profileAddr1 = isGift ? (custSnap.exists() ? custSnap.data().addr1 : addr1) : addr1;
-      const profileCity  = isGift ? (custSnap.exists() ? custSnap.data().city  : city)  : city;
-      const profileState = isGift ? (custSnap.exists() ? custSnap.data().state : state) : state;
-      const profilePin   = isGift ? (custSnap.exists() ? custSnap.data().pin   : pin)   : pin;
-      await setDoc(custRef, {
-        name:  profileName,
-        email: currentUser.email || email,
-        phone: profilePhone,
-        addr1: profileAddr1,
-        city:  profileCity,
-        state: profileState,
-        pin:   profilePin,
-        address: [profileAddr1, profileCity, profileState, profilePin].filter(Boolean).join(', '),
-        orderCount: increment(1),
-        updatedAt: serverTimestamp()
-      }, { merge: true });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || !json.ok || !json.order) {
+      throw new Error(json.message || 'Unable to place order. Please verify your details and try again.');
     }
 
-    // Increment coupon usage
-    if(appliedCoupon?.id) {
-      await updateDoc(doc(db,'coupons',appliedCoupon.id), { uses: increment(1) });
-    }
-
-    // Clear cart if came from cart
+    const order = json.order;
     if(fromCart) localStorage.removeItem('hoaCart');
 
-    // Email admin notification
-    const orderId  = orderRef.id.slice(-8).toUpperCase();
-    if(window.emailjs && window._ejsReady) {
-      try {
-        emailjs.send(window._ejsSvc, window._ejsTpl, {
-          from_name:    name,
-          from_email:   email || '(not provided)',
-          phone:        phone || '(not provided)',
-          enquiry_type: 'New Order',
-          message:
-            'Order ID: #' + orderId + '\n' +
-            'Item: ' + productName + '\n' +
-            'Amount: ₹' + total.toLocaleString('en-IN') + '\n' +
-            (discountAmt > 0 ? 'Coupon: ' + (appliedCoupon?.code||'') + ' (-₹' + discountAmt.toLocaleString('en-IN') + ')\n' : '') +
-            'Delivery: ' + (del === 0 ? 'Free' : '₹' + del.toLocaleString('en-IN')) + '\n' +
-            (founderDeliveryAmt > 0 ? 'Founder Delivery: ₹1,499\n' : '') +
-            'Address: ' + address + '\n' +
-            (notes ? 'Notes: ' + notes : '')
-        }, window._ejsKey);
-      } catch(ejsErr) {}
-      // Customer order confirmation email
-      if(email && window._ejsCustTpl) {
-        try {
-          emailjs.send(window._ejsSvc, window._ejsCustTpl, {
-            to_email:      email,
-            customer_name: name,
-            subject:       'Order Placed — #' + orderId + ' | House of Ansh',
-            message:
-              'Your order has been placed! Here are your details:\n\n' +
-              'Order ID: #' + orderId + '\n' +
-              'Item: ' + productName + '\n' +
-              'Amount: ₹' + total.toLocaleString('en-IN') + '\n' +
-              (discountAmt > 0 ? 'Discount: -₹' + discountAmt.toLocaleString('en-IN') + ' (' + (appliedCoupon?.code||'') + ')\n' : '') +
-              'Delivery Address: ' + address + '\n\n' +
-              'We will share a payment link on WhatsApp at +91-74390-49616 within 1 hour.\n' +
-              'You can track your order at houseofansh.in/my-orders'
-          }, window._ejsKey);
-        } catch(ejsErr2) {}
-      }
-    }
+    // Record durable payment intent/attempt via gateway-independent backend (never fakes success)
+    let createdPayment = null;
+    let payProviderMsg = paymentProviderMessage || 'Online payments are temporarily unavailable. Please try again later.';
+    try {
+      const pRes = await fetch('/api/payments/create', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: 'Bearer ' + idToken
+        },
+        body: JSON.stringify({
+          orderId: order.id,
+          idempotencyKey: ('pay_' + checkoutIdempotencyKey).slice(0, 128)
+        })
+      });
+      const pJson = await pRes.json().catch(() => ({}));
+      if (pJson?.payment) createdPayment = pJson.payment;
+      if (pJson?.message) payProviderMsg = pJson.message;
+    } catch(_) {}
 
-    // Build WhatsApp message
-    const waMsg    = encodeURIComponent(
+    const waMsg = encodeURIComponent(
       `Hello House of Ansh! 🌸\n\n` +
-      `I just placed an order on your website.\n\n` +
-      `*Order ID:* #${orderId}\n` +
-      `*Name:* ${name}\n` +
-      `*Phone:* ${phone}\n` +
-      `*Item:* ${productName}\n` +
-      `*Amount:* ₹${total.toLocaleString('en-IN')}\n` +
-      (appliedCoupon ? `*Coupon:* ${appliedCoupon.code} (-₹${discountAmt.toLocaleString('en-IN')})\n` : '') +
-      `*Delivery:* ${del === 0 ? 'Free' : '₹' + del.toLocaleString('en-IN')}\n` +
-      (founderDeliveryAmt > 0 ? `*Founder's Personal Delivery by Anushree:* ₹1,499\n` : '') +
-      `*Dispatch:* ${availability === 'made-to-order' ? 'Made to Order — 5 Business Days' : 'Immediate'}\n` +
-      `*Address:* ${address}\n\n` +
-      `Please confirm my order and share the payment link. Thank you!`
+      `I placed an unpaid order #${order.displayId}.\n\n` +
+      `*Name:* ${order.customerName}\n` +
+      `*Item(s):* ${order.item}\n` +
+      `*Merchandise Subtotal:* ₹${Number(order.merchandiseSubtotal).toLocaleString('en-IN')}\n` +
+      `*Shipping:* ${order.shippingCharge === 0 ? 'Free' : '₹' + Number(order.shippingCharge).toLocaleString('en-IN')}\n` +
+      `*Total (INR):* ₹${Number(order.totalAmount).toLocaleString('en-IN')}\n` +
+      `*Fulfilment Status:* ${order.fulfilmentStatus}\n` +
+      `*Payment Status:* ${order.paymentStatus}\n` +
+      (createdPayment ? `*Payment Ref ID:* ${createdPayment.paymentId} (${createdPayment.paymentStatus})\n` : '') +
+      `*Address:* ${order.address}`
     );
     document.getElementById('wa-confirm-btn').href = `https://wa.me/917439049616?text=${waMsg}`;
-
-    // Show success
+    document.getElementById('success-pay-status').textContent = `${order.paymentStatus || 'Pending'} (Unpaid — Awaiting Online Payment)`;
+    const noteEl = document.getElementById('success-payment-note');
+    if (noteEl) {
+      noteEl.textContent = `${payProviderMsg} Your order remains pending payment and will not be marked paid until verified online payment succeeds.`;
+    }
+    const payIdEl = document.getElementById('success-pay-id');
+    if (payIdEl) {
+      payIdEl.textContent = createdPayment ? `Payment Record ID: ${createdPayment.paymentId} · Status: ${createdPayment.paymentStatus}` : '';
+    }
     document.getElementById('checkout-wrap').style.display = 'none';
     document.getElementById('success-screen').style.display = 'block';
-    document.getElementById('success-id').textContent = 'Order ID: #' + orderId;
+    document.getElementById('success-id').textContent = 'Order ID: #' + order.displayId + ' · Total: ₹' + Number(order.totalAmount).toLocaleString('en-IN');
 
   } catch(e) {
-    console.error(e);
     btn.disabled = false;
-    btn.textContent = 'Place Order';
-    alert('Something went wrong. Please try again.');
+    btn.textContent = paymentProviderConfigured ? 'Proceed to Online Payment' : 'Save Unpaid Order (Payment Awaited)';
+    errEl.style.display = 'block';
+    errEl.textContent = e.message || 'Something went wrong. Please try again.';
   }
 };
 

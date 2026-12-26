@@ -6,6 +6,12 @@
   ],
   "headers": [
     {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store, max-age=0" }
+      ]
+    },
+    {
       "source": "/(.*)",
       "has": [
         { "type": "host", "value": "house-of-ansh.vercel.app" }

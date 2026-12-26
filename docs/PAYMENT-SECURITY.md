@@ -1,0 +1,24 @@
+# HOUSE OF ANSH — PAYMENT SECURITY CONTROLS
+
+---
+
+## 1. Defense-in-Depth Control Summary
+
+| Threat Vector | Phase 3 Control Implemented | Code Location |
+| :--- | :--- | :--- |
+| **Client Amount Manipulation** | Payable `amount` & `amountPaise` fetched exclusively from `orders/{orderId}` inside Firestore transaction; mismatched `body.amount` rejected `400 PAYMENT_AMOUNT_MISMATCH`. | `lib/server/payments/payment-service.js` |
+| **Fake Browser Success Claims** | `POST /api/payments/verify` rejects `status: 'SUCCESS'` / `paid: true` without provider adapter verification (`503 PAYMENT_PROVIDER_NOT_CONFIGURED`). `admin.html` has zero manual `Mark Online Payment Paid` buttons. | `lib/server/payments/payment-verification.js`, `admin.html` |
+| **Cross-Customer Payment / Order Access** | All customer payment creation and inspection verify `order.customerUid === user.uid` (or `user.email_verified === true` on unlinked historical orders). | `lib/server/payments/payment-service.js`, `api/payments/[id].js` |
+| **Direct Client DB Manipulation** | `firestore.rules` denies all client creates/updates/deletes on `payments`, `refunds`, and all client reads/writes on `paymentIdempotencies`, `refundIdempotencies`, `paymentWebhookEvents`, and `providerTransactions`. | `firestore.rules` |
+| **Sensitive Card / Credential Storage** | Never accepts or persists PAN/card numbers, CVV, UPI PINs, or unrestricted raw gateway responses (`sanitizeProviderReference` whitelists minimal safe ref keys only). | `lib/server/payments/payment-repository.js` |
+| **Webhook Spoofing, Cross-Order Replay & Reference Reuse** | Rejects `Origin` browser headers (`403`), unknown/unconfigured providers (`400`/`503`), unsigned payloads (`401`), parses raw JSON/form-urlencoded payloads cleanly, binds `orderId`, `currency`, and `amountPaise`, deduplicates event IDs & post-refund delayed `SUCCESS` replays against matching `providerTransactionId` (rejecting mismatched IDs `409 PROVIDER_TXN_MISMATCH`), and preserves original `providerTransactions` lock `createdAt`. | `api/payments/webhook/[provider].js`, `lib/server/payments/webhook-service.js`, `lib/server/payments/payment-verification.js` |
+| **Duplicate Creation, Unconfigured Checkout & Over-Refund** | Blocks public unconfigured checkout (`503 PAYMENT_PROVIDER_NOT_CONFIGURED`) & duplicate active unpaid orders (`409 DUPLICATE_UNPAID_ORDER`); strict positive safe-integer `amountPaise` validation (no silent rounding); mandatory `idempotencyKey` on payments/refunds + `confirmManualRefund` & external ref on `COMPLETED` manual refunds; transactional review/note/refund/manual-resolution serialization on `paymentReconciliations`; atomic `pendingRefundsPaise` / `refundedAmountPaise` accounting. | `api/orders/create.js`, `lib/server/payments/refund-service.js`, `reconciliation-service.js` |
+| **Late Payment Settlement Race** | Both `verifyCustomerPayment` and `processProviderWebhook` inspect linked `orders` inside `db.runTransaction` (`detectLateSettlementConflict`). Verified payments on `Cancelled`, `inventoryReleasedAtIso`, released-reservation, or terminal orders set `payments.paymentStatus = 'RECONCILIATION_REQUIRED'`, leave cancelled orders untouched, and create deterministic `paymentReconciliations/rec_<paymentId>` cases atomically. | `lib/server/payments/reconciliation-service.js`, `payment-verification.js`, `webhook-service.js` |
+| **Reconciliation Access & Resolution Integrity** | Customers cannot read/create/modify `paymentReconciliations` (`firestore.rules` + `withAdmin`); `adminNotes` omitted from `sanitizePaymentForCustomer`; refund linkage enforces `idempotencyKey`, balance bounds, and external manual confirmation before `REFUNDED`; manual closure requires `confirmManualResolution` + >=10-char explanation and never reactivates cancelled orders. | `api/admin/reconciliations/*`, `refund-service.js`, `firestore.rules` |
+| **Abandoned Stock Hoarding** | Protected `POST /api/internal/cleanup-reservations`, `GET /api/admin/orders`, and admin cancellation transitions (`updateAdminOrder` / `overrideAdminOrderStatus`) transactionally release unpaid stock reservations while leaving settled `Paid` orders untouched. | `lib/server/order-service.js`, `api/internal/cleanup-reservations.js` |
+| **Payment vs Fulfilment Conflation** | Distinct status machines: `ALLOWED_PAYMENT_TRANSITIONS` (`payment-status.js`) never touches `orders.fulfilmentStatus`; `updateAdminOrder` (`order-service.js`) never marks online payments `Paid`. | `lib/server/payments/payment-status.js`, `lib/server/order-service.js` |
+
+---
+
+## 2. Deployment Restriction Notice
+- `firestore.rules` and `firestore.indexes.json` are updated locally in the repository and verified via tests, but have **NOT** been deployed to live Firebase `house-of-ansh`. Deployed production rules remain `UNKNOWN` until Firebase CLI access is configured.

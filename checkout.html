@@ -16,12 +16,12 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Cinzel:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap"/></noscript>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
-:root{--black:#060606;--deep:#090909;--surface:#0e0e0e;--surface2:#131313;--border:#1a1a1a;--border2:#242424;--silver:#d8d8d8;--silver-dim:#b8b8b8;--silver-lo:#2c2c2c;--silver-hi:#f2f2f2;--white:#f5f5f5;--text:#aaaaaa;--text-dim:#999999;--green:#4caf7d;--red:#e05555;--fg:'Cormorant Garamond',serif;--fh:'Cinzel',serif;--fp:'Playfair Display',serif;}
+:root{--black:#FAF0E6;--deep:#F0E3DA;--surface:#FDF9F5;--surface2:#FDF9F5;--border:#E4D2CB;--border2:#E2BFBF;--silver:#5A1826;--silver-dim:#380F18;--silver-lo:#87545C;--silver-hi:#380F18;--white:#5A1826;--text:#380F18;--text-dim:#87545C;--green:#5A1826;--red:#91505D;--fg:'Cormorant Garamond',serif;--fh:'Cinzel',serif;--fp:'Playfair Display',serif;}
 body{background:var(--black);color:var(--white);font-family:var(--fg);min-height:100vh;}
 a{color:inherit;text-decoration:none;}ul{list-style:none;}button{cursor:pointer;}
 
 /* NAV */
-nav{position:sticky;top:0;left:0;right:0;z-index:900;display:flex;align-items:center;justify-content:space-between;padding:20px 56px;background:rgba(6,6,6,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
+nav{position:sticky;top:0;left:0;right:0;z-index:900;display:flex;align-items:center;justify-content:space-between;padding:20px 56px;background:rgba(250,240,230,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
 .nl{display:flex;align-items:center;gap:11px;text-decoration:none;}
 .nl-logo{height:42px;width:auto;object-fit:contain;filter:brightness(1.05);}
 .nl-t{display:flex;flex-direction:column;}
@@ -31,15 +31,15 @@ nav{position:sticky;top:0;left:0;right:0;z-index:900;display:flex;align-items:ce
 .nm > li{position:relative;}
 .nm > li > a{font-family:var(--fh);font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--silver-dim);text-decoration:none;transition:color .3s;padding:10px 16px;display:block;}
 .nm > li > a:hover{color:var(--white);}
-.dropdown{position:absolute;top:100%;left:50%;transform:translateX(-50%) translateY(-6px);background:rgba(9,9,9,.98);backdrop-filter:blur(16px);border:1px solid var(--border2);min-width:200px;padding:8px 0;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;}
+.dropdown{position:absolute;top:100%;left:50%;transform:translateX(-50%) translateY(-6px);background:rgba(253,249,245,.98);backdrop-filter:blur(16px);border:1px solid var(--border2);min-width:200px;padding:8px 0;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;}
 .nm > li:hover > .dropdown{opacity:1;pointer-events:all;transform:translateX(-50%) translateY(0);}
 .dropdown a{display:block;font-family:var(--fh);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--silver-dim);text-decoration:none;padding:10px 20px;transition:color .2s,background .2s;}
-.dropdown a:hover{color:var(--white);background:rgba(255,255,255,.03);}
+.dropdown a:hover{color:var(--white);background:rgba(90,24,38,.03);}
 .has-sub{position:relative;}
-.sub-dropdown{position:absolute;top:0;left:100%;background:rgba(9,9,9,.98);backdrop-filter:blur(16px);border:1px solid var(--border2);min-width:220px;padding:8px 0;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;transform:translateX(-6px);}
+.sub-dropdown{position:absolute;top:0;left:100%;background:rgba(253,249,245,.98);backdrop-filter:blur(16px);border:1px solid var(--border2);min-width:220px;padding:8px 0;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;transform:translateX(-6px);}
 .dropdown > .has-sub:hover > .sub-dropdown{opacity:1;pointer-events:all;transform:translateX(0);}
 .sub-dropdown a{display:block;font-family:var(--fh);font-size:8.5px;letter-spacing:2px;text-transform:uppercase;color:var(--silver-dim);text-decoration:none;padding:10px 20px;transition:color .2s,background .2s;}
-.sub-dropdown a:hover{color:var(--white);background:rgba(255,255,255,.03);}
+.sub-dropdown a:hover{color:var(--white);background:rgba(90,24,38,.03);}
 .nav-icons{display:flex;align-items:center;}
 .nav-icon{background:none;border:none;cursor:pointer;color:var(--silver-dim);padding:8px 9px;transition:color .3s;display:flex;align-items:center;justify-content:center;}
 .nav-icon:hover,.nav-icon.active-icon{color:var(--silver);}
@@ -49,13 +49,13 @@ nav{position:sticky;top:0;left:0;right:0;z-index:900;display:flex;align-items:ce
 @media(max-width:860px){
   nav{padding:16px 24px;}
   .hamburger{display:flex;}
-  .nm{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;min-height:calc(100vh - 60px);background:rgba(6,6,6,.97);padding:16px 0;overflow-y:auto;border-top:1px solid rgba(196,196,196,.12);z-index:901;}
+  .nm{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;min-height:calc(100vh - 60px);background:rgba(250,240,230,.95);padding:16px 0;overflow-y:auto;border-top:1px solid rgba(196,132,143,.12);z-index:901;}
   .nm.open{display:flex!important;align-items:stretch;}
   .nm > li > a{padding:14px 24px;font-size:10px;text-align:center;}
-  .nm > li > .dropdown{display:none;position:relative!important;left:auto!important;right:auto!important;top:auto!important;transform:none!important;opacity:1!important;pointer-events:all!important;box-shadow:none!important;min-width:0!important;width:100%!important;padding:6px 0;border:none;background:rgba(255,255,255,.05);text-align:center;transition:none!important;}
+  .nm > li > .dropdown{display:none;position:relative!important;left:auto!important;right:auto!important;top:auto!important;transform:none!important;opacity:1!important;pointer-events:all!important;box-shadow:none!important;min-width:0!important;width:100%!important;padding:6px 0;border:none;background:rgba(90,24,38,.05);text-align:center;transition:none!important;}
   .nm > li.mob-open > .dropdown{display:block;}
   .nm > li > .dropdown a{text-align:center;padding:11px 0;display:block;color:var(--silver)!important;font-size:9px;letter-spacing:2px;width:100%;}
-  .sub-dropdown{display:none;position:static;opacity:1;pointer-events:all;transform:none;padding:4px 0;border:none;background:rgba(255,255,255,.04);min-width:0;width:100%;text-align:center;}
+  .sub-dropdown{display:none;position:static;opacity:1;pointer-events:all;transform:none;padding:4px 0;border:none;background:rgba(90,24,38,.04);min-width:0;width:100%;text-align:center;}
   .has-sub.mob-open > .sub-dropdown{display:block;}
   .sub-dropdown a{text-align:center;padding:10px 0;display:block;color:var(--silver)!important;width:100%;}
   .nav-icon{display:none;}
@@ -154,20 +154,20 @@ textarea.form-input{resize:vertical;min-height:80px;}
 <div id="loading" class="page-loader">Loading...</div>
 
 <!-- CHECKOUT FORM -->
-<h1 style="max-width:960px;margin:28px auto 0;padding:0 20px;font-family:var(--fh,Cinzel,serif);font-size:clamp(20px,3vw,28px);font-weight:400;letter-spacing:4px;text-transform:uppercase;color:var(--white,#f2f2f2);">Checkout</h1>
+<h1 style="max-width:960px;margin:28px auto 0;padding:0 20px;font-family:var(--fh,Cinzel,serif);font-size:clamp(20px,3vw,28px);font-weight:400;letter-spacing:4px;text-transform:uppercase;color:var(--white,#380F18);">Checkout</h1>
 <div id="checkout-wrap" class="checkout-wrap" style="display:none;">
   <!-- Left: Form -->
   <div>
     <!-- Profile pre-fill banner -->
-    <div id="profile-banner" style="display:none;background:rgba(196,196,196,.06);border:1px solid rgba(196,196,196,.14);padding:14px 18px;margin-bottom:22px;">
+    <div id="profile-banner" style="display:none;background:rgba(196,132,143,.06);border:1px solid rgba(196,132,143,.14);padding:14px 18px;margin-bottom:22px;">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-        <span id="profile-banner-text" style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#b8b8b8;">&#10003; Your details have been pre-filled</span>
+        <span id="profile-banner-text" style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#380F18;">&#10003; Your details have been pre-filled</span>
         <label style="display:flex;align-items:center;gap:9px;cursor:pointer;">
-          <input type="checkbox" id="gift-toggle" onchange="window.toggleGiftMode()" style="width:15px;height:15px;accent-color:#d8d8d8;cursor:pointer;flex-shrink:0;">
-          <span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#f2f2f2;">Ordering for someone else?</span>
+          <input type="checkbox" id="gift-toggle" onchange="window.toggleGiftMode()" style="width:15px;height:15px;accent-color:#380F18;cursor:pointer;flex-shrink:0;">
+          <span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#380F18;">Ordering for someone else?</span>
         </label>
       </div>
-      <div id="gift-note" style="display:none;margin-top:10px;font-family:'Cormorant Garamond',serif;font-size:15px;color:#b8b8b8;font-style:italic;">Update the name and delivery address below for your recipient — your email stays attached so you can track the order.</div>
+      <div id="gift-note" style="display:none;margin-top:10px;font-family:'Cormorant Garamond',serif;font-size:15px;color:#380F18;font-style:italic;">Update the name and delivery address below for your recipient — your email stays attached so you can track the order.</div>
     </div>
 
     <div class="form-section">
@@ -212,17 +212,17 @@ textarea.form-input{resize:vertical;min-height:80px;}
 
     <!-- FOUNDER DELIVERY — gated strictly by owner-approved Kolkata PIN codes -->
     <div id="founder-delivery-section" style="display:none;margin-bottom:28px;">
-      <div style="border:1px solid rgba(121,11,19,.35);background:rgba(121,11,19,.05);padding:20px 22px;">
+      <div style="border:1px solid rgba(90,24,38,.35);background:rgba(90,24,38,.05);padding:20px 22px;">
         <div style="display:flex;align-items:flex-start;gap:16px;">
-          <input type="checkbox" id="founder-chk" onchange="toggleFounderDelivery()" style="width:18px;height:18px;margin-top:3px;accent-color:#790B13;cursor:pointer;flex-shrink:0;"/>
+          <input type="checkbox" id="founder-chk" onchange="toggleFounderDelivery()" style="width:18px;height:18px;margin-top:3px;accent-color:#5A1826;cursor:pointer;flex-shrink:0;"/>
           <div>
-            <div style="font-family:var(--font-body,'DM Sans',sans-serif);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#790B13;font-weight:600;margin-bottom:6px;">Founder's Personal Delivery &nbsp;·&nbsp; ₹1,499 total</div>
-            <div id="founder-desc" style="font-family:var(--font-body,'DM Sans',sans-serif);font-size:14.5px;color:#4A2326;line-height:1.7;">Have Anushree, founder of House of Ansh, personally deliver your order to you. Available exclusively for approved Kolkata PIN codes (standard shipping waived).</div>
+            <div style="font-family:var(--font-body,'DM Sans',sans-serif);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#5A1826;font-weight:600;margin-bottom:6px;">Founder's Personal Delivery &nbsp;·&nbsp; ₹1,499 total</div>
+            <div id="founder-desc" style="font-family:var(--font-body,'DM Sans',sans-serif);font-size:14.5px;color:#380F18;line-height:1.7;">Have Anushree, founder of House of Ansh, personally deliver your order to you. Available exclusively for approved Kolkata PIN codes (standard shipping waived).</div>
           </div>
         </div>
       </div>
     </div>
-    <div id="founder-awaiting-note" style="display:none;margin-bottom:24px;padding:12px 16px;border:1px solid rgba(121,11,19,.2);background:rgba(121,11,19,.03);font-family:var(--font-body,'DM Sans',sans-serif);font-size:12.5px;color:#6b4b4d;line-height:1.6;">
+    <div id="founder-awaiting-note" style="display:none;margin-bottom:24px;padding:12px 16px;border:1px solid rgba(90,24,38,.2);background:rgba(90,24,38,.03);font-family:var(--font-body,'DM Sans',sans-serif);font-size:12.5px;color:#87545C;line-height:1.6;">
       Founder Delivery (₹1,499) is currently unavailable — awaiting approved Kolkata PIN code list configuration.
     </div>
 
@@ -244,29 +244,29 @@ textarea.form-input{resize:vertical;min-height:80px;}
     </div>
     <div class="summary-line"><span>Merchandise Subtotal</span><span id="sum-price">—</span></div>
     <div class="summary-line" id="sum-delivery-row"><span>Shipping</span><span id="sum-delivery">—</span></div>
-    <div class="summary-line" id="sum-founder-row" style="display:none;color:#790B13;"><span>Founder's Delivery (total shipping)</span><span id="sum-founder">₹1,499</span></div>
+    <div class="summary-line" id="sum-founder-row" style="display:none;color:#5A1826;"><span>Founder's Delivery (total shipping)</span><span id="sum-founder">₹1,499</span></div>
     <div class="summary-line" id="sum-dispatch-row"><span>Dispatch</span><span id="sum-dispatch">—</span></div>
     <div class="summary-line total"><span>Total (INR)</span><span id="sum-total">—</span></div>
-    <div id="cod-notice" style="background:rgba(196,196,196,.07);border:1px solid rgba(196,196,196,.2);border-left:3px solid #d8d8d8;padding:14px 16px;margin-bottom:16px;transition:border-left-color .3s;">
+    <div id="cod-notice" style="background:rgba(196,132,143,.07);border:1px solid rgba(196,132,143,.2);border-left:3px solid #380F18;padding:14px 16px;margin-bottom:16px;transition:border-left-color .3s;">
       <div id="checkout-ship-inner">
-        <div style="font-family:'Cinzel',serif;font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:#d8d8d8;margin-bottom:6px;">&#9432; Shipping &amp; Payment</div>
-        <p style="font-family:'Cormorant Garamond',Georgia,serif;font-size:14px;color:#d8d8d8;line-height:1.7;margin:0;">Calculating...</p>
+        <div style="font-family:'Cinzel',serif;font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:#380F18;margin-bottom:6px;">&#9432; Shipping &amp; Payment</div>
+        <p style="font-family:'Cormorant Garamond',Georgia,serif;font-size:14px;color:#380F18;line-height:1.7;margin:0;">Calculating...</p>
       </div>
     </div>
-    <div id="online-payment-box" style="border:1px solid rgba(196,196,196,.25);background:rgba(255,255,255,.02);padding:14px 16px;margin-bottom:16px;">
+    <div id="online-payment-box" style="border:1px solid rgba(196,132,143,.25);background:rgba(90,24,38,.02);padding:14px 16px;margin-bottom:16px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <span style="font-family:'Cinzel',serif;font-size:8.5px;letter-spacing:2.5px;text-transform:uppercase;color:#d8d8d8;">Online Payment (INR)</span>
-        <span id="payment-gateway-badge" style="font-family:'Cinzel',serif;font-size:7.5px;letter-spacing:1.5px;text-transform:uppercase;padding:3px 8px;border:1px solid rgba(224,140,70,.4);color:#e0a850;">Checking...</span>
+        <span style="font-family:'Cinzel',serif;font-size:8.5px;letter-spacing:2.5px;text-transform:uppercase;color:#380F18;">Online Payment (INR)</span>
+        <span id="payment-gateway-badge" style="font-family:'Cinzel',serif;font-size:7.5px;letter-spacing:1.5px;text-transform:uppercase;padding:3px 8px;border:1px solid rgba(196,132,143,.45);color:#91505D;">Checking...</span>
       </div>
-      <div id="payment-box-amount" style="font-family:'Cormorant Garamond',Georgia,serif;font-size:15px;color:#f5f5f5;margin-bottom:6px;">Payable Total: —</div>
-      <div id="payment-gateway-msg" style="font-family:'Cormorant Garamond',Georgia,serif;font-size:13.5px;color:#e0a850;line-height:1.6;">Online payments are temporarily unavailable. Please try again later.</div>
+      <div id="payment-box-amount" style="font-family:'Cormorant Garamond',Georgia,serif;font-size:15px;color:#380F18;margin-bottom:6px;">Payable Total: —</div>
+      <div id="payment-gateway-msg" style="font-family:'Cormorant Garamond',Georgia,serif;font-size:13.5px;color:#91505D;line-height:1.6;">Online payments are temporarily unavailable. Please try again later.</div>
     </div>
     <button class="place-btn" id="place-btn" onclick="placeOrder()">Save Unpaid Order (Payment Awaited)</button>
-    <div id="checkout-error" style="display:none;margin-top:12px;padding:10px 14px;background:rgba(224,85,85,.12);border:1px solid rgba(224,85,85,.4);color:#e05555;font-size:13px;line-height:1.5;"></div>
+    <div id="checkout-error" style="display:none;margin-top:12px;padding:10px 14px;background:rgba(145,80,93,.12);border:1px solid rgba(145,80,93,.4);color:#91505D;font-size:13px;line-height:1.5;"></div>
     <div style="font-size:11px;color:var(--silver-dim);text-align:center;margin-top:14px;line-height:1.6;">
       Online advance payment only (COD is disabled storewide; made-to-order and custom pieces require 100% advance payment). Exact totals are calculated and verified server-side.
     </div>
-    <div style="font-size:11px;color:#a07840;background:#0e0a04;border:1px solid #5a3a1040;border-radius:4px;text-align:center;margin-top:10px;padding:10px 14px;line-height:1.7;">
+    <div style="font-size:11px;color:#5A1826;background:#EBD2CE;border:1px solid #E2BFBF;border-left:3px solid #5A1826;border-radius:4px;text-align:center;margin-top:10px;padding:10px 14px;line-height:1.7;">
       Please record an unboxing video when opening your parcel. A continuous unboxing video is required to process any return or exchange claim.
     </div>
   </div>
@@ -280,7 +280,7 @@ textarea.form-input{resize:vertical;min-height:80px;}
   <div class="success-sub" id="success-payment-note">Online payments are temporarily unavailable. Please try again later. You can view your unpaid order status anytime in <a href="/my-orders" style="text-decoration:underline;">My Orders</a> or tap below to connect with us on WhatsApp.</div>
   <div class="success-id" id="success-id"></div>
   <div class="success-id" id="success-pay-id" style="margin-top:-20px;color:var(--text-dim);"></div>
-  <a id="wa-confirm-btn" href="#" target="_blank" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#25d366;color:#fff;text-decoration:none;padding:15px 32px;font-size:11px;letter-spacing:3px;text-transform:uppercase;margin:0 auto 16px;max-width:320px;width:100%;text-align:center;">
+  <a id="wa-confirm-btn" href="#" target="_blank" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#5A1826;color:#FDF9F5;text-decoration:none;padding:15px 32px;font-size:11px;letter-spacing:3px;text-transform:uppercase;margin:0 auto 16px;max-width:320px;width:100%;text-align:center;">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="M2 7l10 6 10-6"/></svg> Contact on WhatsApp
   </a>
   <a href="/my-orders" class="back-btn">View My Orders</a>
@@ -536,19 +536,19 @@ function updateSummary() {
   const inner  = document.getElementById('checkout-ship-inner');
   if(notice && inner) {
     if(founderDeliveryAmt > 0) {
-      notice.style.borderLeftColor = '#790B13';
-      inner.innerHTML = '<div style="font-family:var(--font-body,\'DM Sans\',sans-serif);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#790B13;font-weight:600;margin-bottom:5px;">Founder\'s Delivery Selected</div>'
-        + '<p style="font-family:var(--font-body,\'DM Sans\',sans-serif);font-size:13.5px;color:#4A2326;line-height:1.6;margin:0;">₹1,499 total delivery (standard shipping not added on top).</p>';
+      notice.style.borderLeftColor = '#5A1826';
+      inner.innerHTML = '<div style="font-family:var(--font-body,\'DM Sans\',sans-serif);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#5A1826;font-weight:600;margin-bottom:5px;">Founder\'s Delivery Selected</div>'
+        + '<p style="font-family:var(--font-body,\'DM Sans\',sans-serif);font-size:13.5px;color:#380F18;line-height:1.6;margin:0;">₹1,499 total delivery (standard shipping not added on top).</p>';
     } else if(standardDel === 0) {
-      notice.style.borderLeftColor = '#0F7B46';
-      inner.innerHTML = '<div style="font-family:var(--font-body,\'DM Sans\',sans-serif);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#0F7B46;font-weight:600;margin-bottom:5px;">&#10003; Free Shipping</div>'
-        + '<p style="font-family:var(--font-body,\'DM Sans\',sans-serif);font-size:13.5px;color:#0F7B46;line-height:1.6;margin:0;">Your order qualifies for free shipping (₹2,999+).</p>';
+      notice.style.borderLeftColor = '#5A1826';
+      inner.innerHTML = '<div style="font-family:var(--font-body,\'DM Sans\',sans-serif);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#5A1826;font-weight:600;margin-bottom:5px;">&#10003; Free Shipping</div>'
+        + '<p style="font-family:var(--font-body,\'DM Sans\',sans-serif);font-size:13.5px;color:#5A1826;line-height:1.6;margin:0;">Your order qualifies for free shipping (₹2,999+).</p>';
     } else {
       const rem = Math.max(0, FREE_ABOVE - subtotal);
-      notice.style.borderLeftColor = '#790B13';
-      inner.innerHTML = '<div style="font-family:var(--font-body,\'DM Sans\',sans-serif);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#790B13;font-weight:600;margin-bottom:6px;">&#9432; Shipping</div>'
-        + '<p style="font-family:var(--font-body,\'DM Sans\',sans-serif);font-size:13.5px;color:#4A2326;line-height:1.6;margin:0 0 8px;">Add &#x20B9;' + rem.toLocaleString('en-IN') + ' more for free shipping. &#x20B9;' + DELIVERY_FEE + ' delivery fee applies.</p>'
-        + '<div style="height:3px;background:rgba(121,11,19,.14);border-radius:2px;overflow:hidden;"><div style="height:100%;width:' + Math.min(95,Math.round(subtotal/FREE_ABOVE*100)) + '%;background:#790B13;border-radius:2px;"></div></div>';
+      notice.style.borderLeftColor = '#5A1826';
+      inner.innerHTML = '<div style="font-family:var(--font-body,\'DM Sans\',sans-serif);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#5A1826;font-weight:600;margin-bottom:6px;">&#9432; Shipping</div>'
+        + '<p style="font-family:var(--font-body,\'DM Sans\',sans-serif);font-size:13.5px;color:#380F18;line-height:1.6;margin:0 0 8px;">Add &#x20B9;' + rem.toLocaleString('en-IN') + ' more for free shipping. &#x20B9;' + DELIVERY_FEE + ' delivery fee applies.</p>'
+        + '<div style="height:3px;background:rgba(90,24,38,.14);border-radius:2px;overflow:hidden;"><div style="height:100%;width:' + Math.min(95,Math.round(subtotal/FREE_ABOVE*100)) + '%;background:#5A1826;border-radius:2px;"></div></div>';
     }
   }
 }
@@ -562,8 +562,8 @@ function updatePaymentBoxUI() {
     if (msgEl) { msgEl.textContent = 'Secure server-verified online payment ready.'; msgEl.style.color = 'var(--silver)'; }
     if (btn) { btn.textContent = 'Proceed to Online Payment'; btn.disabled = false; }
   } else {
-    if (badge) { badge.textContent = 'Unavailable'; badge.style.color = '#e0a850'; badge.style.borderColor = 'rgba(224,140,70,.4)'; }
-    if (msgEl) { msgEl.textContent = paymentProviderMessage || 'Online payments are temporarily unavailable. Please try again later.'; msgEl.style.color = '#e0a850'; }
+    if (badge) { badge.textContent = 'Unavailable'; badge.style.color = '#91505D'; badge.style.borderColor = 'rgba(196,132,143,.45)'; }
+    if (msgEl) { msgEl.textContent = paymentProviderMessage || 'Online payments are temporarily unavailable. Please try again later.'; msgEl.style.color = '#91505D'; }
     if (btn) { btn.textContent = 'Online Payments Unavailable'; btn.disabled = true; }
   }
 }

@@ -12,9 +12,9 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 :root{
-  --black:#0a0a0a;--surface:#111;--surface2:#1a1a1a;--border:#2a2a2a;
-  --white:#f5f5f5;--silver:#c4c4c4;--silver-dim:#888;--text:#aaa;
-  --accent:#c4c4c4;--red:#e05555;--green:#4caf7d;--blue:#5b8dee;
+  --black:#FAF0E6;--surface:#FDF9F5;--surface2:#FDF9F5;--border:#E4D2CB;
+  --white:#5A1826;--silver:#5A1826;--silver-dim:#380F18;--text:#380F18;
+  --accent:#5A1826;--red:#91505D;--green:#5A1826;--blue:#5A1826;
   --fh:'Helvetica Neue',Arial,sans-serif;
 }
 body{background:var(--black);color:var(--white);font-family:var(--fh);min-height:100vh;}
@@ -46,7 +46,7 @@ body{background:var(--black);color:var(--white);font-family:var(--fh);min-height
 .nav-item{display:block;padding:11px 24px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--silver-dim);cursor:pointer;border-left:2px solid transparent;transition:all .2s;}
 .nav-item:hover{color:var(--white);background:var(--surface2);}
 .nav-item.active{color:var(--white);border-left-color:var(--silver);background:var(--surface2);}
-.nav-section{font-size:9px;letter-spacing:3px;color:#444;text-transform:uppercase;padding:20px 24px 8px;}
+.nav-section{font-size:9px;letter-spacing:3px;color:#87545C;text-transform:uppercase;padding:20px 24px 8px;}
 
 /* ── MAIN CONTENT ── */
 .main{flex:1;padding:32px;overflow-x:hidden;}
@@ -70,15 +70,15 @@ body{background:var(--black);color:var(--white);font-family:var(--fh);min-height
 .btn-outline:hover{border-color:var(--silver-dim);color:var(--white);}
 .btn-sm{padding:5px 12px;font-size:9px;}
 .btn-red{background:var(--red);color:var(--white);}
-.btn-red:hover{background:#c94444;}
+.btn-red:hover{background:#380F18;}
 .avail-toggle{border:1px solid;cursor:pointer;font-family:var(--fh);font-size:8px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;transition:filter .2s;background:none;white-space:nowrap;}
 .avail-toggle:hover{filter:brightness(1.3);}
-.avail-stock{color:#4caf7d;border-color:#4caf7d55;background:#4caf7d08;}
-.avail-mto{color:#e0a830;border-color:#e0a83055;background:#e0a83008;}
-.avail-oos{color:#e05555;border-color:#e0555555;background:#e0555508;}
+.avail-stock{color:#5A1826;border-color:#E2BFBF;background:#E2BFBF;}
+.avail-mto{color:#91505D;border-color:#E2BFBF;background:#E2BFBF;}
+.avail-oos{color:#91505D;border-color:#E2BFBF;background:#E2BFBF;}
 .avail-select{border:1px solid;cursor:pointer;font-family:var(--fh);font-size:8px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 22px 4px 10px;transition:filter .2s;white-space:nowrap;appearance:none;-webkit-appearance:none;background-repeat:no-repeat;background-position:right 7px center;background-size:8px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23888' fill='none' stroke-width='1.4'/%3E%3C/svg%3E");}
 .avail-select:hover{filter:brightness(1.3);}
-.avail-select option{background:var(--surface2,#1a1a1a);color:var(--text,#ccc);}
+.avail-select option{background:var(--surface2,#E4D2CB);color:var(--text,#380F18);}
 
 table{width:100%;border-collapse:collapse;}
 thead th{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--silver-dim);padding:10px 14px;text-align:left;border-bottom:1px solid var(--border);}
@@ -89,20 +89,20 @@ tbody tr:hover{background:var(--surface2);}
 
 /* ── BADGES ── */
 .badge{display:inline-block;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;border-radius:2px;}
-.badge-pending{background:rgba(255,193,7,.12);color:#ffc107;}
-.badge-confirmed{background:rgba(91,141,238,.12);color:var(--blue);}
-.badge-shipped{background:rgba(196,196,196,.1);color:var(--silver);}
-.badge-delivered{background:rgba(76,175,125,.12);color:var(--green);}
-.badge-cancelled{background:rgba(224,85,85,.12);color:var(--red);}
-.badge-new-enq{background:rgba(255,193,7,.12);color:#ffc107;}
-.badge-read-enq{background:rgba(76,175,125,.12);color:var(--green);}
+.badge-pending{background:rgba(196,132,143,.12);color:#91505D;}
+.badge-confirmed{background:rgba(90,24,38,.12);color:var(--blue);}
+.badge-shipped{background:rgba(196,132,143,.1);color:var(--silver);}
+.badge-delivered{background:rgba(90,24,38,.12);color:var(--green);}
+.badge-cancelled{background:rgba(145,80,93,.12);color:var(--red);}
+.badge-new-enq{background:rgba(196,132,143,.12);color:#91505D;}
+.badge-read-enq{background:rgba(90,24,38,.12);color:var(--green);}
 .enq-msg-cell{max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .enq-actions{display:flex;gap:6px;flex-wrap:wrap;}
 .btn-icon{background:none;border:1px solid var(--border2);color:var(--silver-dim);font-size:10px;letter-spacing:1px;padding:5px 10px;border-radius:2px;cursor:pointer;transition:color .2s,border-color .2s;white-space:nowrap;text-decoration:none;display:inline-block;}
 .btn-icon:hover{color:var(--white);border-color:var(--silver-dim);}
 
 /* ── MODAL ── */
-.modal-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:500;align-items:center;justify-content:center;padding:20px;}
+.modal-ov{display:none;position:fixed;inset:0;background:rgba(56,15,24,.7);z-index:500;align-items:center;justify-content:center;padding:20px;}
 .modal-ov.open{display:flex;}
 .modal-box{background:var(--surface);border:1px solid var(--border);padding:36px;width:100%;max-width:500px;max-height:90vh;overflow-y:auto;}
 .modal-title{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--silver);margin-bottom:24px;}
@@ -231,12 +231,12 @@ window._loadExtScript=function(src){
       <div class="nav-item" onclick="showPage('orders')">Orders</div>
       <div class="nav-item" onclick="showPage('payments')">Payments</div>
       <div class="nav-item" onclick="showPage('products')">Products</div>
-      <div class="nav-item" onclick="showPage('enquiries')" id="nav-enquiries">Enquiries <span id="enq-badge" style="display:none;background:#790B13;color:#FFF0DC;font-size:9px;font-family:var(--fh);padding:2px 7px;border-radius:10px;margin-left:4px;vertical-align:middle;"></span></div>
-      <div class="nav-item" onclick="showPage('reviews')" id="nav-reviews">Reviews <span id="rev-badge" style="display:none;background:#790B13;color:#FFF0DC;font-size:9px;font-family:var(--fh);padding:2px 7px;border-radius:10px;margin-left:4px;vertical-align:middle;font-weight:600;"></span></div>
+      <div class="nav-item" onclick="showPage('enquiries')" id="nav-enquiries">Enquiries <span id="enq-badge" style="display:none;background:#5A1826;color:#FAF0E6;font-size:9px;font-family:var(--fh);padding:2px 7px;border-radius:10px;margin-left:4px;vertical-align:middle;"></span></div>
+      <div class="nav-item" onclick="showPage('reviews')" id="nav-reviews">Reviews <span id="rev-badge" style="display:none;background:#5A1826;color:#FAF0E6;font-size:9px;font-family:var(--fh);padding:2px 7px;border-radius:10px;margin-left:4px;vertical-align:middle;font-weight:600;"></span></div>
       <div class="nav-section">More</div>
       <div class="nav-item" onclick="showPage('customers')">Customers</div>
       <div class="nav-item" onclick="showPage('analytics')">Analytics</div>
-      <div class="nav-item" onclick="showPage('returns')" id="nav-returns">Returns &amp; Exchanges <span id="returns-badge" style="display:none;background:#e05555;color:#fff;font-size:9px;font-family:var(--fh);padding:2px 7px;border-radius:10px;margin-left:4px;vertical-align:middle;"></span></div>
+      <div class="nav-item" onclick="showPage('returns')" id="nav-returns">Returns &amp; Exchanges <span id="returns-badge" style="display:none;background:#91505D;color:#FDF9F5;font-size:9px;font-family:var(--fh);padding:2px 7px;border-radius:10px;margin-left:4px;vertical-align:middle;"></span></div>
       <div class="nav-item" onclick="showPage('settings')">Delivery &amp; Audit Settings</div>
     </div>
 
@@ -273,7 +273,7 @@ window._loadExtScript=function(src){
 
         <!-- ROW 2: Status metrics -->
         <div class="stats-row" style="margin-top:12px;">
-          <div class="stat-card" style="border-left:2px solid #790B13;">
+          <div class="stat-card" style="border-left:2px solid #5A1826;">
             <div class="stat-label">Pending Orders</div>
             <div class="stat-value" id="stat-pending">—</div>
             <div class="stat-sub">awaiting action</div>
@@ -283,7 +283,7 @@ window._loadExtScript=function(src){
             <div class="stat-value" id="stat-unpaid">—</div>
             <div class="stat-sub">payment not received</div>
           </div>
-          <div class="stat-card" style="border-left:2px solid #790B13;">
+          <div class="stat-card" style="border-left:2px solid #5A1826;">
             <div class="stat-label">Founder Deliveries</div>
             <div class="stat-value" id="stat-founder">—</div>
             <div class="stat-sub">personal by Anushree</div>
@@ -533,15 +533,15 @@ window._loadExtScript=function(src){
         </div>
 
         <div id="pay-panel-ledger">
-        <div id="pay-provider-banner" style="background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.3);padding:14px 18px;margin-bottom:20px;font-size:13px;color:var(--silver-dim);line-height:1.6;">
-          Payment Provider Status: <strong style="color:#c9a84c;" id="pay-provider-status">Checking...</strong> — Online payments cannot be manually marked as SUCCESS; verification requires a configured live provider (PayU future phase).
+        <div id="pay-provider-banner" style="background:rgba(196,132,143,.08);border:1px solid rgba(196,132,143,.3);padding:14px 18px;margin-bottom:20px;font-size:13px;color:var(--silver-dim);line-height:1.6;">
+          Payment Provider Status: <strong style="color:#91505D;" id="pay-provider-status">Checking...</strong> — Online payments cannot be manually marked as SUCCESS; verification requires a configured live provider (PayU future phase).
         </div>
         <div class="stats-row" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr));margin-bottom:20px;">
           <div class="stat-card"><div class="stat-label">Total Payments</div><div class="stat-value" id="pay-st-total">0</div></div>
           <div class="stat-card"><div class="stat-label">Success</div><div class="stat-value" id="pay-st-success" style="color:var(--green);">0</div></div>
-          <div class="stat-card"><div class="stat-label">Created / Pending</div><div class="stat-value" id="pay-st-pending" style="color:#c9a84c;">0</div></div>
+          <div class="stat-card"><div class="stat-label">Created / Pending</div><div class="stat-value" id="pay-st-pending" style="color:#91505D;">0</div></div>
           <div class="stat-card"><div class="stat-label">Failed / Cancelled</div><div class="stat-value" id="pay-st-failed" style="color:var(--red);">0</div></div>
-          <div class="stat-card"><div class="stat-label">Refund Pending (₹)</div><div class="stat-value" id="pay-st-pending-ref" style="color:#c9a84c;">₹0</div></div>
+          <div class="stat-card"><div class="stat-label">Refund Pending (₹)</div><div class="stat-value" id="pay-st-pending-ref" style="color:#91505D;">₹0</div></div>
           <div class="stat-card"><div class="stat-label">Reconciliation Held</div><div class="stat-value" id="pay-st-reconcil-held" style="color:var(--red);">₹0</div></div>
           <div class="stat-card"><div class="stat-label">Completed Refunds</div><div class="stat-value" id="pay-st-refunded">0</div></div>
           <div class="stat-card"><div class="stat-label">Net Collected</div><div class="stat-value" id="pay-st-net">₹0</div></div>
@@ -595,12 +595,12 @@ window._loadExtScript=function(src){
         </div>
 
         <div id="pay-panel-reconciliation" style="display:none;">
-          <div style="background:rgba(224,85,85,.08);border:1px solid rgba(224,85,85,.35);padding:14px 18px;margin-bottom:20px;font-size:12.5px;color:#f3b5b5;line-height:1.6;">
+          <div style="background:rgba(145,80,93,.08);border:1px solid rgba(145,80,93,.35);padding:14px 18px;margin-bottom:20px;font-size:12.5px;color:#91505D;line-height:1.6;">
             <strong>Late Payment Reconciliation Warning:</strong> These payments succeeded at the gateway after their associated order was already cancelled or had reserved inventory released. Original orders <strong>remain Cancelled</strong> and cannot be reactivated automatically. Resolve by linking a refund or completing an audited manual review.
           </div>
           <div class="stats-row" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr));margin-bottom:20px;">
             <div class="stat-card"><div class="stat-label">Pending Review</div><div class="stat-value" id="rec-st-pending" style="color:var(--red);">0</div></div>
-            <div class="stat-card"><div class="stat-label">Refund Pending</div><div class="stat-value" id="rec-st-refpend" style="color:#c9a84c;">0</div></div>
+            <div class="stat-card"><div class="stat-label">Refund Pending</div><div class="stat-value" id="rec-st-refpend" style="color:#91505D;">0</div></div>
             <div class="stat-card"><div class="stat-label">Refunded</div><div class="stat-value" id="rec-st-refunded" style="color:var(--green);">0</div></div>
             <div class="stat-card"><div class="stat-label">Manually Resolved</div><div class="stat-value" id="rec-st-manual">0</div></div>
             <div class="stat-card"><div class="stat-label">Open Exposure</div><div class="stat-value" id="rec-st-exposure">₹0</div></div>
@@ -659,7 +659,7 @@ window._loadExtScript=function(src){
               <button class="btn-outline btn-sm" id="rd-open-order-btn">Open Cancelled Order</button>
             </div>
           </div>
-          <div style="background:rgba(224,85,85,.1);border:1px solid rgba(224,85,85,.35);padding:11px 14px;margin-bottom:16px;font-size:12px;color:#f3b5b5;">
+          <div style="background:rgba(145,80,93,.1);border:1px solid rgba(145,80,93,.35);padding:11px 14px;margin-bottom:16px;font-size:12px;color:#91505D;">
             Notice: Original order remains <strong>Cancelled</strong> unless handled via a separate approved process. Never ship or reactivate cancelled orders from this screen.
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
@@ -772,7 +772,7 @@ window._loadExtScript=function(src){
         <div class="page-title">Customer Reviews</div>
         <div class="stats-row" id="rev-stats-row" style="margin-bottom:24px;">
           <div class="stat-card"><div class="stat-label">Total Reviews</div><div class="stat-value" id="rev-total">—</div><div class="stat-sub">all time</div></div>
-          <div class="stat-card"><div class="stat-label">Average Rating</div><div class="stat-value" id="rev-avg" style="color:#c9a84c;">—</div><div class="stat-sub" id="rev-avg-stars">out of 5</div></div>
+          <div class="stat-card"><div class="stat-label">Average Rating</div><div class="stat-value" id="rev-avg" style="color:#91505D;">—</div><div class="stat-sub" id="rev-avg-stars">out of 5</div></div>
           <div class="stat-card"><div class="stat-label">Pending Approval</div><div class="stat-value" id="rev-pending">—</div><div class="stat-sub">awaiting review</div></div>
           <div class="stat-card"><div class="stat-label">Approved</div><div class="stat-value" id="rev-approved">—</div><div class="stat-sub">published</div></div>
         </div>
@@ -1128,7 +1128,7 @@ window._loadExtScript=function(src){
     </div>
     <p id="exp-custom-note" style="display:none;font-size:11px;color:var(--silver);letter-spacing:1px;margin-top:6px;">&#10003; Custom range selected — quick select buttons above are ignored.</p>
 
-    <div style="margin-top:16px;padding:12px 14px;background:rgba(196,196,196,.06);border:1px solid var(--border2);font-size:12px;color:var(--text-dim);line-height:1.8;">
+    <div style="margin-top:16px;padding:12px 14px;background:rgba(196,132,143,.06);border:1px solid var(--border2);font-size:12px;color:var(--text-dim);line-height:1.8;">
       Excel will include 4 sheets: <strong style="color:var(--silver-dim);">Summary</strong> · <strong style="color:var(--silver-dim);">Orders</strong> · <strong style="color:var(--silver-dim);">Customers</strong> · <strong style="color:var(--silver-dim);">Enquiries</strong>
     </div>
     <div class="modal-actions">
@@ -1201,9 +1201,9 @@ window._loadExtScript=function(src){
     <div class="form-row">
       <label class="form-label">Collections <span style="font-size:10px;color:var(--text-dim);font-family:var(--fg)">(select all that apply)</span></label>
       <div style="display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:6px;">
-        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-family:var(--fg);font-size:13px;color:var(--text)"><input type="checkbox" id="p-col-forher" value="forher" style="accent-color:#c9a84c;width:15px;height:15px;"/> For Her</label>
-        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-family:var(--fg);font-size:13px;color:var(--text)"><input type="checkbox" id="p-col-forhim" value="forhim" style="accent-color:#c9a84c;width:15px;height:15px;"/> For Him</label>
-        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-family:var(--fg);font-size:13px;color:var(--text)"><input type="checkbox" id="p-col-virasat" value="virasat" style="accent-color:#c9a84c;width:15px;height:15px;"/> Virasat</label>
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-family:var(--fg);font-size:13px;color:var(--text)"><input type="checkbox" id="p-col-forher" value="forher" style="accent-color:#91505D;width:15px;height:15px;"/> For Her</label>
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-family:var(--fg);font-size:13px;color:var(--text)"><input type="checkbox" id="p-col-forhim" value="forhim" style="accent-color:#91505D;width:15px;height:15px;"/> For Him</label>
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-family:var(--fg);font-size:13px;color:var(--text)"><input type="checkbox" id="p-col-virasat" value="virasat" style="accent-color:#91505D;width:15px;height:15px;"/> Virasat</label>
       </div>
     </div>
     <div class="form-row">
@@ -1227,11 +1227,11 @@ window._loadExtScript=function(src){
     <div class="form-row">
       <label class="form-label">Occasion <span style="font-size:10px;color:var(--text-dim);font-family:var(--fg);text-transform:none;letter-spacing:0">(select all that apply)</span></label>
       <div style="display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:6px;">
-        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-family:var(--fg);font-size:13px;color:var(--text)"><input type="checkbox" class="p-occ-cb" value="wedding" style="accent-color:#c9a84c;width:15px;height:15px;"/> Wedding</label>
-        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-family:var(--fg);font-size:13px;color:var(--text)"><input type="checkbox" class="p-occ-cb" value="festival" style="accent-color:#c9a84c;width:15px;height:15px;"/> Festival</label>
-        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-family:var(--fg);font-size:13px;color:var(--text)"><input type="checkbox" class="p-occ-cb" value="casual" style="accent-color:#c9a84c;width:15px;height:15px;"/> Casual</label>
-        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-family:var(--fg);font-size:13px;color:var(--text)"><input type="checkbox" class="p-occ-cb" value="gifting" style="accent-color:#c9a84c;width:15px;height:15px;"/> Gifting</label>
-        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-family:var(--fg);font-size:13px;color:var(--text)"><input type="checkbox" class="p-occ-cb" value="corporate" style="accent-color:#c9a84c;width:15px;height:15px;"/> Corporate</label>
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-family:var(--fg);font-size:13px;color:var(--text)"><input type="checkbox" class="p-occ-cb" value="wedding" style="accent-color:#91505D;width:15px;height:15px;"/> Wedding</label>
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-family:var(--fg);font-size:13px;color:var(--text)"><input type="checkbox" class="p-occ-cb" value="festival" style="accent-color:#91505D;width:15px;height:15px;"/> Festival</label>
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-family:var(--fg);font-size:13px;color:var(--text)"><input type="checkbox" class="p-occ-cb" value="casual" style="accent-color:#91505D;width:15px;height:15px;"/> Casual</label>
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-family:var(--fg);font-size:13px;color:var(--text)"><input type="checkbox" class="p-occ-cb" value="gifting" style="accent-color:#91505D;width:15px;height:15px;"/> Gifting</label>
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-family:var(--fg);font-size:13px;color:var(--text)"><input type="checkbox" class="p-occ-cb" value="corporate" style="accent-color:#91505D;width:15px;height:15px;"/> Corporate</label>
       </div>
     </div>
     <div class="form-row">
@@ -1459,7 +1459,7 @@ function fmtPayStatus(s) {
   const low = val.toLowerCase();
   if (low === 'paid') return '<span style="color:var(--green);font-size:10px;display:block;margin-top:4px;">✓ Paid</span>';
   if (low === 'failed') return '<span style="color:var(--red);font-size:10px;display:block;margin-top:4px;">✕ Failed</span>';
-  if (low === 'refunded') return '<span style="color:#c9a84c;font-size:10px;display:block;margin-top:4px;">↺ Refunded</span>';
+  if (low === 'refunded') return '<span style="color:#91505D;font-size:10px;display:block;margin-top:4px;">↺ Refunded</span>';
   return '<span style="color:var(--silver-dim);font-size:10px;display:block;margin-top:4px;">Pending</span>';
 }
 
@@ -1510,20 +1510,20 @@ function renderReturnRequests(requests) {
     const phone = (r.phone||'').replace(/\D/g,'');
     const waNum = phone.startsWith('91') ? phone : phone ? '91'+phone : '';
     const typeLabel = r.type === 'exchange' ? 'Exchange' : 'Return';
-    const typeColor = r.type === 'exchange' ? '#5b9bd5' : '#e08080';
+    const typeColor = r.type === 'exchange' ? '#5A1826' : '#91505D';
     const srcTag = r.sourceCollection === 'returns' ? '<br/><span style="font-size:9px;color:var(--text-dim);">legacy returns</span>' : '';
     const waMsg = encodeURIComponent(
       'Hi ' + (r.name||'there') + ', we received your ' + typeLabel.toLowerCase() + ' request for order #' + (r.orderDisplayId||'') +
       ' (' + (r.item||'') + '). Our team will get back to you shortly with the next steps.'
     );
     const waBtn = waNum
-      ? `<a href="https://wa.me/${waNum}?text=${waMsg}" target="_blank" class="btn-icon" style="color:#25d366;border-color:#25d36644;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px;flex-shrink:0;"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z"/></svg>WhatsApp</a>`
+      ? `<a href="https://wa.me/${waNum}?text=${waMsg}" target="_blank" class="btn-icon" style="color:#5A1826;border-color:#25d36644;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px;flex-shrink:0;"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z"/></svg>WhatsApp</a>`
       : '<span style="font-size:11px;color:var(--silver-dim);">No phone</span>';
     const statusBadge = {
       pending:   '<span class="badge badge-pending">Pending</span>',
       in_review: '<span class="badge badge-confirmed">In Review</span>',
       approved:  '<span class="badge badge-delivered">Approved</span>',
-      rejected:  '<span class="badge" style="color:#e05555;border-color:#e0555555;background:#e0555510;">Rejected</span>',
+      rejected:  '<span class="badge" style="color:#91505D;border-color:#E2BFBF;background:#E2BFBF;">Rejected</span>',
       completed: '<span class="badge badge-delivered">Completed</span>'
     }[r.status] || '<span class="badge badge-pending">Pending</span>';
     const srcCol = escHtml(r.sourceCollection || 'returnRequests');
@@ -1531,7 +1531,7 @@ function renderReturnRequests(requests) {
     const actionBtns = (r.status || 'pending') === 'pending'
       ? `<button class="btn-icon btn-sm" onclick="updateReturnStatus('${safeId}','in_review','${srcCol}')">In Review</button>
          <button class="btn-icon btn-sm" onclick="updateReturnStatus('${safeId}','approved','${srcCol}')">Approve</button>
-         <button class="btn-icon btn-sm" onclick="updateReturnStatus('${safeId}','rejected','${srcCol}')" style="color:#e05555;border-color:#e0555544;">Reject</button>`
+         <button class="btn-icon btn-sm" onclick="updateReturnStatus('${safeId}','rejected','${srcCol}')" style="color:#91505D;border-color:#E2BFBF;">Reject</button>`
       : (r.status === 'in_review' || r.status === 'approved')
       ? `<button class="btn-icon btn-sm" onclick="updateReturnStatus('${safeId}','completed','${srcCol}')">Mark Done</button>`
       : '';
@@ -1612,7 +1612,7 @@ function updateDashboardStats(summary, ordersList) {
     return `<tr>
       <td style="font-size:11px;color:var(--silver-dim)">#${escHtml(o.displayId || o.id.slice(-8).toUpperCase())}<br/><span style="font-size:9px;color:var(--text-dim)">${o.source==='offline'?'Offline':'Online'}</span></td>
       <td>${escHtml(o.customerName||'—')}<br/><span style="font-size:10px;color:var(--text-dim)">${escHtml(o.phone||'')}</span></td>
-      <td>${escHtml(o.item||'—')}${isFounder?'<br/><span style="font-size:9px;color:#c9a84c;letter-spacing:1px;">★ Founder Delivery</span>':''}</td>
+      <td>${escHtml(o.item||'—')}${isFounder?'<br/><span style="font-size:9px;color:#91505D;letter-spacing:1px;">★ Founder Delivery</span>':''}</td>
       <td>₹${Number(o.totalAmount||o.amount||0).toLocaleString('en-IN')}</td>
       <td>${fmtPayStatus(o.paymentStatus)}</td>
       <td>${fmtStatus(o.fulfilmentStatus || o.status)}</td>
@@ -1704,7 +1704,7 @@ function renderOrders(orders) {
       : `<br/><span style="font-size:9px;letter-spacing:1px;color:var(--silver-dim);font-family:var(--fh);text-transform:uppercase;">Online</span>`;
     const costCell    = o.cost ? `<br/><span style="font-size:11px;color:var(--text-dim)">cost ₹${Number(o.cost).toLocaleString('en-IN')}</span>` : '';
     const addrCell    = o.address ? `<br/><span style="font-size:10px;color:var(--text-dim);line-height:1.5;">${escHtml(o.address).replace(/\n/g,', ')}</span>` : '';
-    const founderBadge = isFounder ? `<br/><span style="font-size:9px;color:#c9a84c;letter-spacing:1px;font-family:var(--fh);">★ FOUNDER DELIVERY · ₹${Number(o.founderDeliveryCharge||1499).toLocaleString('en-IN')}</span>` : '';
+    const founderBadge = isFounder ? `<br/><span style="font-size:9px;color:#91505D;letter-spacing:1px;font-family:var(--fh);">★ FOUNDER DELIVERY · ₹${Number(o.founderDeliveryCharge||1499).toLocaleString('en-IN')}</span>` : '';
     const trackingTag = (o.courier || o.trackingNumber || o.tracking)
       ? `<br/><span style="font-size:10px;color:var(--silver-dim);">${escHtml(o.courier || '')}${o.courier && (o.trackingNumber||o.tracking) ? ' · ' : ''}${escHtml(o.trackingNumber || o.tracking || '')}</span>`
       : '';
@@ -1816,7 +1816,7 @@ function renderOrderDetailModal(o, linkedReturns = []) {
     finLines.push(`<strong>Historical Coupon Discount (${escHtml(o.couponCode || 'Legacy')}):</strong> −₹${discAmt.toLocaleString('en-IN')}`);
   }
   if (o.founderDelivery) {
-    finLines.push(`<strong style="color:#c9a84c;">★ Founder Delivery (PIN ${escHtml(o.founderDeliveryPin || sa.pin || o.pin || '—')}):</strong> ₹${Number(o.founderDeliveryCharge || 1499).toLocaleString('en-IN')}`);
+    finLines.push(`<strong style="color:#91505D;">★ Founder Delivery (PIN ${escHtml(o.founderDeliveryPin || sa.pin || o.pin || '—')}):</strong> ₹${Number(o.founderDeliveryCharge || 1499).toLocaleString('en-IN')}`);
   }
   finLines.push(`<strong>Final Order Total:</strong> ₹${Number(o.totalAmount || o.amount || 0).toLocaleString('en-IN')} ${escHtml(o.currency || 'INR')}`);
   finLines.push(`<strong>Payment Method:</strong> ${escHtml(o.paymentMethod || 'Pending')}`);
@@ -2002,14 +2002,14 @@ function renderRefundLedgerHtml(refunds, recIdContext = '') {
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
       <div>
         <strong>${escHtml(r.refundId)}</strong> · ₹${Number(r.amount || 0).toLocaleString('en-IN')} · <span class="badge">${escHtml(r.refundStatus)}</span>
-        <span style="font-size:10px;color:#c9a84c;margin-left:6px;">Manual Ledger Record</span>
+        <span style="font-size:10px;color:#91505D;margin-left:6px;">Manual Ledger Record</span>
       </div>
       ${r.providerRefundReference ? `<span style="font-family:monospace;font-size:10px;color:var(--silver-dim);">Ref: ${escHtml(r.providerRefundReference)}</span>` : ''}
     </div>
     <div style="color:var(--silver-dim);font-size:11px;margin-bottom:6px;">Reason: ${escHtml(r.originalReason || r.reason)} · Created by: ${escHtml(r.adminEmail || r.adminUid || '—')}</div>
     ${r.refundStatus === 'PENDING'
-      ? `<div style="background:rgba(255,255,255,.02);border:1px solid var(--border);padding:8px 10px;margin-top:6px;">
-          <div style="font-size:10.5px;color:#c9a84c;margin-bottom:6px;">Notice: Website does not automatically send refund money. Confirm only after processing externally.</div>
+      ? `<div style="background:rgba(90,24,38,.02);border:1px solid var(--border);padding:8px 10px;margin-top:6px;">
+          <div style="font-size:10.5px;color:#91505D;margin-bottom:6px;">Notice: Website does not automatically send refund money. Confirm only after processing externally.</div>
           <input class="form-input" id="ref-ext-${escHtml(r.refundId)}" placeholder="External Refund / Bank / UTR Reference (min 4 chars)" style="margin-bottom:6px;padding:7px 10px;font-size:11px;"/>
           <label style="display:flex;align-items:center;gap:8px;font-size:11px;color:var(--silver);margin-bottom:8px;cursor:pointer;">
             <input type="checkbox" id="ref-confirm-${escHtml(r.refundId)}"/>
@@ -2017,7 +2017,7 @@ function renderRefundLedgerHtml(refunds, recIdContext = '') {
           </label>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="btn-outline btn-sm" onclick="updateRefundRecordStatus('${escHtml(r.refundId)}','COMPLETED','${escHtml(r.paymentId)}','${escHtml(recIdContext)}')">Confirm Manual Refund Completed</button>
-            <button class="btn-outline btn-sm" onclick="updateRefundRecordStatus('${escHtml(r.refundId)}','FAILED','${escHtml(r.paymentId)}','${escHtml(recIdContext)}')" style="color:var(--red);border-color:rgba(224,85,85,.3);">Mark Failed</button>
+            <button class="btn-outline btn-sm" onclick="updateRefundRecordStatus('${escHtml(r.refundId)}','FAILED','${escHtml(r.paymentId)}','${escHtml(recIdContext)}')" style="color:var(--red);border-color:rgba(145,80,93,.3);">Mark Failed</button>
           </div>
         </div>`
       : ''}
@@ -2106,7 +2106,7 @@ function renderPayments(list) {
     <td>${escHtml(p.customerName || '—')}<br/><span style="font-size:10px;color:var(--silver-dim);">${escHtml(p.customerEmail || '—')}</span></td>
     <td>₹${Number(p.amount || 0).toLocaleString('en-IN')}<br/><span style="font-size:10px;color:var(--text-dim);">${escHtml(p.currency || 'INR')}</span></td>
     <td style="font-size:11px;">${escHtml(p.provider || 'none')}${p.paymentMethod ? '<br/><span style="color:var(--silver-dim);">' + escHtml(p.paymentMethod) + '</span>' : ''}</td>
-    <td>${fmtGatewayStatusBadge(p.paymentStatus)}${p.refundedAmount > 0 ? '<br/><span style="font-size:10px;color:#c9a84c;">Refunded ₹' + Number(p.refundedAmount).toLocaleString('en-IN') + '</span>' : ''}</td>
+    <td>${fmtGatewayStatusBadge(p.paymentStatus)}${p.refundedAmount > 0 ? '<br/><span style="font-size:10px;color:#91505D;">Refunded ₹' + Number(p.refundedAmount).toLocaleString('en-IN') + '</span>' : ''}</td>
     <td style="font-family:monospace;font-size:10px;color:var(--silver-dim);">${escHtml(p.providerTransactionId || '—')}</td>
     <td style="font-size:11px;color:var(--silver-dim);">${fmtDateTime(p.createdAtIso)}${p.verifiedAtIso ? '<br/><span style="color:var(--green);">Verified: ' + fmtDateTime(p.verifiedAtIso) + '</span>' : ''}</td>
     <td style="font-size:11px;color:var(--red);">${escHtml(p.failureReason || '—')}</td>
@@ -2168,7 +2168,7 @@ window.viewPayment = async function(paymentId) {
     if (recBlocksRefund) {
       const n = document.createElement('div');
       n.id = 'pd-rec-closed-notice';
-      n.style.cssText = 'font-size:11.5px;color:#c9a84c;padding-top:8px;border-top:1px solid var(--border);';
+      n.style.cssText = 'font-size:11.5px;color:#91505D;padding-top:8px;border-top:1px solid var(--border);';
       n.textContent = `Refund form disabled: linked reconciliation is currently ${recStatus}.`;
       refForm.parentElement?.appendChild(n);
     }
@@ -2328,7 +2328,7 @@ function renderReconciliations(list) {
     <td style="font-size:11px;">${escHtml(r.paymentId)}<br/><span style="font-family:monospace;color:var(--silver-dim);font-size:10px;">${escHtml(r.providerTransactionId || '—')}</span></td>
     <td><button type="button" class="btn-outline btn-sm" onclick="editOrder('${escHtml(r.orderId)}')">#${escHtml(r.orderDisplayId || '—')}</button></td>
     <td>₹${Number(r.amount || 0).toLocaleString('en-IN')} ${escHtml(r.currency || 'INR')}</td>
-    <td style="font-size:11px;color:#f3b5b5;">${escHtml(r.reason || '—')}</td>
+    <td style="font-size:11px;color:#91505D;">${escHtml(r.reason || '—')}</td>
     <td style="font-size:11px;color:var(--silver-dim);">${fmtDateTime(r.verifiedAtIso)}</td>
     <td>${fmtReconciliationStatusBadge(r.reconciliationStatus)}</td>
     <td style="font-size:11px;color:var(--silver-dim);">${escHtml(r.resolutionType || 'Pending')}</td>
@@ -2499,10 +2499,10 @@ function renderProducts(products) {
   tbody.innerHTML = products.map(p => {
     const cols = Array.isArray(p.categories) ? p.categories : (p.category ? [p.category] : []);
     const colLabels = {forher:'For Her',forhim:'For Him',virasat:'Virasat'};
-    const colTags = cols.map(c => `<span style="${tagStyle}background:rgba(201,168,76,.15);color:#c9a84c;border:1px solid rgba(201,168,76,.3);">${escHtml(colLabels[c]||c)}</span>`).join('');
+    const colTags = cols.map(c => `<span style="${tagStyle}background:rgba(196,132,143,.15);color:#91505D;border:1px solid rgba(196,132,143,.3);">${escHtml(colLabels[c]||c)}</span>`).join('');
     const ptypes = Array.isArray(p.productTypes) ? p.productTypes : (p.productType ? [p.productType] : []);
-    const typeTag = ptypes.map(t => TYPE_LABELS[t]||t).filter(Boolean).map(l => `<span style="${tagStyle}background:rgba(180,180,180,.1);color:var(--silver-dim);border:1px solid rgba(180,180,180,.2);">${escHtml(l)}</span>`).join('');
-    const occTags=(Array.isArray(p.occasions)&&p.occasions.length)?'<span style="'+tagStyle+'color:#c49ac4;">'+escHtml(p.occasions.join(', '))+'</span>':'';
+    const typeTag = ptypes.map(t => TYPE_LABELS[t]||t).filter(Boolean).map(l => `<span style="${tagStyle}background:rgba(90,24,38,.1);color:var(--silver-dim);border:1px solid rgba(90,24,38,.2);">${escHtml(l)}</span>`).join('');
+    const occTags=(Array.isArray(p.occasions)&&p.occasions.length)?'<span style="'+tagStyle+'color:#91505D;">'+escHtml(p.occasions.join(', '))+'</span>':'';
     const safeId = escHtml(p.id);
     return `<tr>
       <td>
@@ -2719,7 +2719,7 @@ async function loadAnalytics(days) {
       dailyMap[key] = (dailyMap[key]||0) + (Number(o.totalAmount||o.amount)||0);
     });
 
-    if(typeof Chart==='undefined'){await window._loadExtScript('https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js');Chart.defaults.color='#666';Chart.defaults.borderColor='#1e1e1e';}
+    if(typeof Chart==='undefined'){await window._loadExtScript('https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js');Chart.defaults.color='#87545C';Chart.defaults.borderColor='#E4D2CB';}
     if(analyticsChart1) analyticsChart1.destroy();
     analyticsChart1 = new Chart(document.getElementById('chart-daily'), {
       type:'bar',
@@ -2727,8 +2727,8 @@ async function loadAnalytics(days) {
         labels: Object.keys(dailyMap),
         datasets:[{
           data: Object.values(dailyMap),
-          backgroundColor:'rgba(196,196,196,0.12)',
-          borderColor:'rgba(196,196,196,0.5)',
+          backgroundColor:'rgba(196,132,143,0.12)',
+          borderColor:'rgba(196,132,143,0.5)',
           borderWidth:1, borderRadius:2
         }]
       },
@@ -2736,8 +2736,8 @@ async function loadAnalytics(days) {
         responsive:true, maintainAspectRatio:false,
         plugins:{legend:{display:false}},
         scales:{
-          x:{grid:{color:'#1a1a1a'},ticks:{color:'#666',font:{size:10}}},
-          y:{grid:{color:'#1a1a1a'},ticks:{color:'#666',font:{size:10},callback:v=>'₹'+v.toLocaleString('en-IN')}}
+          x:{grid:{color:'#E4D2CB'},ticks:{color:'#87545C',font:{size:10}}},
+          y:{grid:{color:'#E4D2CB'},ticks:{color:'#87545C',font:{size:10},callback:v=>'₹'+v.toLocaleString('en-IN')}}
         }
       }
     });
@@ -2756,8 +2756,8 @@ async function loadAnalytics(days) {
         labels:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
         datasets:[{
           data: dow,
-          backgroundColor:'rgba(196,196,196,0.12)',
-          borderColor:'rgba(196,196,196,0.5)',
+          backgroundColor:'rgba(196,132,143,0.12)',
+          borderColor:'rgba(196,132,143,0.5)',
           borderWidth:1, borderRadius:2
         }]
       },
@@ -2765,8 +2765,8 @@ async function loadAnalytics(days) {
         responsive:true, maintainAspectRatio:false,
         plugins:{legend:{display:false}},
         scales:{
-          x:{grid:{color:'#1a1a1a'},ticks:{color:'#666',font:{size:10}}},
-          y:{grid:{color:'#1a1a1a'},ticks:{color:'#666',font:{size:10},stepSize:1}}
+          x:{grid:{color:'#E4D2CB'},ticks:{color:'#87545C',font:{size:10}}},
+          y:{grid:{color:'#E4D2CB'},ticks:{color:'#87545C',font:{size:10},stepSize:1}}
         }
       }
     });
@@ -2814,7 +2814,7 @@ function renderEnquiries(enquiries) {
     const waLink = waPhone ? `https://wa.me/91${waPhone}?text=${waTxt}` : '';
     const mailLink = eq.email ? `mailto:${eq.email}?subject=${encodeURIComponent('Re: Your Enquiry - House of Ansh')}&body=${encodeURIComponent('Hi '+eq.name+',\n\nThank you for reaching out to House of Ansh.\n\n')}` : '';
     const msgEsc = (eq.message||'').replace(/"/g,'&quot;');
-    return `<tr style="${isNew?'background:rgba(196,196,196,.04)':''}">
+    return `<tr style="${isNew?'background:rgba(196,132,143,.04)':''}">
       <td style="white-space:nowrap;font-size:11px;color:var(--text-dim)">${dateStr}</td>
       <td><strong>${eq.name||'—'}</strong></td>
       <td style="font-size:12px;line-height:1.6">${eq.email||'—'}<br/><span style="color:var(--text-dim)">${eq.phone||''}</span></td>
@@ -2825,7 +2825,7 @@ function renderEnquiries(enquiries) {
         ${isNew?`<button class="btn-icon" onclick="markEnquiryRead('${eq.id}')">Mark Read</button>`:''}
         ${waLink?`<a class="btn-icon" href="${waLink}" target="_blank">WhatsApp</a>`:''}
         ${mailLink?`<a class="btn-icon" href="${mailLink}">Email</a>`:''}
-        <button class="btn-icon" onclick="deleteEnquiry('${eq.id}')" style="color:var(--red);border-color:rgba(224,85,85,.3)">Delete</button>
+        <button class="btn-icon" onclick="deleteEnquiry('${eq.id}')" style="color:var(--red);border-color:rgba(145,80,93,.3)">Delete</button>
       </div></td>
     </tr>`;
   }).join('');
@@ -2878,28 +2878,28 @@ window.generateInvoice = function(id) {
 <title>Invoice ${invNo} - House of Ansh</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
-  body{font-family:'Georgia',serif;background:#fff;color:#111;padding:48px;max-width:700px;margin:auto;}
-  .hdr{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #111;padding-bottom:24px;margin-bottom:32px;}
+  body{font-family:'Georgia',serif;background:#FDF9F5;color:#FAF0E6;padding:48px;max-width:700px;margin:auto;}
+  .hdr{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #FAF0E6;padding-bottom:24px;margin-bottom:32px;}
   .brand-name{font-size:26px;letter-spacing:3px;font-weight:normal;text-transform:uppercase;}
-  .brand-sub{font-size:10px;letter-spacing:4px;color:#777;text-transform:uppercase;margin-top:4px;}
-  .inv-label{font-size:32px;letter-spacing:6px;font-weight:normal;text-transform:uppercase;color:#111;text-align:right;}
-  .inv-meta{text-align:right;margin-top:8px;font-size:13px;color:#555;line-height:1.8;}
-  .inv-meta strong{color:#111;}
+  .brand-sub{font-size:10px;letter-spacing:4px;color:#87545C;text-transform:uppercase;margin-top:4px;}
+  .inv-label{font-size:32px;letter-spacing:6px;font-weight:normal;text-transform:uppercase;color:#FAF0E6;text-align:right;}
+  .inv-meta{text-align:right;margin-top:8px;font-size:13px;color:#87545C;line-height:1.8;}
+  .inv-meta strong{color:#FAF0E6;}
   .section{margin-bottom:28px;}
-  .section-title{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:#999;margin-bottom:10px;font-family:Arial,sans-serif;}
+  .section-title{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:#87545C;margin-bottom:10px;font-family:Arial,sans-serif;}
   .bill-name{font-size:16px;font-weight:bold;margin-bottom:4px;}
-  .bill-detail{font-size:13px;color:#444;line-height:1.7;}
+  .bill-detail{font-size:13px;color:#87545C;line-height:1.7;}
   table{width:100%;border-collapse:collapse;margin-bottom:8px;}
-  thead tr{border-bottom:1px solid #111;}
-  thead th{font-family:Arial,sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#777;padding:10px 0;text-align:left;font-weight:normal;}
+  thead tr{border-bottom:1px solid #FAF0E6;}
+  thead th{font-family:Arial,sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#87545C;padding:10px 0;text-align:left;font-weight:normal;}
   thead th:last-child{text-align:right;}
-  tbody td{padding:14px 0;font-size:14px;border-bottom:1px solid #eee;vertical-align:top;}
+  tbody td{padding:14px 0;font-size:14px;border-bottom:1px solid #E4D2CB;vertical-align:top;}
   tbody td:last-child{text-align:right;}
-  .total-row td{border-bottom:none;border-top:2px solid #111;padding-top:16px;font-size:17px;font-weight:bold;}
-  .payment-row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px;color:#555;}
-  .status-chip{display:inline-block;padding:4px 12px;border:1px solid #111;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-family:Arial,sans-serif;}
-  .footer{border-top:1px solid #ddd;padding-top:24px;margin-top:40px;text-align:center;font-family:Arial,sans-serif;font-size:11px;color:#999;letter-spacing:1px;line-height:2;}
-  .footer strong{color:#555;}
+  .total-row td{border-bottom:none;border-top:2px solid #FAF0E6;padding-top:16px;font-size:17px;font-weight:bold;}
+  .payment-row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px;color:#87545C;}
+  .status-chip{display:inline-block;padding:4px 12px;border:1px solid #FAF0E6;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-family:Arial,sans-serif;}
+  .footer{border-top:1px solid #E4D2CB;padding-top:24px;margin-top:40px;text-align:center;font-family:Arial,sans-serif;font-size:11px;color:#87545C;letter-spacing:1px;line-height:2;}
+  .footer strong{color:#87545C;}
   @media print{
     body{padding:24px;}
     .no-print{display:none!important;}
@@ -2907,13 +2907,13 @@ window.generateInvoice = function(id) {
 </style>
 </head><body>
 <div class="no-print" style="text-align:right;margin-bottom:24px;">
-  <button onclick="window.print()" style="background:#111;color:#fff;border:none;padding:10px 28px;font-family:Arial,sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;">Download / Print PDF</button>
+  <button onclick="window.print()" style="background:#FAF0E6;color:#FDF9F5;border:none;padding:10px 28px;font-family:Arial,sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;">Download / Print PDF</button>
 </div>
 <div class="hdr">
   <div>
     <div class="brand-name">House of Ansh</div>
     <div class="brand-sub">Pure Silver Jewellery</div>
-    <div style="margin-top:12px;font-size:12px;color:#777;line-height:1.8;">
+    <div style="margin-top:12px;font-size:12px;color:#87545C;line-height:1.8;">
       Kolkata, West Bengal<br/>
       +91 74390 49616<br/>
       house.of.ansh01@gmail.com
@@ -2947,7 +2947,7 @@ window.generateInvoice = function(id) {
     <tr>
       <td>
         <strong>${o.item||'Silver Jewellery'}</strong>
-        ${o.notes ? '<br/><span style="font-size:12px;color:#777;">'+o.notes+'</span>' : ''}
+        ${o.notes ? '<br/><span style="font-size:12px;color:#87545C;">'+o.notes+'</span>' : ''}
       </td>
       <td>Rs. ${amount.toLocaleString('en-IN')}</td>
     </tr>
@@ -2962,11 +2962,11 @@ window.generateInvoice = function(id) {
 
 <div class="payment-row">
   <span>Payment Method: <strong>${o.paymentMethod||'—'}</strong></span>
-  <span style="font-size:12px;color:#999;">${o.source==='offline'?'Offline Order':'Online Order'}</span>
+  <span style="font-size:12px;color:#87545C;">${o.source==='offline'?'Offline Order':'Online Order'}</span>
 </div>
 
 <div class="footer">
-  <div style="font-size:15px;color:#111;letter-spacing:3px;margin-bottom:8px;font-family:Georgia,serif;">Thank you for your purchase.</div>
+  <div style="font-size:15px;color:#FAF0E6;letter-spacing:3px;margin-bottom:8px;font-family:Georgia,serif;">Thank you for your purchase.</div>
   <strong>House of Ansh</strong> &nbsp;|&nbsp; houseofansh.in &nbsp;|&nbsp; house.of.ansh01@gmail.com &nbsp;|&nbsp; +91 74390 49616<br/>
   For queries, WhatsApp us or email within 7 days of delivery.
 </div>
@@ -3058,9 +3058,9 @@ function updateReviewStats() {
     const pct   = total ? Math.round(count/total*100) : 0;
     const width = Math.round(count/max*100);
     return `<div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
-      <span style="font-family:var(--fh);font-size:9px;letter-spacing:1px;color:#c9a84c;width:14px;text-align:right;">${star}★</span>
+      <span style="font-family:var(--fh);font-size:9px;letter-spacing:1px;color:#91505D;width:14px;text-align:right;">${star}★</span>
       <div style="flex:1;height:8px;background:var(--border);border-radius:2px;overflow:hidden;">
-        <div style="height:100%;width:${width}%;background:#c9a84c;border-radius:2px;transition:width .5s;"></div>
+        <div style="height:100%;width:${width}%;background:#91505D;border-radius:2px;transition:width .5s;"></div>
       </div>
       <span style="font-family:var(--fh);font-size:9px;color:var(--silver-dim);width:44px;">${count} (${pct}%)</span>
     </div>`;
@@ -3080,12 +3080,12 @@ function renderReviews(reviews) {
     const date   = dt.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
     const stars  = '★'.repeat(r.rating||0) + '☆'.repeat(5-(r.rating||0));
     const isPending = (r.status||'pending') === 'pending';
-    return `<div style="background:var(--surface);border:1px solid var(--border);padding:22px 26px;${isPending?'border-left:3px solid #c9a84c;':'border-left:3px solid var(--green);'}">
+    return `<div style="background:var(--surface);border:1px solid var(--border);padding:22px 26px;${isPending?'border-left:3px solid #91505D;':'border-left:3px solid var(--green);'}">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
         <div>
           <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
-            <span style="color:#c9a84c;font-size:16px;letter-spacing:2px;">${stars}</span>
-            <span style="font-family:var(--fh);font-size:8px;letter-spacing:2px;padding:3px 9px;border:1px solid ${isPending?'#c9a84c':' var(--green)'};color:${isPending?'#c9a84c':'var(--green)'};">${isPending?'PENDING':'APPROVED'}</span>
+            <span style="color:#91505D;font-size:16px;letter-spacing:2px;">${stars}</span>
+            <span style="font-family:var(--fh);font-size:8px;letter-spacing:2px;padding:3px 9px;border:1px solid ${isPending?'#91505D':' var(--green)'};color:${isPending?'#91505D':'var(--green)'};">${isPending?'PENDING':'APPROVED'}</span>
           </div>
           <div style="font-family:var(--fh);font-size:10px;letter-spacing:2px;color:var(--white);">${r.name||'Anonymous'}${r.location?` <span style="color:var(--text-dim);font-weight:400;">· ${r.location}</span>`:''}</div>
         </div>
@@ -3093,8 +3093,8 @@ function renderReviews(reviews) {
       </div>
       <p style="font-family:var(--fg);font-size:16px;font-style:italic;color:var(--text);line-height:1.7;margin-bottom:16px;">"${r.text||''}"</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        ${isPending?`<button class="btn-icon" onclick="approveReview('${r.id}')" style="color:var(--green);border-color:rgba(76,175,125,.3);">Approve</button>`:''}
-        <button class="btn-icon" onclick="deleteReview('${r.id}')" style="color:var(--red);border-color:rgba(224,85,85,.3);">Delete</button>
+        ${isPending?`<button class="btn-icon" onclick="approveReview('${r.id}')" style="color:var(--green);border-color:rgba(90,24,38,.3);">Approve</button>`:''}
+        <button class="btn-icon" onclick="deleteReview('${r.id}')" style="color:var(--red);border-color:rgba(145,80,93,.3);">Delete</button>
       </div>
     </div>`;
   }).join('');

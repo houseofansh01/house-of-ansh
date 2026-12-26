@@ -37,10 +37,10 @@
 
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
 :root{
-  --black:#060606;--deep:#090909;--surface:#0e0e0e;--surface2:#131313;
-  --border:#1a1a1a;--border2:#242424;
-  --silver:#d8d8d8;--silver-dim:#b8b8b8;--silver-lo:#2c2c2c;--silver-hi:#f2f2f2;
-  --white:#f5f5f5;--text:#aaaaaa;--text-dim:#999999;
+  --black:#FAF0E6;--deep:#F0E3DA;--surface:#FDF9F5;--surface2:#FDF9F5;
+  --border:#E4D2CB;--border2:#E2BFBF;
+  --silver:#5A1826;--silver-dim:#380F18;--silver-lo:#87545C;--silver-hi:#380F18;
+  --white:#5A1826;--text:#380F18;--text-dim:#87545C;
   --fg:'Cormorant Garamond',serif;
   --fh:'Cinzel',serif;
   --fp:'Playfair Display',serif;
@@ -53,7 +53,7 @@ body{background:var(--black);color:var(--white);font-family:var(--fg);font-size:
 
 /* NAV */
 nav{position:fixed;top:0;left:0;right:0;z-index:900;display:flex;align-items:center;justify-content:space-between;padding:20px 56px;transition:all .4s;}
-nav.s{background:rgba(6,6,6,.97);backdrop-filter:blur(20px);padding:13px 56px;border-bottom:1px solid var(--border);}
+nav.s{background:rgba(250,240,230,.95);backdrop-filter:blur(20px);padding:13px 56px;border-bottom:1px solid var(--border);}
 .nl{display:flex;align-items:center;gap:11px;text-decoration:none;}
 .nl-logo{height:42px;width:auto;object-fit:contain;filter:brightness(1.05);}
 .nl-t{display:flex;flex-direction:column;}
@@ -64,32 +64,32 @@ nav.s{background:rgba(6,6,6,.97);backdrop-filter:blur(20px);padding:13px 56px;bo
 .nm > li > a{font-family:var(--fh);font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--silver-dim);text-decoration:none;transition:color .3s;padding:10px 16px;display:block;}
 .nm > li > a:hover{color:var(--white);}
 /* Dropdown */
-.dropdown{position:absolute;top:100%;left:50%;transform:translateX(-50%) translateY(-6px);background:rgba(9,9,9,.98);backdrop-filter:blur(16px);border:1px solid var(--border2);min-width:200px;padding:8px 0;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;}
+.dropdown{position:absolute;top:100%;left:50%;transform:translateX(-50%) translateY(-6px);background:rgba(253,249,245,.98);backdrop-filter:blur(16px);border:1px solid var(--border2);min-width:200px;padding:8px 0;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;}
 .nm > li:hover > .dropdown{opacity:1;pointer-events:all;transform:translateX(-50%) translateY(0);}
 .dropdown a{display:block;font-family:var(--fh);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--silver-dim);text-decoration:none;padding:10px 20px;transition:color .2s,background .2s;}
-.dropdown a:hover{color:var(--white);background:rgba(255,255,255,.03);}
+.dropdown a:hover{color:var(--white);background:rgba(90,24,38,.03);}
 .dropdown-divider{height:1px;background:var(--border);margin:6px 0;}
 
 /* Cascading submenu */
 .dropdown > .has-sub{position:relative;}
 .dropdown > .has-sub > a{display:flex;align-items:center;justify-content:space-between;}
 .dropdown > .has-sub > a::after{content:'›';font-size:13px;margin-left:8px;line-height:1;}
-.sub-dropdown{position:absolute;top:0;left:100%;background:rgba(9,9,9,.98);backdrop-filter:blur(16px);border:1px solid var(--border2);min-width:220px;padding:8px 0;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;transform:translateX(-6px);}
+.sub-dropdown{position:absolute;top:0;left:100%;background:rgba(253,249,245,.98);backdrop-filter:blur(16px);border:1px solid var(--border2);min-width:220px;padding:8px 0;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;transform:translateX(-6px);}
 .dropdown > .has-sub:hover > .sub-dropdown{opacity:1;pointer-events:all;transform:translateX(0);}
 .sub-dropdown a{display:block;font-family:var(--fh);font-size:8.5px;letter-spacing:2px;text-transform:uppercase;color:var(--silver-dim);text-decoration:none;padding:10px 20px;transition:color .2s,background .2s;}
-.sub-dropdown a:hover{color:var(--white);background:rgba(255,255,255,.03);}
+.sub-dropdown a:hover{color:var(--white);background:rgba(90,24,38,.03);}
 
 .nav-icons{display:flex;align-items:center;gap:0px;}
 .nav-icon{background:none;border:none;cursor:pointer;color:var(--silver-dim);padding:8px 9px;transition:color .3s;display:flex;align-items:center;justify-content:center;}
 .nav-icon:hover{color:var(--silver);}
 .nav-icon svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;}
-#search-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(6,6,6,.96);z-index:1100;display:none;align-items:center;justify-content:center;flex-direction:column;}
+#search-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(250,240,230,.95);z-index:1100;display:none;align-items:center;justify-content:center;flex-direction:column;}
 #search-overlay.active{display:flex;}
 #search-input{background:none;border:none;border-bottom:1px solid var(--border2);color:var(--white);font-family:var(--fg);font-size:clamp(20px,2.5vw,28px);width:500px;max-width:86vw;padding:12px 0;outline:none;text-align:center;}
 #search-input::placeholder{color:var(--text-dim);}
 #search-close{position:absolute;top:28px;right:36px;background:none;border:none;color:var(--silver-dim);font-size:22px;cursor:pointer;transition:color .3s;line-height:1;}
 #search-close:hover{color:var(--silver);}
-.cart-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);z-index:1050;opacity:0;pointer-events:none;transition:opacity .35s;}
+.cart-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(56,15,24,.55);z-index:1050;opacity:0;pointer-events:none;transition:opacity .35s;}
 .cart-overlay.active{opacity:1;pointer-events:all;}
 .cart-panel{position:fixed;top:0;right:0;bottom:0;width:400px;max-width:95vw;background:var(--surface);z-index:1060;transform:translateX(100%);transition:transform .42s cubic-bezier(.25,.46,.45,.94);display:flex;flex-direction:column;border-left:1px solid var(--border);}
 .cart-panel.active{transform:translateX(0);}
@@ -110,8 +110,8 @@ nav.s{background:rgba(6,6,6,.97);backdrop-filter:blur(20px);padding:13px 56px;bo
 .cart-checkout-btn{width:100%;background:var(--white);color:var(--black);font-family:var(--fh);font-size:9px;letter-spacing:4px;text-transform:uppercase;border:none;padding:16px;cursor:pointer;transition:background .3s;}
 .cart-checkout-btn:hover{background:var(--silver);}
 
-.wa-float{position:fixed;bottom:32px;right:32px;z-index:800;width:56px;height:56px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,.32);transition:transform .3s,box-shadow .3s;text-decoration:none;}
-.wa-float:hover{transform:scale(1.04);box-shadow:0 5px 14px rgba(0,0,0,.4);}
+.wa-float{position:fixed;bottom:32px;right:32px;z-index:800;width:56px;height:56px;border-radius:50%;background:#5A1826;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(56,15,24,.32);transition:transform .3s,box-shadow .3s;text-decoration:none;}
+.wa-float:hover{transform:scale(1.04);box-shadow:0 5px 14px rgba(56,15,24,.4);}
 @media(max-width:640px){}
 @media(max-width:640px){
   nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px 0px 14px 0px;}
@@ -169,7 +169,7 @@ footer{background:var(--deep);border-top:1px solid var(--border);padding:56px 56
 .fb-copy{font-family:var(--fh);font-size:7.5px;letter-spacing:2px;color:var(--text-dim);text-transform:uppercase;}
 .fb-made{font-family:var(--fp);font-style:italic;font-size:12px;color:var(--text-dim);}
 /* MODALS */
-.modal-ov{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(8px);}
+.modal-ov{position:fixed;inset:0;background:rgba(56,15,24,.92);z-index:9000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(8px);}
 .modal-ov.open{opacity:1;pointer-events:all;}
 .modal-bx{background:var(--surface);border:1px solid var(--border2);max-width:620px;width:90%;max-height:80vh;overflow-y:auto;padding:48px;position:relative;}
 .modal-x{position:absolute;top:14px;right:14px;font-family:var(--fh);font-size:8px;letter-spacing:3px;color:var(--silver-dim);cursor:pointer;background:none;border:none;text-transform:uppercase;transition:color .3s;}
@@ -194,15 +194,15 @@ footer{background:var(--deep);border-top:1px solid var(--border);padding:56px 56
 @media(max-width:640px){
   .hamburger{display:flex;}
   .n-ig{display:none;}
-  .nm{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;min-height:calc(100vh - 60px);background:rgba(6,6,6,.97);padding:16px 0;overflow-y:auto;border-top:1px solid rgba(196,196,196,.12);z-index:901;}
+  .nm{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;min-height:calc(100vh - 60px);background:rgba(250,240,230,.95);padding:16px 0;overflow-y:auto;border-top:1px solid rgba(196,132,143,.12);z-index:901;}
   .nm.open{display:flex!important;align-items:stretch;}
   .nm > li > a{padding:14px 24px;font-size:10px;text-align:center;}
-  .nm > li > .dropdown{display:none;position:relative!important;left:auto!important;right:auto!important;top:auto!important;transform:none!important;opacity:1!important;pointer-events:all!important;box-shadow:none!important;min-width:0!important;width:100%!important;padding:6px 0;border:none;background:rgba(255,255,255,.05);text-align:center;transition:none!important;}
+  .nm > li > .dropdown{display:none;position:relative!important;left:auto!important;right:auto!important;top:auto!important;transform:none!important;opacity:1!important;pointer-events:all!important;box-shadow:none!important;min-width:0!important;width:100%!important;padding:6px 0;border:none;background:rgba(90,24,38,.05);text-align:center;transition:none!important;}
   .nm > li.mob-open > .dropdown{display:block;}
   .nm > li > .dropdown a{text-align:center;padding:11px 0;display:block;color:var(--silver)!important;font-size:9px;letter-spacing:2px;width:100%;}
   .nm > li > .dropdown .has-sub > a{text-align:center;padding:11px 0;color:var(--silver)!important;}
   .nm > li > .dropdown .has-sub > a::after{display:none;}
-  .sub-dropdown{display:none;position:static;opacity:1;pointer-events:all;transform:none;padding:4px 0;border:none;background:rgba(255,255,255,.04);min-width:0;width:100%;text-align:center;}
+  .sub-dropdown{display:none;position:static;opacity:1;pointer-events:all;transform:none;padding:4px 0;border:none;background:rgba(90,24,38,.04);min-width:0;width:100%;text-align:center;}
   .has-sub.mob-open > .sub-dropdown{display:block;}
   .sub-dropdown a{text-align:center;padding:10px 0;display:block;color:var(--silver)!important;width:100%;}
   .ft{grid-template-columns:1fr;}
@@ -210,14 +210,14 @@ footer{background:var(--deep);border-top:1px solid var(--border);padding:56px 56
 
 
 /* HERO */
-#hero{position:relative;height:100vh;min-height:700px;overflow:hidden;background:#060606;}
+#hero{position:relative;height:100vh;min-height:700px;overflow:hidden;background:#FAF0E6;}
 .slides-wrap{position:absolute;inset:0;}
 .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.3s ease;}
 .slide.active{opacity:1;}
-.si{position:absolute;inset:0;background:#060606;}
+.si{position:absolute;inset:0;background:#FAF0E6;}
 .si-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:brightness(.88) contrast(1.04) saturate(0.96);}
-.si-grad{position:absolute;inset:0;background:linear-gradient(to right,#060606 0%,#060606 15%,rgba(6,6,6,.92) 26%,rgba(6,6,6,.68) 38%,rgba(6,6,6,.3) 52%,rgba(6,6,6,.08) 66%,transparent 80%);z-index:1;}
-.si-vign{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(to bottom,rgba(6,6,6,.55) 0%,transparent 12%),linear-gradient(to top,rgba(6,6,6,.7) 0%,transparent 18%);}
+.si-grad{position:absolute;inset:0;background:linear-gradient(to right,#FAF0E6 0%,#FAF0E6 15%,rgba(250,240,230,.95) 26%,rgba(56,15,24,.68) 38%,rgba(56,15,24,.3) 52%,rgba(56,15,24,.08) 66%,transparent 80%);z-index:1;}
+.si-vign{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(to bottom,rgba(56,15,24,.55) 0%,transparent 12%),linear-gradient(to top,rgba(56,15,24,.7) 0%,transparent 18%);}
 to{opacity:.9;}}
 .prog{position:absolute;bottom:0;left:0;height:2px;background:linear-gradient(90deg,transparent,var(--silver-dim),transparent);z-index:10;width:0%;animation:prog var(--dur,6s) linear;}
 @keyframes prog{from{width:0%;}to{width:100%;}}
@@ -230,8 +230,8 @@ to{opacity:.9;}}
 .sc-cap{font-family:var(--fp);font-size:16px;font-style:italic;color:var(--silver-dim);}
 
 /* hero arrows */
-.hero-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:10;background:rgba(6,6,6,.45);border:1px solid rgba(196,196,196,.2);color:var(--silver-dim);font-size:18px;width:46px;height:46px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;backdrop-filter:blur(4px);}
-.hero-arrow:hover{background:rgba(6,6,6,.75);color:var(--white);border-color:rgba(196,196,196,.45);}
+.hero-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:10;background:rgba(56,15,24,.45);border:1px solid rgba(196,132,143,.2);color:var(--silver-dim);font-size:18px;width:46px;height:46px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;backdrop-filter:blur(4px);}
+.hero-arrow:hover{background:rgba(56,15,24,.75);color:var(--white);border-color:rgba(196,132,143,.45);}
 .hero-prev{left:24px;}
 .hero-next{right:24px;}
 @media(max-width:640px){.hero-arrow{width:36px;height:36px;font-size:14px;}.hero-prev{left:12px;}.hero-next{right:12px;}}
@@ -243,7 +243,7 @@ to{opacity:.9;}}
 .hc-ey{font-family:var(--fh);font-size:10px;letter-spacing:6px;color:var(--silver-dim);text-transform:uppercase;margin-bottom:18px;display:block;}
 .hc-logo{height:64px;width:auto;object-fit:contain;margin-bottom:14px;display:block;}
 .hc-brand{font-family:var(--fp);font-size:clamp(34px,4.6vw,62px);font-weight:400;font-style:italic;color:var(--silver-hi);line-height:1.0;letter-spacing:.5px;margin-bottom:5px;}
-.hc-tag{font-family:var(--fg);font-size:clamp(16px,1.7vw,21px);font-style:italic;color:var(--silver-dim);letter-spacing:.4px;margin-bottom:32px;display:block;border-left:1px solid rgba(196,196,196,.25);padding-left:14px;}
+.hc-tag{font-family:var(--fg);font-size:clamp(16px,1.7vw,21px);font-style:italic;color:var(--silver-dim);letter-spacing:.4px;margin-bottom:32px;display:block;border-left:1px solid rgba(196,132,143,.25);padding-left:14px;}
 .hc-cta{display:inline-block;font-family:var(--fh);font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--white);text-decoration:none;border:1px solid var(--silver-lo);padding:14px 40px;position:relative;overflow:hidden;transition:color .4s,border-color .4s;}
 .hc-cta::before{content:'';position:absolute;inset:0;background:var(--silver);transform:translateX(-101%);transition:transform .4s cubic-bezier(.16,1,.3,1);}
 .hc-cta:hover{color:var(--black);border-color:var(--silver-hi);}
@@ -269,12 +269,12 @@ to{opacity:.9;}}
 .cat-card{position:relative;overflow:hidden;aspect-ratio:4/5;cursor:none;text-decoration:none;display:block;}
 .cat-card img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.16,1,.3,1),filter .6s;filter:brightness(.65) saturate(.85);}
 .cat-card:hover img{transform:scale(1.06);filter:brightness(.8) saturate(1.0);}
-.cat-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.92) 0%,rgba(0,0,0,.3) 45%,transparent 100%);z-index:1;}
+.cat-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(56,15,24,.92) 0%,rgba(56,15,24,.3) 45%,transparent 100%);z-index:1;}
 .cat-content{position:absolute;bottom:0;left:0;right:0;padding:36px 40px;z-index:2;}
 .cat-label{font-family:var(--fh);font-size:8px;letter-spacing:5px;text-transform:uppercase;color:var(--silver-dim);display:block;margin-bottom:8px;}
 .cat-title{font-family:var(--fp);font-size:clamp(28px,3.2vw,48px);font-style:italic;color:var(--white);line-height:1.1;margin-bottom:12px;}
 .cat-items{font-family:var(--fg);font-size:14px;color:var(--silver-dim);margin-bottom:20px;}
-.cat-btn{display:inline-block;font-family:var(--fh);font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--white);border:1px solid rgba(196,196,196,.4);padding:10px 24px;transition:all .3s;}
+.cat-btn{display:inline-block;font-family:var(--fh);font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--white);border:1px solid rgba(196,132,143,.4);padding:10px 24px;transition:all .3s;}
 .cat-card:hover .cat-btn{border-color:var(--silver-hi);}
 
 /* VIRASAT TEASER */
@@ -284,7 +284,7 @@ to{opacity:.9;}}
 .vt-img{width:100%;height:100%;object-fit:cover;filter:brightness(.8) saturate(.7) sepia(.15);}
 .vt-frame-tl{position:absolute;top:-12px;left:-12px;width:70px;height:70px;border-top:1px solid var(--silver-dim);border-left:1px solid var(--silver-dim);}
 .vt-frame-br{position:absolute;bottom:-12px;right:-12px;width:70px;height:70px;border-bottom:1px solid var(--silver-dim);border-right:1px solid var(--silver-dim);}
-.vt-badge{position:absolute;top:20px;right:20px;background:rgba(6,6,6,.9);border:1px solid var(--border2);padding:10px 18px;font-family:var(--fh);font-size:7px;letter-spacing:4px;text-transform:uppercase;color:var(--silver-dim);}
+.vt-badge{position:absolute;top:20px;right:20px;background:rgba(250,240,230,.95);border:1px solid var(--border2);padding:10px 18px;font-family:var(--fh);font-size:7px;letter-spacing:4px;text-transform:uppercase;color:var(--silver-dim);}
 .vt-link{display:inline-block;font-family:var(--fh);font-size:8.5px;letter-spacing:4px;text-transform:uppercase;color:var(--white);text-decoration:none;border:1px solid var(--silver-lo);padding:13px 36px;position:relative;overflow:hidden;transition:color .4s,border-color .4s;margin-top:28px;}
 .vt-link::before{content:'';position:absolute;inset:0;background:var(--silver);transform:translateX(-101%);transition:transform .4s cubic-bezier(.16,1,.3,1);}
 .vt-link:hover{color:var(--black);border-color:var(--silver-hi);}
@@ -307,7 +307,7 @@ to{opacity:.9;}}
 $172px;max-width:1268px;width:100%;margin-left:auto;margin-right:auto;text-align:left;align-items:stretch;}
 .founders{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:20px;margin:72px auto 0;width:100%;}.fc{border:1px solid var(--border2);padding:28px 24px;position:relative;transition:border-color .4s;background:var(--surface2);display:flex;flex-direction:column;flex:1 1 0!important;min-width:0;box-sizing:border-box;overflow:hidden;}
 .fc:hover{border-color:var(--silver-dim);}
-.fc-init{font-family:var(--fp);font-size:140px;font-style:italic;color:rgba(196,196,196,.09);position:absolute;top:8px;right:20px;line-height:1;pointer-events:none;}
+.fc-init{font-family:var(--fp);font-size:140px;font-style:italic;color:rgba(196,132,143,.09);position:absolute;top:8px;right:20px;line-height:1;pointer-events:none;}
 .fc-badge{display:inline-block;font-family:var(--fh);font-size:8px;letter-spacing:5px;text-transform:uppercase;color:var(--silver-dim);border:1px solid var(--border2);padding:6px 14px;margin-bottom:24px;align-self:flex-start;}
 .fc-name{font-family:var(--fp);font-size:clamp(28px,2.8vw,38px);font-style:italic;color:var(--white);line-height:1.1;margin-bottom:8px;}
 .fc-tag{font-family:var(--fh);font-size:8px;letter-spacing:3px;color:var(--silver-dim);text-transform:uppercase;display:block;margin-bottom:0;}
@@ -333,7 +333,7 @@ $172px;max-width:1268px;width:100%;margin-left:auto;margin-right:auto;text-align
 .igc{aspect-ratio:1;overflow:hidden;position:relative;cursor:none;}
 .igc img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
 .igc:hover img{transform:scale(1.09);}
-.igo{position:absolute;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s;}
+.igo{position:absolute;inset:0;background:rgba(56,15,24,.55);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s;}
 .igc:hover .igo{opacity:1;}
 .igo span{font-family:var(--fh);font-size:8.5px;letter-spacing:3px;color:var(--white);}
 .ig-cw{text-align:center;}
@@ -398,7 +398,7 @@ $172px;max-width:1268px;width:100%;margin-left:auto;margin-right:auto;text-align
   .rg{grid-template-columns:1fr 1fr;}
   .hero-content{left:24px;right:24px;max-width:100%;}
   .si-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:brightness(.88) contrast(1.04) saturate(0.96);}
-  .si-grad{position:absolute;inset:0;background:linear-gradient(to right,#060606 0%,#060606 15%,rgba(6,6,6,.92) 26%,rgba(6,6,6,.68) 38%,rgba(6,6,6,.3) 52%,rgba(6,6,6,.08) 66%,transparent 80%);z-index:1;}
+  .si-grad{position:absolute;inset:0;background:linear-gradient(to right,#FAF0E6 0%,#FAF0E6 15%,rgba(250,240,230,.95) 26%,rgba(56,15,24,.68) 38%,rgba(56,15,24,.3) 52%,rgba(56,15,24,.08) 66%,transparent 80%);z-index:1;}
   .dots{right:24px;}
   .slide-counter{left:24px;}
 }
@@ -438,7 +438,7 @@ $172px;max-width:1268px;width:100%;margin-left:auto;margin-right:auto;text-align
 .na-card{position:relative;cursor:pointer;text-decoration:none;display:block;color:inherit;}
 .na-img{aspect-ratio:3/4;overflow:hidden;background:var(--surface);margin-bottom:12px;position:relative;}
 .na-img-ph{width:100%;height:100%;background:linear-gradient(160deg,var(--surface) 0%,var(--surface2) 60%,var(--border) 100%);}
-.na-badge{position:absolute;top:10px;left:10px;background:rgba(6,6,6,.85);border:1px solid var(--border2);font-family:var(--fh);font-size:6.5px;letter-spacing:2.5px;color:var(--silver-dim);padding:4px 9px;text-transform:uppercase;z-index:1;}
+.na-badge{position:absolute;top:10px;left:10px;background:rgba(56,15,24,.85);border:1px solid var(--border2);font-family:var(--fh);font-size:6.5px;letter-spacing:2.5px;color:var(--silver-dim);padding:4px 9px;text-transform:uppercase;z-index:1;}
 .na-name{font-family:var(--fp);font-size:13.5px;color:var(--silver);margin-bottom:4px;font-style:italic;}
 .na-price{font-family:var(--fh);font-size:11px;letter-spacing:1px;color:var(--silver-dim);}
 .na-cta-row{text-align:center;margin-top:48px;}
@@ -449,14 +449,14 @@ $172px;max-width:1268px;width:100%;margin-left:auto;margin-right:auto;text-align
 .so-hd{text-align:center;margin-bottom:48px;}
 .so-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:1380px;margin:0 auto;}
 .so-item{display:flex;flex-direction:column;gap:18px;text-decoration:none;}
-.so-card{display:block;overflow:hidden;aspect-ratio:3/4;background:#0c0c0c;}
+.so-card{display:block;overflow:hidden;aspect-ratio:3/4;background:#F0E3DA;}
 .so-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease,filter .8s ease;filter:brightness(.86) saturate(.7);}
 .so-item:hover .so-img{transform:scale(1.04);filter:brightness(.96) saturate(.88);}
 .so-label{font-family:var(--fh);font-size:8.5px;letter-spacing:4px;text-transform:uppercase;color:var(--silver-dim);text-align:center;transition:color .3s;}
 .so-item:hover .so-label{color:var(--silver);}
 .occ-arrows{display:none;justify-content:center;gap:10px;padding:8px 0 4px;}
-.occ-arrow{background:none;border:1px solid rgba(255,255,255,.14);color:var(--silver-dim);width:32px;height:32px;cursor:pointer;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;}
-.occ-arrow:hover{border-color:rgba(196,196,196,.4);color:var(--silver);}
+.occ-arrow{background:none;border:1px solid rgba(90,24,38,.14);color:var(--silver-dim);width:32px;height:32px;cursor:pointer;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;}
+.occ-arrow:hover{border-color:rgba(196,132,143,.4);color:var(--silver);}
 /* FEATURES STRIP */
 #features-strip{background:var(--black);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:56px;}
 .fs-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:1260px;margin:0 auto;}
@@ -511,22 +511,22 @@ $180px auto 0;width:100%;}
   .na-cta-row{margin-top:28px;}
   .so-card{padding:20px 10px;gap:10px;}
   #features-strip{padding:36px 20px;}
-}#ix-trust-arrows{display:none;justify-content:center;gap:10px;padding:8px 16px 4px;}.ix-trust-arrow{background:none;border:1px solid rgba(255,255,255,.14);color:#b8b8b8;width:32px;height:32px;cursor:pointer;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;}@media(max-width:1180px){#ix-trust-inner{flex-wrap:wrap!important;row-gap:12px;}#ix-trust-inner > div[style*="width:1px"]{display:none!important;}}@media(max-width:640px){#ix-trust{padding:14px 0!important;}#ix-trust-inner{flex-wrap:nowrap!important;overflow-x:auto!important;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%!important;padding:0 12px!important;justify-content:flex-start!important;align-items:center!important;}#ix-trust-inner::-webkit-scrollbar{display:none;}#ix-trust-inner > div:not([style*="width:1px"]){flex:0 0 auto!important;min-width:auto!important;max-width:none!important;padding:10px 18px!important;}#ix-trust-inner > div[style*="width:1px"]{display:block!important;margin:0!important;height:18px!important;}#ix-trust-arrows{display:flex!important;}}</style>
+}#ix-trust-arrows{display:none;justify-content:center;gap:10px;padding:8px 16px 4px;}.ix-trust-arrow{background:none;border:1px solid rgba(90,24,38,.14);color:#380F18;width:32px;height:32px;cursor:pointer;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;}@media(max-width:1180px){#ix-trust-inner{flex-wrap:wrap!important;row-gap:12px;}#ix-trust-inner > div[style*="width:1px"]{display:none!important;}}@media(max-width:640px){#ix-trust{padding:14px 0!important;}#ix-trust-inner{flex-wrap:nowrap!important;overflow-x:auto!important;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%!important;padding:0 12px!important;justify-content:flex-start!important;align-items:center!important;}#ix-trust-inner::-webkit-scrollbar{display:none;}#ix-trust-inner > div:not([style*="width:1px"]){flex:0 0 auto!important;min-width:auto!important;max-width:none!important;padding:10px 18px!important;}#ix-trust-inner > div[style*="width:1px"]{display:block!important;margin:0!important;height:18px!important;}#ix-trust-arrows{display:flex!important;}}</style>
 <style id="footer-std">
-footer{background:var(--deep,#090909);border-top:1px solid var(--border,#1a1a1a);padding:56px 56px 32px;}
-.ft{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid var(--border,#1a1a1a);}
+footer{background:var(--deep,#F0E3DA);border-top:1px solid var(--border,#E4D2CB);padding:56px 56px 32px;}
+.ft{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid var(--border,#E4D2CB);}
 .fb-logo-img{height:48px;width:auto;object-fit:contain;margin-bottom:10px;display:block;}
-.fb-name{font-family:var(--fp,'Playfair Display',serif);font-size:17px;font-style:italic;color:var(--white,#f5f5f5);margin-bottom:4px;}
-.fb-tag{font-family:var(--fg,'Cormorant Garamond',serif);font-style:italic;font-size:13px;color:var(--silver-dim,#909090);margin-bottom:14px;}
-.fb-bio{font-family:var(--fg,'Cormorant Garamond',serif);font-size:16px;color:var(--silver-dim,#909090);line-height:1.7;max-width:280px;}
-.fcol h5{font-family:var(--fh,'Cinzel',serif);font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--silver,#d8d8d8);margin-bottom:16px;}
+.fb-name{font-family:var(--fp,'Playfair Display',serif);font-size:17px;font-style:italic;color:var(--white,#380F18);margin-bottom:4px;}
+.fb-tag{font-family:var(--fg,'Cormorant Garamond',serif);font-style:italic;font-size:13px;color:var(--silver-dim,#87545C);margin-bottom:14px;}
+.fb-bio{font-family:var(--fg,'Cormorant Garamond',serif);font-size:16px;color:var(--silver-dim,#87545C);line-height:1.7;max-width:280px;}
+.fcol h5{font-family:var(--fh,'Cinzel',serif);font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--silver,#380F18);margin-bottom:16px;}
 .fcol ul{list-style:none;}
 .fcol li,.fcol ul li{margin-bottom:12px;line-height:1.8;}
-.fcol a,.fcol li a,.fcol ul li a{font-family:var(--fg,'Cormorant Garamond',serif);font-size:16px;line-height:1.8;color:var(--silver-dim,#909090);text-decoration:none;transition:color .3s;display:block;}
-.fcol a:hover,.fcol li a:hover,.fcol ul li a:hover{color:var(--silver,#d8d8d8);}
-.fb-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;background:var(--surface,#0e0e0e);border-top:1px solid var(--border,#1a1a1a);padding:18px 56px;}
-.fb-copy{font-family:var(--fh,'Cinzel',serif);font-size:7.5px;letter-spacing:2px;color:var(--text-dim,#555);text-transform:uppercase;}
-.fb-made{font-family:var(--fp,'Playfair Display',serif);font-style:italic;font-size:12px;color:var(--text-dim,#555);}
+.fcol a,.fcol li a,.fcol ul li a{font-family:var(--fg,'Cormorant Garamond',serif);font-size:16px;line-height:1.8;color:var(--silver-dim,#87545C);text-decoration:none;transition:color .3s;display:block;}
+.fcol a:hover,.fcol li a:hover,.fcol ul li a:hover{color:var(--silver,#380F18);}
+.fb-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;background:var(--surface,#FDF9F5);border-top:1px solid var(--border,#E4D2CB);padding:18px 56px;}
+.fb-copy{font-family:var(--fh,'Cinzel',serif);font-size:7.5px;letter-spacing:2px;color:var(--text-dim,#87545C);text-transform:uppercase;}
+.fb-made{font-family:var(--fp,'Playfair Display',serif);font-style:italic;font-size:12px;color:var(--text-dim,#87545C);}
 @media(max-width:900px){footer{padding:48px 24px 28px;}.ft{grid-template-columns:1fr 1fr;gap:28px;}}
 @media(max-width:640px){footer{padding:32px 20px 16px;}.ft{grid-template-columns:1fr;margin-bottom:28px;padding-bottom:28px;gap:20px;}.fb-bottom{padding:14px 20px;}}
 </style>
@@ -542,10 +542,10 @@ footer{background:var(--deep,#090909);border-top:1px solid var(--border,#1a1a1a)
 </head>
 <body>
 
-<div class="modal-ov" id="mTerms"><div class="modal-bx"><button class="modal-x" onclick="cm('mTerms')">Close ✕</button><div class="modal-ti">Terms of Service</div><div class="modal-su">Effective March 2026</div><div class="modal-bd"><h3 class="modal-h">1. Introduction</h3>These Terms and Conditions govern your use of our website. By using our website, you accept these Terms and Conditions in full. If you disagree with any part, you must not use our website.<br/><br/>If you register, submit any material, or use any of our services, you will be required to expressly agree to these Terms and Conditions.<br/><br/>You must be at least 18 years of age to use our website. By using our website, you represent and warrant that you are at least 18 years old.<br/><br/>Our website uses cookies. By using our website, you consent to our use of cookies in accordance with our Privacy and Cookies Policy.<h3 class="modal-h">2. License to Use Website</h3>You may view pages, download for caching, print pages, stream videos, and use services through a browser. You must not download or save materials unless permitted. You may use the website only for personal and business purposes.<br/><br/>You must not republish, sell, rent, sub-license, display publicly, exploit commercially, or redistribute material unless you own or control rights. We may restrict access to parts or all of the website. You must not bypass restriction systems.<h3 class="modal-h">3. Acceptable Use</h3>You must not damage the website, use it unlawfully, transmit malware, perform automated data collection, use robots except for search indexing, use collected data for marketing, or contact individuals using collected data. All information you supply must be accurate and not misleading.<h3 class="modal-h">4. Registration and Accounts</h3>You may register by completing the online form. You must not allow others to use your account. Notify us if unauthorized access occurs. Do not use another person's account without permission.<h3 class="modal-h">5. User Login Details</h3>You will choose a user ID and password. User IDs must not mislead. Passwords must remain confidential. You are responsible for all actions under your account due to password disclosure.<h3 class="modal-h">6. Cancellation and Suspension of Account</h3>We may suspend, cancel, or edit your account without notice. You may cancel through your account settings.<h3 class="modal-h">7. Your Content: License</h3>Your content includes all text, graphics, images, audio, video, scripts, software, and files submitted to us. You grant us a worldwide, irrevocable, non-exclusive, royalty-free license to use, reproduce, store, publish, adapt, translate, and distribute your content in any media. You waive all moral rights as permitted by law.<h3 class="modal-h">8. Your Content: Rules</h3>Your content must be lawful, not infringe legal rights, and must not be defamatory, obscene, misleading, infringe intellectual property, breach privacy, encourage crime, be discriminatory, hateful, violent, pornographic, harmful, or misleading.<h3 class="modal-h">9. Limited Warranties</h3>We may discontinue or alter website services at any time. You are not entitled to compensation. We exclude all warranties to the fullest extent permitted by law.<h3 class="modal-h">10. Breaches of These Terms</h3>If you breach or we suspect violation, we may warn you, suspend access, permanently ban you, block your IP, contact providers, initiate legal action, or delete your account. You must not attempt to bypass restrictions or use alternate accounts.<h3 class="modal-h">11. Variation</h3>We may revise these Terms and Conditions. Revised terms apply upon publication. If refused, your account may be disabled.<h3 class="modal-h">12. Assignment</h3>We may transfer our rights or obligations freely. You may not transfer your rights without written consent.<h3 class="modal-h">13. Severability</h3>If any part is unlawful, the rest remains valid. Invalid parts will be treated as removed.<h3 class="modal-h">14. Third Party Rights</h3>These Terms benefit only you and us. No third party has enforcement rights.<h3 class="modal-h">15. Entire Agreement</h3>These Terms and our Privacy and Cookies Policy constitute the full agreement between you and us.<h3 class="modal-h">16. Law and Jurisdiction</h3>These Terms are governed by Indian law. Disputes under Howrah court jurisdiction.<h3 class="modal-h">17. Buyback and Exchange Assurance Policy (Up to 70%)</h3>Eligible only for genuine products purchased from our official website or authorized store. Invoice is mandatory. Customers may receive up to 70% of original value as store credit; the new purchase must exceed the credit amount. Valid for up to 3 years from purchase. Returned products must be in good condition; inspection is required. Customers must cover shipping charges. Customized or discounted products may not be eligible. Store credits are non-refundable and non-transferable. Policy may be modified without notice.<p style="margin-top:20px;padding-top:14px;border-top:1px solid #222;"><a href="/terms" style="font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#c8c8c8;text-decoration:none;">Read full Terms of Service page →</a></p></div></div></div>
-<div class="modal-ov" id="mReturns"><div class="modal-bx"><button class="modal-x" onclick="cm('mReturns')">Close ✕</button><div class="modal-ti">Returns &amp; Exchanges</div><div class="modal-su">We want you to love every piece.</div><div class="modal-bd"><h3 class="modal-h">Return Window</h3>7 days from delivery — unused, unworn, original packaging.<h3 class="modal-h">Non-Returnable</h3>Custom/personalised pieces, sale items, damaged by misuse.<h3 class="modal-h">Process</h3>Email house.of.ansh01@gmail.com with order number. Response within 48 hours.<h3 class="modal-h">Refunds</h3>7–10 business days to original payment. Shipping non-refundable.<h3 class="modal-h">Unboxing Video Required</h3>An unboxing video — recorded continuously while opening the parcel for the very first time — is mandatory for all return, exchange, and damage claims. Without a valid unboxing video we cannot process any request, regardless of the reason. We strongly recommend recording one before opening every House of Ansh package.<br/><br/>This requirement does not apply to non-delivery or courier loss claims.<h3 class="modal-h">No Refunds in the Following Cases</h3><ul><li>Incorrect or outdated delivery address.</li><li>After 3 failed delivery attempts by our courier agent.</li><li>Package refused by recipient.</li><li>Sizing issues. Please review our size guides carefully before making your purchase.</li><li>Products returned in a used or damaged condition.</li><li>Minor colour and design variation. All products are handmade and may vary slightly from website photographs.</li><li>No unboxing video provided — mandatory for all claims.</li><li>If the jewellery is not faulty or damaged.</li><li>The customer fails to inform us within 2 days of receipt of goods.</li><li>For Made to Order requests cancelled after 2 days of payment — 25% of the product cost will be deducted and the balance refunded.</li></ul><p style="margin-top:20px;padding-top:14px;border-top:1px solid #222;"><a href="/return-policy" style="font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#c8c8c8;text-decoration:none;">Read full Returns &amp; Exchanges Policy page →</a></p></div></div></div>
-<div class="modal-ov" id="mPrivacy"><div class="modal-bx"><button class="modal-x" onclick="cm('mPrivacy')">Close ✕</button><div class="modal-ti">Privacy Policy</div><div class="modal-su">Your trust matters deeply.</div><div class="modal-bd"><h3 class="modal-h">What We Collect</h3>Name, email, phone, address — only what you provide.<h3 class="modal-h">How We Use It</h3>Solely to process orders and provide support. Never sold or shared.<h3 class="modal-h">Contact</h3>house.of.ansh01@gmail.com<p style="margin-top:20px;padding-top:14px;border-top:1px solid #222;"><a href="/privacy-policy" style="font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#c8c8c8;text-decoration:none;">Read full Privacy Policy page →</a></p></div></div></div>
-<div class="modal-ov" id="mShipping"><div class="modal-bx"><button class="modal-x" onclick="cm('mShipping')">Close ✕</button><div class="modal-ti">Shipping &amp; Delivery</div><div class="modal-su">Pan India &amp; Worldwide. With care.</div><div class="modal-bd"><h3 class="modal-h">1. Pan-India Shipping</h3>We proudly offer shipping services worldwide, committed to ensuring safe and timely delivery. We have partnered exclusively with reputable courier companies like DHL, FedEx, DTDC, Delhivery, Blue Dart, Xpress Bees and more to guarantee your satisfaction.<h3 class="modal-h">2. Shipping Method — India</h3>Free shipping on orders ₹2,999 & above. A delivery fee of ₹299 is applied to all orders below ₹2,999. All prices listed are inclusive of GST.<h3 class="modal-h">3. Order Processing &amp; Dispatch</h3>Each piece is meticulously crafted to order. You will receive an email confirmation once your order is placed. Our team will contact you to confirm details. Once dispatched, delivery takes 6–8 business days, excluding bank holidays and Sundays. Customisation requests may require additional time and a ₹500 fee; manufacturing takes 7–30 days depending on design complexity. Customised orders are not eligible for exchange — please refer to our Exchange &amp; Repair Policy.<h3 class="modal-h">4. Delivery Schedule</h3>Our courier partners deliver Monday to Saturday (excluding public holidays), 10 AM – 6 PM. Address changes can only be accommodated before the order has been dispatched. Please ensure your phone number and email address are correct with every order.<h3 class="modal-h">5. Tracking Information</h3>Once dispatched, you will receive an email with your tracking details. While we assist in tracking your parcel, we cannot be held responsible for delays caused by natural disasters or unforeseen circumstances attributable to our delivery partner.<h3 class="modal-h">6. Contact</h3>For any assistance regarding your order, reach us at house.of.ansh01@gmail.com or +91 74390 49616.<p style="margin-top:20px;padding-top:14px;border-top:1px solid #222;"><a href="/shipping-policy" style="font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#c8c8c8;text-decoration:none;">Read full Shipping &amp; Delivery Policy page →</a></p></div></div></div>
+<div class="modal-ov" id="mTerms"><div class="modal-bx"><button class="modal-x" onclick="cm('mTerms')">Close ✕</button><div class="modal-ti">Terms of Service</div><div class="modal-su">Effective March 2026</div><div class="modal-bd"><h3 class="modal-h">1. Introduction</h3>These Terms and Conditions govern your use of our website. By using our website, you accept these Terms and Conditions in full. If you disagree with any part, you must not use our website.<br/><br/>If you register, submit any material, or use any of our services, you will be required to expressly agree to these Terms and Conditions.<br/><br/>You must be at least 18 years of age to use our website. By using our website, you represent and warrant that you are at least 18 years old.<br/><br/>Our website uses cookies. By using our website, you consent to our use of cookies in accordance with our Privacy and Cookies Policy.<h3 class="modal-h">2. License to Use Website</h3>You may view pages, download for caching, print pages, stream videos, and use services through a browser. You must not download or save materials unless permitted. You may use the website only for personal and business purposes.<br/><br/>You must not republish, sell, rent, sub-license, display publicly, exploit commercially, or redistribute material unless you own or control rights. We may restrict access to parts or all of the website. You must not bypass restriction systems.<h3 class="modal-h">3. Acceptable Use</h3>You must not damage the website, use it unlawfully, transmit malware, perform automated data collection, use robots except for search indexing, use collected data for marketing, or contact individuals using collected data. All information you supply must be accurate and not misleading.<h3 class="modal-h">4. Registration and Accounts</h3>You may register by completing the online form. You must not allow others to use your account. Notify us if unauthorized access occurs. Do not use another person's account without permission.<h3 class="modal-h">5. User Login Details</h3>You will choose a user ID and password. User IDs must not mislead. Passwords must remain confidential. You are responsible for all actions under your account due to password disclosure.<h3 class="modal-h">6. Cancellation and Suspension of Account</h3>We may suspend, cancel, or edit your account without notice. You may cancel through your account settings.<h3 class="modal-h">7. Your Content: License</h3>Your content includes all text, graphics, images, audio, video, scripts, software, and files submitted to us. You grant us a worldwide, irrevocable, non-exclusive, royalty-free license to use, reproduce, store, publish, adapt, translate, and distribute your content in any media. You waive all moral rights as permitted by law.<h3 class="modal-h">8. Your Content: Rules</h3>Your content must be lawful, not infringe legal rights, and must not be defamatory, obscene, misleading, infringe intellectual property, breach privacy, encourage crime, be discriminatory, hateful, violent, pornographic, harmful, or misleading.<h3 class="modal-h">9. Limited Warranties</h3>We may discontinue or alter website services at any time. You are not entitled to compensation. We exclude all warranties to the fullest extent permitted by law.<h3 class="modal-h">10. Breaches of These Terms</h3>If you breach or we suspect violation, we may warn you, suspend access, permanently ban you, block your IP, contact providers, initiate legal action, or delete your account. You must not attempt to bypass restrictions or use alternate accounts.<h3 class="modal-h">11. Variation</h3>We may revise these Terms and Conditions. Revised terms apply upon publication. If refused, your account may be disabled.<h3 class="modal-h">12. Assignment</h3>We may transfer our rights or obligations freely. You may not transfer your rights without written consent.<h3 class="modal-h">13. Severability</h3>If any part is unlawful, the rest remains valid. Invalid parts will be treated as removed.<h3 class="modal-h">14. Third Party Rights</h3>These Terms benefit only you and us. No third party has enforcement rights.<h3 class="modal-h">15. Entire Agreement</h3>These Terms and our Privacy and Cookies Policy constitute the full agreement between you and us.<h3 class="modal-h">16. Law and Jurisdiction</h3>These Terms are governed by Indian law. Disputes under Howrah court jurisdiction.<h3 class="modal-h">17. Buyback and Exchange Assurance Policy (Up to 70%)</h3>Eligible only for genuine products purchased from our official website or authorized store. Invoice is mandatory. Customers may receive up to 70% of original value as store credit; the new purchase must exceed the credit amount. Valid for up to 3 years from purchase. Returned products must be in good condition; inspection is required. Customers must cover shipping charges. Customized or discounted products may not be eligible. Store credits are non-refundable and non-transferable. Policy may be modified without notice.<p style="margin-top:20px;padding-top:14px;border-top:1px solid #E4D2CB;"><a href="/terms" style="font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#5A1826;text-decoration:none;">Read full Terms of Service page →</a></p></div></div></div>
+<div class="modal-ov" id="mReturns"><div class="modal-bx"><button class="modal-x" onclick="cm('mReturns')">Close ✕</button><div class="modal-ti">Returns &amp; Exchanges</div><div class="modal-su">We want you to love every piece.</div><div class="modal-bd"><h3 class="modal-h">Return Window</h3>7 days from delivery — unused, unworn, original packaging.<h3 class="modal-h">Non-Returnable</h3>Custom/personalised pieces, sale items, damaged by misuse.<h3 class="modal-h">Process</h3>Email house.of.ansh01@gmail.com with order number. Response within 48 hours.<h3 class="modal-h">Refunds</h3>7–10 business days to original payment. Shipping non-refundable.<h3 class="modal-h">Unboxing Video Required</h3>An unboxing video — recorded continuously while opening the parcel for the very first time — is mandatory for all return, exchange, and damage claims. Without a valid unboxing video we cannot process any request, regardless of the reason. We strongly recommend recording one before opening every House of Ansh package.<br/><br/>This requirement does not apply to non-delivery or courier loss claims.<h3 class="modal-h">No Refunds in the Following Cases</h3><ul><li>Incorrect or outdated delivery address.</li><li>After 3 failed delivery attempts by our courier agent.</li><li>Package refused by recipient.</li><li>Sizing issues. Please review our size guides carefully before making your purchase.</li><li>Products returned in a used or damaged condition.</li><li>Minor colour and design variation. All products are handmade and may vary slightly from website photographs.</li><li>No unboxing video provided — mandatory for all claims.</li><li>If the jewellery is not faulty or damaged.</li><li>The customer fails to inform us within 2 days of receipt of goods.</li><li>For Made to Order requests cancelled after 2 days of payment — 25% of the product cost will be deducted and the balance refunded.</li></ul><p style="margin-top:20px;padding-top:14px;border-top:1px solid #E4D2CB;"><a href="/return-policy" style="font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#5A1826;text-decoration:none;">Read full Returns &amp; Exchanges Policy page →</a></p></div></div></div>
+<div class="modal-ov" id="mPrivacy"><div class="modal-bx"><button class="modal-x" onclick="cm('mPrivacy')">Close ✕</button><div class="modal-ti">Privacy Policy</div><div class="modal-su">Your trust matters deeply.</div><div class="modal-bd"><h3 class="modal-h">What We Collect</h3>Name, email, phone, address — only what you provide.<h3 class="modal-h">How We Use It</h3>Solely to process orders and provide support. Never sold or shared.<h3 class="modal-h">Contact</h3>house.of.ansh01@gmail.com<p style="margin-top:20px;padding-top:14px;border-top:1px solid #E4D2CB;"><a href="/privacy-policy" style="font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#5A1826;text-decoration:none;">Read full Privacy Policy page →</a></p></div></div></div>
+<div class="modal-ov" id="mShipping"><div class="modal-bx"><button class="modal-x" onclick="cm('mShipping')">Close ✕</button><div class="modal-ti">Shipping &amp; Delivery</div><div class="modal-su">Pan India &amp; Worldwide. With care.</div><div class="modal-bd"><h3 class="modal-h">1. Pan-India Shipping</h3>We proudly offer shipping services worldwide, committed to ensuring safe and timely delivery. We have partnered exclusively with reputable courier companies like DHL, FedEx, DTDC, Delhivery, Blue Dart, Xpress Bees and more to guarantee your satisfaction.<h3 class="modal-h">2. Shipping Method — India</h3>Free shipping on orders ₹2,999 & above. A delivery fee of ₹299 is applied to all orders below ₹2,999. All prices listed are inclusive of GST.<h3 class="modal-h">3. Order Processing &amp; Dispatch</h3>Each piece is meticulously crafted to order. You will receive an email confirmation once your order is placed. Our team will contact you to confirm details. Once dispatched, delivery takes 6–8 business days, excluding bank holidays and Sundays. Customisation requests may require additional time and a ₹500 fee; manufacturing takes 7–30 days depending on design complexity. Customised orders are not eligible for exchange — please refer to our Exchange &amp; Repair Policy.<h3 class="modal-h">4. Delivery Schedule</h3>Our courier partners deliver Monday to Saturday (excluding public holidays), 10 AM – 6 PM. Address changes can only be accommodated before the order has been dispatched. Please ensure your phone number and email address are correct with every order.<h3 class="modal-h">5. Tracking Information</h3>Once dispatched, you will receive an email with your tracking details. While we assist in tracking your parcel, we cannot be held responsible for delays caused by natural disasters or unforeseen circumstances attributable to our delivery partner.<h3 class="modal-h">6. Contact</h3>For any assistance regarding your order, reach us at house.of.ansh01@gmail.com or +91 74390 49616.<p style="margin-top:20px;padding-top:14px;border-top:1px solid #E4D2CB;"><a href="/shipping-policy" style="font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#5A1826;text-decoration:none;">Read full Shipping &amp; Delivery Policy page →</a></p></div></div></div>
 
 <nav id="nav">
   <button class="hamburger" id="hamburger" aria-label="Open menu" onclick="var _n=document.querySelector('ul.nm');this.classList.toggle('open');if(_n){_n.classList.toggle('open');_n.style.display=_n.classList.contains('open')?'flex':'';}">  
@@ -640,7 +640,7 @@ footer{background:var(--deep,#090909);border-top:1px solid var(--border,#1a1a1a)
       <span class="cart-total-label">Total</span>
       <span class="cart-total-amount" id="cart-total-amount">&#x20B9;0</span>
     </div>
-    <div id="cod-notice" style="background:rgba(196,196,196,.07);border:1px solid rgba(196,196,196,.2);border-left:3px solid #d8d8d8;padding:14px 16px;margin-bottom:16px;transition:border-left-color .3s;"><div id="shipping-notice-inner"><div style="font-family:'Cinzel',serif;font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:#d8d8d8;margin-bottom:7px;">&#9432; Shipping</div><p style="font-family:'Cormorant Garamond',Georgia,serif;font-size:14px;color:#d8d8d8;line-height:1.7;margin:0;">Free shipping on orders &#x20B9;2,999 &amp; above. &#x20B9;299 fee on orders below.</p></div></div><button class="cart-checkout-btn">Proceed to Checkout</button>
+    <div id="cod-notice" style="background:rgba(196,132,143,.07);border:1px solid rgba(196,132,143,.2);border-left:3px solid #380F18;padding:14px 16px;margin-bottom:16px;transition:border-left-color .3s;"><div id="shipping-notice-inner"><div style="font-family:'Cinzel',serif;font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:#380F18;margin-bottom:7px;">&#9432; Shipping</div><p style="font-family:'Cormorant Garamond',Georgia,serif;font-size:14px;color:#380F18;line-height:1.7;margin:0;">Free shipping on orders &#x20B9;2,999 &amp; above. &#x20B9;299 fee on orders below.</p></div></div><button class="cart-checkout-btn">Proceed to Checkout</button>
   </div>
 </div>
 
@@ -944,57 +944,57 @@ footer{background:var(--deep,#090909);border-top:1px solid var(--border,#1a1a1a)
 </section>
 
 <!-- WRITE A REVIEW MODAL -->
-<div id="review-modal-ov" onclick="if(event.target===this)closeWriteReview()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:9100;align-items:center;justify-content:center;backdrop-filter:blur(8px);">
-  <div style="background:#0e0e0e;border:1px solid #242424;max-width:540px;width:92%;max-height:90vh;overflow-y:auto;padding:44px 40px;position:relative;">
-    <button onclick="closeWriteReview()" style="position:absolute;top:14px;right:16px;background:none;border:none;color:#909090;font-size:20px;cursor:pointer;line-height:1;">&#x2715;</button>
+<div id="review-modal-ov" onclick="if(event.target===this)closeWriteReview()" style="display:none;position:fixed;inset:0;background:rgba(56,15,24,.88);z-index:9100;align-items:center;justify-content:center;backdrop-filter:blur(8px);">
+  <div style="background:#FDF9F5;border:1px solid #E2BFBF;max-width:540px;width:92%;max-height:90vh;overflow-y:auto;padding:44px 40px;position:relative;">
+    <button onclick="closeWriteReview()" style="position:absolute;top:14px;right:16px;background:none;border:none;color:#87545C;font-size:20px;cursor:pointer;line-height:1;">&#x2715;</button>
 
     <div id="review-form-wrap">
-      <div style="font-family:'Cinzel',serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:#f5f5f5;margin-bottom:6px;">Write a Review</div>
-      <div style="font-family:'Playfair Display',serif;font-size:16px;font-style:italic;color:#909090;margin-bottom:28px;">Share your experience with House of Ansh</div>
+      <div style="font-family:'Cinzel',serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:#380F18;margin-bottom:6px;">Write a Review</div>
+      <div style="font-family:'Playfair Display',serif;font-size:16px;font-style:italic;color:#87545C;margin-bottom:28px;">Share your experience with House of Ansh</div>
 
       <!-- Star Rating -->
       <div style="margin-bottom:24px;">
-        <div style="font-family:'Cinzel',serif;font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:#909090;margin-bottom:12px;">Your Rating *</div>
+        <div style="font-family:'Cinzel',serif;font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:#87545C;margin-bottom:12px;">Your Rating *</div>
         <div id="star-selector" style="display:flex;gap:8px;cursor:pointer;">
-          <span class="rv-star" data-v="1" style="font-size:28px;color:#333;transition:color .2s;">&#9733;</span>
-          <span class="rv-star" data-v="2" style="font-size:28px;color:#333;transition:color .2s;">&#9733;</span>
-          <span class="rv-star" data-v="3" style="font-size:28px;color:#333;transition:color .2s;">&#9733;</span>
-          <span class="rv-star" data-v="4" style="font-size:28px;color:#333;transition:color .2s;">&#9733;</span>
-          <span class="rv-star" data-v="5" style="font-size:28px;color:#333;transition:color .2s;">&#9733;</span>
+          <span class="rv-star" data-v="1" style="font-size:28px;color:#E2BFBF;transition:color .2s;">&#9733;</span>
+          <span class="rv-star" data-v="2" style="font-size:28px;color:#E2BFBF;transition:color .2s;">&#9733;</span>
+          <span class="rv-star" data-v="3" style="font-size:28px;color:#E2BFBF;transition:color .2s;">&#9733;</span>
+          <span class="rv-star" data-v="4" style="font-size:28px;color:#E2BFBF;transition:color .2s;">&#9733;</span>
+          <span class="rv-star" data-v="5" style="font-size:28px;color:#E2BFBF;transition:color .2s;">&#9733;</span>
         </div>
         <input type="hidden" id="rv-rating" value="0"/>
       </div>
 
       <!-- Name -->
       <div style="margin-bottom:16px;">
-        <label style="font-family:'Cinzel',serif;font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:#909090;display:block;margin-bottom:8px;">Your Name *</label>
-        <input id="rv-name" type="text" placeholder="e.g. Priya S." style="width:100%;background:#131313;border:1px solid #242424;color:#f5f5f5;font-family:'Cormorant Garamond',serif;font-size:15px;padding:12px 14px;outline:none;box-sizing:border-box;" onfocus="this.style.borderColor='#909090'" onblur="this.style.borderColor='#242424'"/>
+        <label style="font-family:'Cinzel',serif;font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:#87545C;display:block;margin-bottom:8px;">Your Name *</label>
+        <input id="rv-name" type="text" placeholder="e.g. Priya S." style="width:100%;background:#FDF9F5;border:1px solid #E2BFBF;color:#380F18;font-family:'Cormorant Garamond',serif;font-size:15px;padding:12px 14px;outline:none;box-sizing:border-box;" onfocus="this.style.borderColor='#380F18'" onblur="this.style.borderColor='#E2BFBF'"/>
       </div>
 
       <!-- Location -->
       <div style="margin-bottom:16px;">
-        <label style="font-family:'Cinzel',serif;font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:#909090;display:block;margin-bottom:8px;">City / Location <span style="color:#555;">(optional)</span></label>
-        <input id="rv-location" type="text" placeholder="e.g. Mumbai" style="width:100%;background:#131313;border:1px solid #242424;color:#f5f5f5;font-family:'Cormorant Garamond',serif;font-size:15px;padding:12px 14px;outline:none;box-sizing:border-box;" onfocus="this.style.borderColor='#909090'" onblur="this.style.borderColor='#242424'"/>
+        <label style="font-family:'Cinzel',serif;font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:#87545C;display:block;margin-bottom:8px;">City / Location <span style="color:#87545C;">(optional)</span></label>
+        <input id="rv-location" type="text" placeholder="e.g. Mumbai" style="width:100%;background:#FDF9F5;border:1px solid #E2BFBF;color:#380F18;font-family:'Cormorant Garamond',serif;font-size:15px;padding:12px 14px;outline:none;box-sizing:border-box;" onfocus="this.style.borderColor='#380F18'" onblur="this.style.borderColor='#E2BFBF'"/>
       </div>
 
       <!-- Review Text -->
       <div style="margin-bottom:28px;">
-        <label style="font-family:'Cinzel',serif;font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:#909090;display:block;margin-bottom:8px;">Your Review *</label>
-        <textarea id="rv-text" rows="4" placeholder="Tell us about your experience with House of Ansh..." style="width:100%;background:#131313;border:1px solid #242424;color:#f5f5f5;font-family:'Cormorant Garamond',serif;font-size:15px;padding:12px 14px;outline:none;box-sizing:border-box;resize:vertical;" onfocus="this.style.borderColor='#909090'" onblur="this.style.borderColor='#242424'"></textarea>
+        <label style="font-family:'Cinzel',serif;font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:#87545C;display:block;margin-bottom:8px;">Your Review *</label>
+        <textarea id="rv-text" rows="4" placeholder="Tell us about your experience with House of Ansh..." style="width:100%;background:#FDF9F5;border:1px solid #E2BFBF;color:#380F18;font-family:'Cormorant Garamond',serif;font-size:15px;padding:12px 14px;outline:none;box-sizing:border-box;resize:vertical;" onfocus="this.style.borderColor='#380F18'" onblur="this.style.borderColor='#E2BFBF'"></textarea>
       </div>
 
-      <div id="rv-error" style="color:#e05555;font-family:'Cinzel',serif;font-size:8px;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;display:none;"></div>
+      <div id="rv-error" style="color:#91505D;font-family:'Cinzel',serif;font-size:8px;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;display:none;"></div>
 
-      <button onclick="submitReview()" id="rv-submit-btn" style="width:100%;background:#f5f5f5;color:#060606;font-family:'Cinzel',serif;font-size:9px;letter-spacing:4px;text-transform:uppercase;border:none;padding:16px;cursor:pointer;transition:background .3s;">Submit Review</button>
-      <p style="font-family:'Cormorant Garamond',serif;font-size:13px;color:#555;text-align:center;margin-top:14px;line-height:1.6;">Reviews are verified before being published. Thank you for sharing your experience.</p>
+      <button onclick="submitReview()" id="rv-submit-btn" style="width:100%;background:#380F18;color:#FAF0E6;font-family:'Cinzel',serif;font-size:9px;letter-spacing:4px;text-transform:uppercase;border:none;padding:16px;cursor:pointer;transition:background .3s;">Submit Review</button>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:13px;color:#87545C;text-align:center;margin-top:14px;line-height:1.6;">Reviews are verified before being published. Thank you for sharing your experience.</p>
     </div>
 
     <!-- Success State -->
     <div id="review-success-wrap" style="display:none;text-align:center;padding:20px 0;">
-      <div style="display:flex;justify-content:center;margin-bottom:20px;color:#b8b8b8;"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></div>
-      <div style="font-family:'Cinzel',serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:#f5f5f5;margin-bottom:12px;">Thank You!</div>
-      <p style="font-family:'Playfair Display',serif;font-size:17px;font-style:italic;color:#909090;line-height:1.7;margin-bottom:24px;">Your review has been submitted and will be published after verification.</p>
-      <button onclick="closeWriteReview()" style="background:none;border:1px solid #242424;color:#909090;font-family:'Cinzel',serif;font-size:8px;letter-spacing:3px;text-transform:uppercase;padding:13px 32px;cursor:pointer;transition:all .3s;">Close</button>
+      <div style="display:flex;justify-content:center;margin-bottom:20px;color:#380F18;"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></div>
+      <div style="font-family:'Cinzel',serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:#380F18;margin-bottom:12px;">Thank You!</div>
+      <p style="font-family:'Playfair Display',serif;font-size:17px;font-style:italic;color:#87545C;line-height:1.7;margin-bottom:24px;">Your review has been submitted and will be published after verification.</p>
+      <button onclick="closeWriteReview()" style="background:none;border:1px solid #E2BFBF;color:#87545C;font-family:'Cinzel',serif;font-size:8px;letter-spacing:3px;text-transform:uppercase;padding:13px 32px;cursor:pointer;transition:all .3s;">Close</button>
     </div>
   </div>
 </div>
@@ -1019,7 +1019,7 @@ function closeWriteReview(){
 }
 function setStars(val){
   document.querySelectorAll('.rv-star').forEach(function(s){
-    s.style.color=parseInt(s.dataset.v)<=val?'#790B13':'#D4B99E';
+    s.style.color=parseInt(s.dataset.v)<=val?'#5A1826':'#E2BFBF';
   });
 }
 (function(){
@@ -1187,7 +1187,7 @@ else window.addEventListener('load', scheduleReviews, { once: true });
         <button type="submit" class="fsub"><span>Send Message</span></button>
         <div id="enq-wa-cta" style="display:none;margin-top:18px;text-align:center;">
           <p style="font-family:var(--fh);font-size:8px;letter-spacing:2px;color:var(--text-dim);text-transform:uppercase;margin-bottom:10px;">Also reach us instantly on WhatsApp</p>
-          <a id="enq-wa-link" href="#" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;font-family:var(--fh);font-size:8px;letter-spacing:2px;text-transform:uppercase;padding:12px 24px;border-radius:2px;text-decoration:none;">
+          <a id="enq-wa-link" href="#" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:#5A1826;color:#FDF9F5;font-family:var(--fh);font-size:8px;letter-spacing:2px;text-transform:uppercase;padding:12px 24px;border-radius:2px;text-decoration:none;">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
             Send on WhatsApp
           </a>
@@ -1473,7 +1473,7 @@ document.addEventListener('DOMContentLoaded',function(){
 import { getFirebaseFirestore } from "./firebase-client.js";
 import { escHtml, safeTrackingHref } from "./lib/shared/security-helpers.js";
 const COURIER_NAMES={delhivery:'Delhivery',bluedart:'BlueDart',indiapost:'India Post',dtdc:'DTDC',shiprocket:'Shiprocket',ekart:'Ekart',xpressbees:'XpressBees',other:'Courier'};
-const STATUS_COLORS={pending:'color:#790B13;background:#FFF0DC;border-color:#790B13',confirmed:'color:#790B13;border-color:rgba(121,11,19,.35)',shipped:'color:#56060C;border-color:rgba(86,6,12,.35)',delivered:'color:#0F7B46;border-color:rgba(15,123,70,.35)',cancelled:'color:#B42318;border-color:rgba(180,35,24,.35)'};
+const STATUS_COLORS={pending:'color:#5A1826;background:#FAF0E6;border-color:#5A1826',confirmed:'color:#5A1826;border-color:rgba(90,24,38,.35)',shipped:'color:#380F18;border-color:rgba(56,15,24,.35)',delivered:'color:#5A1826;border-color:rgba(90,24,38,.35)',cancelled:'color:#91505D;border-color:rgba(145,80,93,.35)'};
 function showResult(html){const r=document.getElementById('tk-result');r.innerHTML=html;r.style.display='block';}
 window.doTrack=async function(){
   const val=(document.getElementById('tk-input').value||'').trim().replace(/^#/,'');
@@ -1586,27 +1586,27 @@ window._saveEnquiry=async function(data){
 })();
 </script>
 
-<a href="https://wa.me/917439049616?text=Hi!%20I%20need%20help" target="_blank" class="wa-float" title="Chat on WhatsApp" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" style="width:30px;height:30px;fill:#fff;"><path d="M16 0C7.163 0 0 7.163 0 16c0 2.822.737 5.469 2.027 7.773L0 32l8.489-2.001A15.93 15.93 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.267 13.267 0 01-6.756-1.839l-.484-.287-5.04 1.187 1.208-4.916-.316-.505A13.267 13.267 0 012.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.274-9.878c-.399-.2-2.359-1.163-2.724-1.296-.364-.133-.629-.2-.894.2s-1.026 1.296-1.257 1.562c-.232.265-.464.298-.863.1-.399-.2-1.685-.621-3.21-1.98-1.186-1.058-1.988-2.364-2.22-2.763-.232-.399-.024-.615.174-.814.178-.178.399-.464.598-.696.2-.232.265-.399.399-.665.133-.265.066-.498-.033-.697-.1-.2-.894-2.153-1.224-2.948-.323-.774-.65-.669-.894-.681-.232-.012-.498-.015-.764-.015s-.696.1-1.062.498c-.364.399-1.39 1.358-1.39 3.311s1.423 3.841 1.621 4.107c.2.265 2.801 4.276 6.786 5.996.949.41 1.689.655 2.267.838.953.303 1.82.26 2.506.158.764-.114 2.359-.964 2.691-1.895.332-.931.332-1.729.232-1.895-.099-.165-.364-.265-.763-.464z"/></svg></a>
+<a href="https://wa.me/917439049616?text=Hi!%20I%20need%20help" target="_blank" class="wa-float" title="Chat on WhatsApp" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" style="width:30px;height:30px;fill:currentColor;"><path d="M16 0C7.163 0 0 7.163 0 16c0 2.822.737 5.469 2.027 7.773L0 32l8.489-2.001A15.93 15.93 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.267 13.267 0 01-6.756-1.839l-.484-.287-5.04 1.187 1.208-4.916-.316-.505A13.267 13.267 0 012.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.274-9.878c-.399-.2-2.359-1.163-2.724-1.296-.364-.133-.629-.2-.894.2s-1.026 1.296-1.257 1.562c-.232.265-.464.298-.863.1-.399-.2-1.685-.621-3.21-1.98-1.186-1.058-1.988-2.364-2.22-2.763-.232-.399-.024-.615.174-.814.178-.178.399-.464.598-.696.2-.232.265-.399.399-.665.133-.265.066-.498-.033-.697-.1-.2-.894-2.153-1.224-2.948-.323-.774-.65-.669-.894-.681-.232-.012-.498-.015-.764-.015s-.696.1-1.062.498c-.364.399-1.39 1.358-1.39 3.311s1.423 3.841 1.621 4.107c.2.265 2.801 4.276 6.786 5.996.949.41 1.689.655 2.267.838.953.303 1.82.26 2.506.158.764-.114 2.359-.964 2.691-1.895.332-.931.332-1.729.232-1.895-.099-.165-.364-.265-.763-.464z"/></svg></a>
 <script src="search.js" defer></script>
-<div id="email-chooser-ov" onclick="if(event.target===this)closeEmailChooser()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9500;align-items:center;justify-content:center;backdrop-filter:blur(6px);">
-  <div style="background:#0e0e0e;border:1px solid #242424;padding:36px 32px;width:90%;max-width:360px;position:relative;">
-    <button onclick="closeEmailChooser()" style="position:absolute;top:12px;right:14px;background:none;border:none;color:#909090;font-size:18px;cursor:pointer;line-height:1;">&#x2715;</button>
-    <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#d8d8d8;margin-bottom:6px;">Send Us an Email</div>
-    <div style="font-family:'Cormorant Garamond',serif;font-size:14px;color:#666;margin-bottom:24px;">Choose your email platform</div>
-    <a id="ec-gmail" href="#" target="_blank" style="display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid #1a1a1a;text-decoration:none;color:#aaa;font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;transition:color .2s;">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2m20 0v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6m20 0l-10 7L2 6" stroke="#EA4335" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div id="email-chooser-ov" onclick="if(event.target===this)closeEmailChooser()" style="display:none;position:fixed;inset:0;background:rgba(56,15,24,.85);z-index:9500;align-items:center;justify-content:center;backdrop-filter:blur(6px);">
+  <div style="background:#FDF9F5;border:1px solid #E2BFBF;padding:36px 32px;width:90%;max-width:360px;position:relative;">
+    <button onclick="closeEmailChooser()" style="position:absolute;top:12px;right:14px;background:none;border:none;color:#87545C;font-size:18px;cursor:pointer;line-height:1;">&#x2715;</button>
+    <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#380F18;margin-bottom:6px;">Send Us an Email</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:14px;color:#87545C;margin-bottom:24px;">Choose your email platform</div>
+    <a id="ec-gmail" href="#" target="_blank" style="display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid #E4D2CB;text-decoration:none;color:#380F18;font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;transition:color .2s;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2m20 0v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6m20 0l-10 7L2 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Gmail
     </a>
-    <a id="ec-outlook" href="#" target="_blank" style="display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid #1a1a1a;text-decoration:none;color:#aaa;font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;transition:color .2s;">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="2" stroke="#0078D4" stroke-width="1.4"/><path d="M2 8l10 6 10-6" stroke="#0078D4" stroke-width="1.4" stroke-linecap="round"/></svg>
+    <a id="ec-outlook" href="#" target="_blank" style="display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid #E4D2CB;text-decoration:none;color:#380F18;font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;transition:color .2s;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M2 8l10 6 10-6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
       Outlook
     </a>
-    <a id="ec-yahoo" href="#" target="_blank" style="display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid #1a1a1a;text-decoration:none;color:#aaa;font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;transition:color .2s;">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 4l6 8v5h6v-5l6-8" stroke="#6001D2" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <a id="ec-yahoo" href="#" target="_blank" style="display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid #E4D2CB;text-decoration:none;color:#380F18;font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;transition:color .2s;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 4l6 8v5h6v-5l6-8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Yahoo Mail
     </a>
-    <a id="ec-default" href="#" style="display:flex;align-items:center;gap:14px;padding:13px 0;text-decoration:none;color:#aaa;font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;transition:color .2s;">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="#d8d8d8" stroke-width="1.4"/><polyline points="22,6 12,13 2,6" stroke="#d8d8d8" stroke-width="1.4"/></svg>
+    <a id="ec-default" href="#" style="display:flex;align-items:center;gap:14px;padding:13px 0;text-decoration:none;color:#380F18;font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;transition:color .2s;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="1.4"/><polyline points="22,6 12,13 2,6" stroke="currentColor" stroke-width="1.4"/></svg>
       Default Mail App
     </a>
   </div>
@@ -1638,16 +1638,16 @@ function closeEmailChooser(){
     if(!notice||!inner)return;
     var total=(typeof hoaCart!=='undefined'&&hoaCart)?hoaCart.reduce(function(s,i){return s+(Number(i.price)||0)*(i.qty||1);},0):0;
     if(total>=FREE){
-      notice.style.borderLeftColor='#0F7B46';
-      inner.innerHTML='<div style="font-family:\'Cinzel\',serif;font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:#0F7B46;margin-bottom:5px;">&#10003; Free Shipping Unlocked</div><p style="font-family:\'Cormorant Garamond\',Georgia,serif;font-size:14px;color:#0F7B46;line-height:1.6;margin:0;">Your order qualifies for free shipping!</p>';
+      notice.style.borderLeftColor='#5A1826';
+      inner.innerHTML='<div style="font-family:\'Cinzel\',serif;font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:#5A1826;margin-bottom:5px;">&#10003; Free Shipping Unlocked</div><p style="font-family:\'Cormorant Garamond\',Georgia,serif;font-size:14px;color:#5A1826;line-height:1.6;margin:0;">Your order qualifies for free shipping!</p>';
     }else{
-      notice.style.borderLeftColor='#790B13';
+      notice.style.borderLeftColor='#5A1826';
       var rem=FREE-total;
       var pct=total>0?Math.min(95,Math.round(total/FREE*100)):0;
       var msg=total>0?'Add \u20b9'+rem.toLocaleString('en-IN')+' more for free shipping':'Free shipping on orders \u20b92,999 & above';
-      inner.innerHTML='<div style="font-family:\'Cinzel\',serif;font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:#790B13;margin-bottom:6px;">\u24d8 Shipping</div>'
-        +'<p style="font-family:\'Cormorant Garamond\',Georgia,serif;font-size:14px;color:#4A2326;line-height:1.6;margin:0 0 10px;">'+msg+'. \u20b9'+FEE+' fee applies below \u20b92,999.</p>'
-        +(total>0?'<div style="height:3px;background:rgba(121,11,19,.14);border-radius:2px;overflow:hidden;"><div style="height:100%;width:'+pct+'%;background:#790B13;border-radius:2px;transition:width .4s;"></div></div>':'');
+      inner.innerHTML='<div style="font-family:\'Cinzel\',serif;font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:#5A1826;margin-bottom:6px;">\u24d8 Shipping</div>'
+        +'<p style="font-family:\'Cormorant Garamond\',Georgia,serif;font-size:14px;color:#380F18;line-height:1.6;margin:0 0 10px;">'+msg+'. \u20b9'+FEE+' fee applies below \u20b92,999.</p>'
+        +(total>0?'<div style="height:3px;background:rgba(90,24,38,.14);border-radius:2px;overflow:hidden;"><div style="height:100%;width:'+pct+'%;background:#5A1826;border-radius:2px;transition:width .4s;"></div></div>':'');
     }
   }
   document.addEventListener('DOMContentLoaded',function(){

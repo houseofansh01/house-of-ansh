@@ -875,14 +875,25 @@ window._loadExtScript=function(src){
       <textarea class="form-input" id="p-desc" placeholder="Short description" rows="4" style="resize:vertical;line-height:1.6;"></textarea>
     </div>
     <div class="form-row">
-      <label class="form-label" style="display:flex;align-items:center;justify-content:space-between;">Product Images (paste URLs)<button type="button" onclick="addImageRow()" style="background:none;border:1px solid var(--border2);color:var(--silver-dim);font-family:var(--fh);font-size:7px;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;cursor:pointer;">+ Add Image</button></label>
+      <label class="form-label" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <span>Product Images (Files or URLs)</span>
+        <span style="display:flex;gap:6px;">
+          <button type="button" onclick="document.getElementById('p-img-file-input').click()" style="background:var(--white);border:1px solid var(--white);color:var(--black);font-family:var(--fh);font-size:7px;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;cursor:pointer;">+ Choose Files</button>
+          <button type="button" onclick="addImageRow()" style="background:none;border:1px solid var(--border2);color:var(--silver-dim);font-family:var(--fh);font-size:7px;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;cursor:pointer;">+ Add URL</button>
+        </span>
+      </label>
+      <input type="file" id="p-img-file-input" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple style="display:none;" onchange="handleProductImageFiles(this.files);this.value='';"/>
+      <div id="p-img-dropzone" onclick="if(event.target===this||event.target.closest('[data-drop-prompt]'))document.getElementById('p-img-file-input').click();" ondragover="event.preventDefault();this.style.borderColor='var(--silver)';" ondragleave="this.style.borderColor='var(--border2)';" ondrop="event.preventDefault();this.style.borderColor='var(--border2)';handleProductImageFiles(event.dataTransfer&&event.dataTransfer.files);" style="border:1px dashed var(--border2);background:var(--surface2);padding:10px 12px;margin-bottom:8px;cursor:pointer;text-align:center;transition:border-color .2s;">
+        <div data-drop-prompt="1" style="font-family:var(--fg);font-size:12.5px;color:var(--silver-dim);line-height:1.5;">Drop <strong>.jpg / .jpeg / .png / .webp</strong> files here or click to browse (max 5 · auto-optimized)</div>
+        <div id="p-img-upload-status" style="font-family:var(--fh);font-size:9px;letter-spacing:1.2px;color:var(--silver);margin-top:4px;display:none;"></div>
+      </div>
       <div id="p-images-list">
-        <div class="p-img-row" style="display:flex;gap:8px;margin-bottom:6px;"><input class="form-input p-img-input" placeholder="https://... (main image)" style="flex:1;"/><button type="button" onclick="removeImageRow(this)" style="background:none;border:1px solid var(--border2);color:var(--silver-dim);padding:0 10px;cursor:pointer;font-size:16px;flex-shrink:0;" title="Remove">&#215;</button></div>
+        <div class="p-img-row" style="display:flex;align-items:center;gap:8px;margin-bottom:6px;"><img class="p-img-thumb" src="" alt="" style="width:40px;height:40px;object-fit:cover;border:1px solid var(--border);background:var(--surface2);display:none;flex-shrink:0;"/><input class="form-input p-img-input" placeholder="https://... (.jpg, .jpeg, .png, .webp — main image)" oninput="syncImgRowPreview(this)" style="flex:1;"/><button type="button" onclick="removeImageRow(this)" style="background:none;border:1px solid var(--border2);color:var(--silver-dim);padding:0 10px;cursor:pointer;font-size:16px;flex-shrink:0;height:40px;" title="Remove">&#215;</button></div>
       </div>
     </div>
     <div class="modal-actions">
       <button class="btn-outline" onclick="closeModal('modal-add-product')">Cancel</button>
-      <button class="btn" onclick="saveProduct()">Save Product</button>
+      <button class="btn" id="p-save-btn" onclick="saveProduct()">Save Product</button>
     </div>
   </div>
 </div>
@@ -944,6 +955,8 @@ import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged }
 import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc,
   query, where, orderBy, serverTimestamp, onSnapshot }
   from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+import { getStorage, ref as storageRef, uploadString, getDownloadURL }
+  from "https://www.gstatic.com/firebasejs/11.0.0/firebase-storage.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBwqpavjzi15Zt9qHoufjJFI05k7AAHLRs",
@@ -958,6 +971,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+const storage = getStorage(app);
 
 // ── AUTH ──
 window.doLogin = async function() {
@@ -1506,11 +1520,144 @@ function renderProducts(products, meta = {}) {
   }).join('');
 }
 
-function makeImgRow(val,isFirst){return'<div class="p-img-row" style="display:flex;gap:8px;margin-bottom:6px;"><input class="form-input p-img-input" placeholder="https://...'+(isFirst?' (main image)':'')+'" style="flex:1;" value="'+(val||'')+'"/><button type="button" onclick="removeImageRow(this)" style="background:none;border:1px solid var(--border2);color:var(--silver-dim);padding:0 10px;cursor:pointer;font-size:16px;flex-shrink:0;" title="Remove">&#215;</button></div>';}
+function escProdImgAttr(v){
+  return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function formatBytesShort(bytes){
+  if(bytes<1024)return bytes+' B';
+  if(bytes<1024*1024)return Math.round(bytes/1024)+' KB';
+  return (bytes/(1024*1024)).toFixed(1)+' MB';
+}
+function dataUriByteLen(uri){
+  const idx=uri.indexOf(',');
+  if(idx<0)return uri.length;
+  return Math.floor((uri.length-idx-1)*0.75);
+}
+function makeImgRow(val,isFirst,metaLabel){
+  const raw=String(val||'');
+  const isData=raw.startsWith('data:');
+  const safeSrc=isData?raw:escProdImgAttr(raw);
+  const displayText=isData?(metaLabel||('Uploaded image ('+formatBytesShort(dataUriByteLen(raw))+')')):raw;
+  const mainBtn=isFirst?'':'<button type="button" onclick="makeImageMain(this)" style="background:none;border:1px solid var(--border2);color:var(--silver-dim);padding:0 8px;cursor:pointer;font-family:var(--fh);font-size:8px;letter-spacing:1px;text-transform:uppercase;flex-shrink:0;height:40px;" title="Set as main image">Main</button>';
+  return'<div class="p-img-row"'+(isData?' data-data-uri="'+raw.replace(/"/g,'')+'"':'')+' style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">'
+    +'<img class="p-img-thumb" src="'+(raw?safeSrc:'')+'" alt="" style="width:40px;height:40px;object-fit:cover;border:1px solid var(--border);background:var(--surface2);display:'+(raw?'block':'none')+';flex-shrink:0;" onerror="this.style.display=\'none\'"/>'
+    +'<input class="form-input p-img-input"'+(isData?' readonly':'')+' placeholder="https://... (.jpg, .jpeg, .png, .webp'+(isFirst?' — main image':'')+')" oninput="syncImgRowPreview(this)" style="flex:1;'+(isData?'opacity:.88;cursor:default;':'')+'" value="'+escProdImgAttr(displayText)+'"/>'
+    +mainBtn
+    +'<button type="button" onclick="removeImageRow(this)" style="background:none;border:1px solid var(--border2);color:var(--silver-dim);padding:0 10px;cursor:pointer;font-size:16px;flex-shrink:0;height:40px;" title="Remove">&#215;</button></div>';
+}
+window.syncImgRowPreview=function(inp){
+  const row=inp.closest('.p-img-row');
+  if(!row||row.dataset.dataUri)return;
+  const img=row.querySelector('.p-img-thumb');
+  const v=(inp.value||'').trim();
+  if(!img)return;
+  if(v){img.src=v;img.style.display='block';}
+  else{img.removeAttribute('src');img.style.display='none';}
+};
+window.makeImageMain=function(btn){
+  const row=btn.closest('.p-img-row');
+  const list=document.getElementById('p-images-list');
+  if(!row||!list||row===list.firstElementChild)return;
+  list.insertBefore(row,list.firstElementChild);
+  const current=collectProductImageEntries();
+  list.innerHTML=current.map((item,i)=>makeImgRow(item.val,i===0,item.label)).join('');
+};
+function collectProductImageEntries(){
+  return Array.from(document.querySelectorAll('#p-images-list .p-img-row')).map(row=>{
+    const inp=row.querySelector('.p-img-input');
+    if(row.dataset.dataUri){
+      return{val:row.dataset.dataUri,label:inp?inp.value:''};
+    }
+    return{val:inp?inp.value.trim():'',label:''};
+  }).filter(item=>Boolean(item.val));
+}
+function collectProductImageValues(){
+  return collectProductImageEntries().map(x=>x.val).slice(0,5);
+}
+async function loadCanvasSourceFromFile(file){
+  if(typeof createImageBitmap==='function'){
+    try{return await createImageBitmap(file);}catch(_){}
+  }
+  return await new Promise((resolve,reject)=>{
+    const url=URL.createObjectURL(file);
+    const img=new Image();
+    img.onload=()=>{URL.revokeObjectURL(url);resolve(img);};
+    img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Could not decode '+file.name));};
+    img.src=url;
+  });
+}
+function canvasEncodeBest(canvas,quality){
+  const webp=canvas.toDataURL('image/webp',quality);
+  const jpeg=canvas.toDataURL('image/jpeg',quality);
+  if(webp.startsWith('data:image/webp')&&webp.length<=jpeg.length)return webp;
+  return jpeg;
+}
+async function optimizeSelectedImageFile(file){
+  const src=await loadCanvasSourceFromFile(file);
+  const w=src.width||src.naturalWidth;
+  const h=src.height||src.naturalHeight;
+  if(!w||!h)throw new Error('Invalid image dimensions for '+file.name);
+
+  let resultUri='';
+  for(const dim of [960,760,600]){
+    const scale=Math.min(1,dim/Math.max(w,h));
+    const tw=Math.max(1,Math.round(w*scale));
+    const th=Math.max(1,Math.round(h*scale));
+    const canvas=document.createElement('canvas');
+    canvas.width=tw;
+    canvas.height=th;
+    const ctx=canvas.getContext('2d');
+    if(!ctx)throw new Error('Canvas unavailable');
+    ctx.imageSmoothingEnabled=true;
+    ctx.imageSmoothingQuality='high';
+    ctx.drawImage(src,0,0,tw,th);
+    for(const q of [0.84,0.74,0.62]){
+      const candidate=canvasEncodeBest(canvas,q);
+      resultUri=candidate;
+      if(candidate.length<=165000)break;
+    }
+    if(resultUri.length<=165000)break;
+  }
+  if(typeof src.close==='function')try{src.close();}catch(_){}
+  if(resultUri.length>215000)throw new Error(file.name+' remains too large after compression.');
+  return{dataUri:resultUri,origBytes:file.size,optBytes:dataUriByteLen(resultUri)};
+}
+window.handleProductImageFiles=async function(fileList){
+  const files=Array.from(fileList||[]).filter(f=>/^image\/(jpe?g|png|webp)$/i.test(f.type)||/\.(jpe?g|png|webp)$/i.test(f.name||''));
+  const statusEl=document.getElementById('p-img-upload-status');
+  if(!files.length){
+    if(fileList&&fileList.length)toast('Please select .jpg, .jpeg, .png, or .webp image files.');
+    return;
+  }
+  const existing=collectProductImageEntries();
+  const slotsLeft=Math.max(0,5-existing.length);
+  if(slotsLeft<=0){toast('Max 5 images per product. Remove one to add more.');return;}
+  const chosen=files.slice(0,slotsLeft);
+  if(files.length>slotsLeft)toast('Added first '+slotsLeft+' image(s) (max 5 per product).');
+
+  if(statusEl){statusEl.style.display='block';statusEl.textContent='Optimizing '+chosen.length+' image'+(chosen.length>1?'s':'')+'...';}
+  try{
+    const optimized=await Promise.all(chosen.map(async f=>{
+      const res=await optimizeSelectedImageFile(f);
+      return{val:res.dataUri,label:f.name+' ('+formatBytesShort(res.origBytes)+' → '+formatBytesShort(res.optBytes)+')',origBytes:res.origBytes,optBytes:res.optBytes};
+    }));
+    const merged=[...existing,...optimized].slice(0,5);
+    const list=document.getElementById('p-images-list');
+    list.innerHTML=merged.map((item,i)=>makeImgRow(item.val,i===0,item.label)).join('');
+    const totalOrig=optimized.reduce((s,x)=>s+x.origBytes,0);
+    const totalOpt=optimized.reduce((s,x)=>s+x.optBytes,0);
+    if(statusEl){
+      statusEl.textContent='Ready: '+optimized.length+' file'+(optimized.length>1?'s':'')+' optimized ('+formatBytesShort(totalOrig)+' → '+formatBytesShort(totalOpt)+')';
+    }
+  }catch(err){
+    if(statusEl){statusEl.style.display='none';}
+    toast('Image error: '+(err.message||'Could not read image'));
+  }
+};
 window.addImageRow=function(){var list=document.getElementById('p-images-list');if(list.querySelectorAll('.p-img-row').length>=5){toast('Max 5 images per product.');return;}list.insertAdjacentHTML('beforeend',makeImgRow('',false));};
-window.removeImageRow=function(btn){var list=document.getElementById('p-images-list');if(list.querySelectorAll('.p-img-row').length<=1){btn.closest('.p-img-row').querySelector('.p-img-input').value='';return;}btn.closest('.p-img-row').remove();};
-function resetImageList(){document.getElementById('p-images-list').innerHTML=makeImgRow('',true);}
-function populateImageList(p){var imgs=Array.isArray(p.images)&&p.images.length?p.images:(p.imageUrl?[p.imageUrl]:[]);var list=document.getElementById('p-images-list');list.innerHTML=imgs.length?imgs.map(function(u,i){return makeImgRow(u,i===0);}).join(''):makeImgRow('',true);}
+window.removeImageRow=function(btn){var list=document.getElementById('p-images-list');var row=btn.closest('.p-img-row');if(list.querySelectorAll('.p-img-row').length<=1){list.innerHTML=makeImgRow('',true);return;}row.remove();var current=collectProductImageEntries();list.innerHTML=current.length?current.map((item,i)=>makeImgRow(item.val,i===0,item.label)).join(''):makeImgRow('',true);};
+function resetImageList(){var s=document.getElementById('p-img-upload-status');if(s){s.style.display='none';s.textContent='';}document.getElementById('p-images-list').innerHTML=makeImgRow('',true);}
+function populateImageList(p){var s=document.getElementById('p-img-upload-status');if(s){s.style.display='none';s.textContent='';}var imgs=Array.isArray(p.images)&&p.images.length?p.images:(p.imageUrl?[p.imageUrl]:[]);var list=document.getElementById('p-images-list');list.innerHTML=imgs.length?imgs.map(function(u,i){return makeImgRow(u,i===0);}).join(''):makeImgRow('',true);}
 
 window.openAddProduct = function() {
   document.getElementById('prod-modal-title').textContent = 'Add Product';
@@ -1546,28 +1693,49 @@ window.editProduct = function(id) {
   document.getElementById('modal-add-product').classList.add('open');
 };
 
+async function resolveImagesForSave(rawImgs, productName) {
+  const slug = String(productName || 'product').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 36) || 'product';
+  return Promise.all(rawImgs.map(async (u, idx) => {
+    const m = String(u || '').match(/^data:image\/(jpeg|png|webp);base64,/i);
+    if (!m) return u;
+    const ext = m[1].toLowerCase() === 'jpeg' ? 'jpg' : m[1].toLowerCase();
+    try {
+      const ref = storageRef(storage, `products/${slug}-${Date.now()}-${idx}.${ext}`);
+      await uploadString(ref, u, 'data_url');
+      return await getDownloadURL(ref);
+    } catch (_) {
+      return u;
+    }
+  }));
+}
+
 window.saveProduct = async function() {
   const id         = document.getElementById('p-id').value;
   const categories = ['p-col-forher','p-col-forhim','p-col-virasat']
     .filter(eid => document.getElementById(eid).checked)
     .map(eid => document.getElementById(eid).value);
-  const data = {
-    name:         document.getElementById('p-name').value.trim(),
-    price:        Number(document.getElementById('p-price').value),
-    weight:       document.getElementById('p-weight').value.trim(),
-    availability: document.getElementById('p-availability').value,
-    categories,
-    category:     categories[0] || '',
-    productTypes: Array.from(document.querySelectorAll('.p-type-cb:checked')).map(cb => cb.value),
-    occasions:    Array.from(document.querySelectorAll('.p-occ-cb:checked')).map(function(cb){return cb.value;}),
-    productType:  document.querySelectorAll('.p-type-cb:checked')[0]?.value || '',
-    description:  document.getElementById('p-desc').value.trim(),
-    images:       Array.from(document.querySelectorAll('#p-images-list .p-img-input')).map(i=>i.value.trim()).filter(Boolean),
-    imageUrl:     Array.from(document.querySelectorAll('#p-images-list .p-img-input')).map(i=>i.value.trim()).filter(Boolean)[0]||''
-  };
-  if(!data.name){ toast('Product name is required.'); return; }
+  const nameVal = document.getElementById('p-name').value.trim();
+  if(!nameVal){ toast('Product name is required.'); return; }
   if(!categories.length){ toast('Please select at least one collection.'); return; }
+  const saveBtn = document.getElementById('p-save-btn');
+  if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = 'Saving...'; }
   try {
+    const rawImgs = collectProductImageValues();
+    const imgs = await resolveImagesForSave(rawImgs, nameVal);
+    const data = {
+      name:         nameVal,
+      price:        Number(document.getElementById('p-price').value),
+      weight:       document.getElementById('p-weight').value.trim(),
+      availability: document.getElementById('p-availability').value,
+      categories,
+      category:     categories[0] || '',
+      productTypes: Array.from(document.querySelectorAll('.p-type-cb:checked')).map(cb => cb.value),
+      occasions:    Array.from(document.querySelectorAll('.p-occ-cb:checked')).map(function(cb){return cb.value;}),
+      productType:  document.querySelectorAll('.p-type-cb:checked')[0]?.value || '',
+      description:  document.getElementById('p-desc').value.trim(),
+      images:       imgs,
+      imageUrl:     imgs[0]||''
+    };
     if(id) {
       await updateDoc(doc(db,'products',id), data);
       toast('Product updated.');
@@ -1579,6 +1747,7 @@ window.saveProduct = async function() {
     closeModal('modal-add-product');
     loadProducts(); loadDashboard();
   } catch(e){ toast('Error saving product.'); }
+  finally { if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = 'Save Product'; } }
 };
 
 window.deleteProduct = async function(id) {

@@ -197,9 +197,10 @@
   }
 
   function productUrl(p){
+    var safeImg = (p.img && p.img.length <= 500) ? encodeURIComponent(p.img) : '';
     return '/product?id='+encodeURIComponent(p.id)+'&name='+encodeURIComponent(p.name)+
       '&cat='+encodeURIComponent(p.cat)+'&price='+encodeURIComponent(p.price)+
-      '&avail='+encodeURIComponent(p.availability)+'&img='+encodeURIComponent(p.img)+
+      '&avail='+encodeURIComponent(p.availability)+'&img='+safeImg+
       '&from='+encodeURIComponent(p.page);
   }
 

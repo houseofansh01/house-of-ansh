@@ -552,7 +552,8 @@ function goToProduct(card){
   var price=encodeURIComponent(card.dataset.price||'0');
   var avail=encodeURIComponent(card.dataset.availability||'in-stock');
   var from=encodeURIComponent('/virasat');
-  var img=encodeURIComponent(card.dataset.img||'');var pid=encodeURIComponent(card.dataset.id||'');
+  var rawImg=card.dataset.img||'';
+  var img=(rawImg&&rawImg.length<=500)?encodeURIComponent(rawImg):'';var pid=encodeURIComponent(card.dataset.id||'');
   window.location.href='/product?name='+n+'&cat='+cat+'&price='+price+'&from='+from+'&avail='+avail+'&img='+img+'&id='+pid;
 }
 

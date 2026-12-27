@@ -348,7 +348,10 @@ window._loadExtScript=function(src){
         <div class="page-title">Products</div>
         <div class="section-hd">
           <div class="section-title" id="products-count">All Products</div>
-          <div style="display:flex;gap:8px;">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <select id="prod-category-filter" aria-label="Filter products by category" onchange="applyProductCategoryFilter()" style="background:var(--surface2);color:var(--silver-dim);border:1px solid var(--border);padding:5px 24px 5px 12px;font-size:9px;letter-spacing:2px;text-transform:uppercase;font-family:var(--fh);cursor:pointer;outline:none;line-height:1.4;">
+              <option value="">All Categories</option>
+            </select>
             <button class="btn-outline btn-sm" id="sync-btn" onclick="removeDemoProducts()" title="Removes any leftover demo/placeholder products. Never touches real products you've added.">Remove Demo Products</button>
             <button class="btn" onclick="openAddProduct()">+ Add Product</button>
           </div>
@@ -1031,7 +1034,8 @@ function startRealtimeListeners() {
   // Products — real-time
   onSnapshot(collection(db,'products'), snap => {
     allProducts = snap.docs.map(d => ({id:d.id,...d.data()}));
-    renderProducts(allProducts);
+    populateProductCategoryFilter(allProducts);
+    applyProductCategoryFilter();
     document.getElementById('stat-products').textContent = allProducts.length;
   });
 
@@ -1394,21 +1398,91 @@ window.updateOrder = async function() {
 
 // ── PRODUCTS ──
 let allProducts = [];
+const ADMIN_TYPE_LABELS = {'bangles-bracelets':'Bangles / Bracelets','rings':'Rings','earrings':'Earrings','pendants':'Pendants','pendant-sets':'Pendant Sets','necklace-sets':'Necklace Sets','necklaces':'Necklaces','mangalsutra':'Mangalsutra','brooches':'Brooches','anklets':'Anklets','wristlets':'Wristlets','chain':'Chain','cufflinks':'Cufflinks'};
+const ADMIN_COL_LABELS = {forher:'For Her',forhim:'For Him',virasat:'Virasat'};
+function escProdFilterHtml(v) {
+  return String(v || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function getProductTypesList(p) {
+  return Array.isArray(p.productTypes) ? p.productTypes : (p.productType ? [p.productType] : []);
+}
+function getProductColsList(p) {
+  return Array.isArray(p.categories) ? p.categories : (p.category ? [p.category] : []);
+}
+function populateProductCategoryFilter(products) {
+  const sel = document.getElementById('prod-category-filter');
+  if (!sel) return;
+  const prevVal = sel.value || '';
+  const typeCounts = new Map();
+  const colCounts = new Map();
+  (products || []).forEach(p => {
+    new Set(getProductTypesList(p).filter(Boolean)).forEach(t => {
+      typeCounts.set(t, (typeCounts.get(t) || 0) + 1);
+    });
+    new Set(getProductColsList(p).filter(Boolean)).forEach(c => {
+      colCounts.set(c, (colCounts.get(c) || 0) + 1);
+    });
+  });
+
+  const orderedTypes = Object.keys(ADMIN_TYPE_LABELS).filter(k => typeCounts.has(k));
+  for (const k of typeCounts.keys()) {
+    if (!orderedTypes.includes(k)) orderedTypes.push(k);
+  }
+  const orderedCols = Object.keys(ADMIN_COL_LABELS).filter(k => colCounts.has(k));
+  for (const k of colCounts.keys()) {
+    if (!orderedCols.includes(k)) orderedCols.push(k);
+  }
+
+  let html = '<option value="">All Categories</option>';
+  if (orderedTypes.length) {
+    html += '<optgroup label="Categories">' + orderedTypes.map(t =>
+      `<option value="type:${escProdFilterHtml(t)}">${escProdFilterHtml(ADMIN_TYPE_LABELS[t] || t)} (${typeCounts.get(t)})</option>`
+    ).join('') + '</optgroup>';
+  }
+  if (orderedCols.length) {
+    html += '<optgroup label="Collections">' + orderedCols.map(c =>
+      `<option value="col:${escProdFilterHtml(c)}">${escProdFilterHtml(ADMIN_COL_LABELS[c] || c)} (${colCounts.get(c)})</option>`
+    ).join('') + '</optgroup>';
+  }
+  sel.innerHTML = html;
+  const hasPrev = Array.from(sel.options).some(opt => opt.value === prevVal);
+  sel.value = hasPrev ? prevVal : '';
+}
+window.applyProductCategoryFilter = function() {
+  const sel = document.getElementById('prod-category-filter');
+  const val = sel ? sel.value : '';
+  if (!val) {
+    renderProducts(allProducts);
+    return;
+  }
+  let filtered = allProducts;
+  if (val.startsWith('type:')) {
+    const targetType = val.slice(5);
+    filtered = allProducts.filter(p => getProductTypesList(p).includes(targetType));
+  } else if (val.startsWith('col:')) {
+    const targetCol = val.slice(4);
+    filtered = allProducts.filter(p => getProductColsList(p).includes(targetCol));
+  }
+  renderProducts(filtered, { totalCount: allProducts.length, filtered: true });
+};
 async function loadProducts() {} // driven by onSnapshot
-function renderProducts(products) {
-  document.getElementById('products-count').textContent = `${products.length} Product${products.length!==1?'s':''}`;
+function renderProducts(products, meta = {}) {
+  const countLabel = meta.filtered
+    ? `${products.length} of ${meta.totalCount} Product${meta.totalCount!==1?'s':''}`
+    : `${products.length} Product${products.length!==1?'s':''}`;
+  document.getElementById('products-count').textContent = countLabel;
   const tbody = document.getElementById('products-body');
   if(!products.length){
-    tbody.innerHTML = '<tr class="empty-row"><td colspan="5">No products yet</td></tr>';
+    tbody.innerHTML = `<tr class="empty-row"><td colspan="5">${meta.filtered ? 'No products in this category' : 'No products yet'}</td></tr>`;
     return;
   }
   const tagStyle = 'display:inline-block;font-size:9px;font-family:var(--fh);letter-spacing:1px;text-transform:uppercase;padding:2px 7px;border-radius:3px;margin:2px 2px 0 0;';
-  const TYPE_LABELS = {'bangles-bracelets':'Bangles / Bracelets','rings':'Rings','earrings':'Earrings','pendants':'Pendants','pendant-sets':'Pendant Sets','necklace-sets':'Necklace Sets','mangalsutra':'Mangalsutra','brooches':'Brooches','anklets':'Anklets','wristlets':'Wristlets','chain':'Chain','cufflinks':'Cufflinks','necklaces':'Necklaces'};
+  const TYPE_LABELS = ADMIN_TYPE_LABELS;
   tbody.innerHTML = products.map(p => {
-    const cols = Array.isArray(p.categories) ? p.categories : (p.category ? [p.category] : []);
-    const colLabels = {forher:'For Her',forhim:'For Him',virasat:'Virasat'};
+    const cols = getProductColsList(p);
+    const colLabels = ADMIN_COL_LABELS;
     const colTags = cols.map(c => `<span style="${tagStyle}background:rgba(201,168,76,.15);color:#c9a84c;border:1px solid rgba(201,168,76,.3);">${colLabels[c]||c}</span>`).join('');
-    const ptypes = Array.isArray(p.productTypes) ? p.productTypes : (p.productType ? [p.productType] : []);
+    const ptypes = getProductTypesList(p);
     const typeTag = ptypes.map(t => TYPE_LABELS[t]||t).filter(Boolean).map(l => `<span style="${tagStyle}background:rgba(180,180,180,.1);color:var(--silver-dim);border:1px solid rgba(180,180,180,.2);">${l}</span>`).join('');
     const occTags=(Array.isArray(p.occasions)&&p.occasions.length)?'<span style="'+tagStyle+'color:#c49ac4;">'+(p.occasions.join(', '))+'</span>':'';
     return `<tr>

@@ -346,10 +346,11 @@ window._loadExtScript=function(src){
       <!-- PRODUCTS PAGE -->
       <div class="page" id="page-products">
         <div class="page-title">Products</div>
-        <div class="section-hd">
+        <div class="section-hd" style="flex-wrap:wrap;gap:12px;">
           <div class="section-title" id="products-count">All Products</div>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-            <select id="prod-category-filter" aria-label="Filter products by category" onchange="applyProductCategoryFilter()" style="background:var(--surface2);color:var(--silver-dim);border:1px solid var(--border);padding:5px 24px 5px 12px;font-size:9px;letter-spacing:2px;text-transform:uppercase;font-family:var(--fh);cursor:pointer;outline:none;line-height:1.4;">
+            <input class="form-input" type="search" id="prod-search-input" aria-label="Search products" placeholder="Search products..." oninput="applyProductFilters()" onsearch="applyProductFilters()" style="width:220px;max-width:100%;padding:5px 12px;font-size:12px;line-height:1.4;"/>
+            <select id="prod-category-filter" aria-label="Filter products by category" onchange="applyProductFilters()" style="background:var(--surface2);color:var(--silver-dim);border:1px solid var(--border);padding:5px 24px 5px 12px;font-size:9px;letter-spacing:2px;text-transform:uppercase;font-family:var(--fh);cursor:pointer;outline:none;line-height:1.4;">
               <option value="">All Categories</option>
             </select>
             <button class="btn-outline btn-sm" id="sync-btn" onclick="removeDemoProducts()" title="Removes any leftover demo/placeholder products. Never touches real products you've added.">Remove Demo Products</button>
@@ -1462,23 +1463,48 @@ function populateProductCategoryFilter(products) {
   const hasPrev = Array.from(sel.options).some(opt => opt.value === prevVal);
   sel.value = hasPrev ? prevVal : '';
 }
-window.applyProductCategoryFilter = function() {
+function matchesProductSearch(p, query) {
+  if (!query) return true;
+  const cols = getProductColsList(p);
+  const ptypes = getProductTypesList(p);
+  const occs = Array.isArray(p.occasions) ? p.occasions : [];
+  const haystack = [
+    p.id,
+    p.name,
+    p.description,
+    p.price,
+    p.availability,
+    ...cols,
+    ...cols.map(c => ADMIN_COL_LABELS[c] || ''),
+    ...ptypes,
+    ...ptypes.map(t => ADMIN_TYPE_LABELS[t] || ''),
+    ...occs
+  ].filter(Boolean).join(' ').toLowerCase();
+  const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+  return terms.every(term => haystack.includes(term));
+}
+window.applyProductFilters = function() {
   const sel = document.getElementById('prod-category-filter');
   const val = sel ? sel.value : '';
-  if (!val) {
-    renderProducts(allProducts);
-    return;
-  }
+  const searchInp = document.getElementById('prod-search-input');
+  const q = (searchInp ? searchInp.value : '').trim();
+
   let filtered = allProducts;
   if (val.startsWith('type:')) {
     const targetType = val.slice(5);
-    filtered = allProducts.filter(p => getProductTypesList(p).includes(targetType));
+    filtered = filtered.filter(p => getProductTypesList(p).includes(targetType));
   } else if (val.startsWith('col:')) {
     const targetCol = val.slice(4);
-    filtered = allProducts.filter(p => getProductColsList(p).includes(targetCol));
+    filtered = filtered.filter(p => getProductColsList(p).includes(targetCol));
   }
-  renderProducts(filtered, { totalCount: allProducts.length, filtered: true });
+  if (q) {
+    filtered = filtered.filter(p => matchesProductSearch(p, q));
+  }
+
+  const isFiltered = Boolean(val || q);
+  renderProducts(filtered, { totalCount: allProducts.length, filtered: isFiltered });
 };
+window.applyProductCategoryFilter = window.applyProductFilters;
 async function loadProducts() {} // driven by onSnapshot
 function renderProducts(products, meta = {}) {
   const countLabel = meta.filtered
@@ -1487,7 +1513,7 @@ function renderProducts(products, meta = {}) {
   document.getElementById('products-count').textContent = countLabel;
   const tbody = document.getElementById('products-body');
   if(!products.length){
-    tbody.innerHTML = `<tr class="empty-row"><td colspan="5">${meta.filtered ? 'No products in this category' : 'No products yet'}</td></tr>`;
+    tbody.innerHTML = `<tr class="empty-row"><td colspan="5">${meta.filtered ? 'No matching products found' : 'No products yet'}</td></tr>`;
     return;
   }
   const tagStyle = 'display:inline-block;font-size:9px;font-family:var(--fh);letter-spacing:1px;text-transform:uppercase;padding:2px 7px;border-radius:3px;margin:2px 2px 0 0;';
